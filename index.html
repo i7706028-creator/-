@@ -19,15 +19,207 @@ button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient
 .envelope-wrap{width:220px;height:150px;margin:35px auto 24px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 25px #0006)}.env{position:absolute;inset:0;background:#f4c4d6;border-radius:8px;overflow:hidden}.env:before{content:"";position:absolute;inset:0;background:#e9a8c2;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .8s;z-index:3}.env:after{content:"";position:absolute;inset:0;background:#f9dce7;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:2}.env.open:before{transform:rotateX(180deg);z-index:0}.paper-mini{position:absolute;left:12px;right:12px;bottom:8px;height:115px;background:#fff9f3;color:#69475b;border-radius:5px;z-index:1;padding:16px 8px;font-family:'Playfair Display';font-size:17px;transition:transform .9s}.env.open .paper-mini{transform:translateY(-95px)}.seal{position:absolute;z-index:4;left:calc(50% - 17px);top:62px;width:34px;height:34px;border-radius:50%;background:#b94f78;display:grid;place-items:center;transition:.4s}.env.open .seal{opacity:0;transform:scale(.2)}
 .letter{display:none;max-width:540px;margin:20px auto 0;background:#fff9f3;color:#493446;border-radius:15px;padding:28px 25px;text-align:left;box-shadow:0 22px 65px #0005}.letter.show{display:block;animation:appear .8s ease}.letter h2{color:#9e5578;font-size:31px}.letter p{color:#5d4a59;font-family:'Playfair Display',serif;font-size:17px;line-height:1.85}.sign{text-align:right;color:#9e5578!important}
 .hint{font-size:12px;color:#aab5c9;margin-top:18px}
+.quiz-card{max-width:520px;margin:22px auto;padding:24px 20px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#202d43ee,#182235ee);box-shadow:0 20px 60px #0005;text-align:left}
+.quiz-progress{height:6px;border-radius:9px;background:#ffffff18;overflow:hidden;margin:12px 0 22px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3a9c5,#c5b9ff);transition:width .3s}
+.quiz-count{font-size:12px;color:#b8c7e8;letter-spacing:.12em;text-transform:uppercase}
+.quiz-question{font-family:'Playfair Display',serif;font-size:25px;line-height:1.35;margin:12px 0 20px}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{width:100%;border:1px solid #ffffff20;border-radius:14px;padding:14px;text-align:left;background:#ffffff0b;color:#f8f5fb;box-shadow:none;font:500 14px 'DM Sans';}
+.quiz-option:hover{background:#ffffff18;transform:translateY(-1px)}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{border-color:#8ed6ad;background:#4b9b7130;color:#d9ffe8}
+.quiz-option.wrong{border-color:#ef9cae;background:#a94e6530;color:#ffe1e8}
+.quiz-feedback{min-height:44px;font-size:13px;color:#d6dbea;line-height:1.6;margin:14px 0}
+.quiz-result{font-family:'Playfair Display',serif;font-size:42px;color:#f3a9c5;margin:12px 0}
+.quiz-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gift-stage{width:190px;height:170px;margin:34px auto 22px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 24px #0006);transition:transform .3s}
+.gift-stage:hover{transform:translateY(-5px)}
+.gift-box{position:absolute;left:25px;bottom:0;width:140px;height:105px;border-radius:9px;background:linear-gradient(135deg,#d86f9d,#a95b91);box-shadow:inset -12px -8px 0 #793d7040}
+.gift-box:before{content:"";position:absolute;left:54px;top:0;width:31px;height:100%;background:#f8d8a8}
+.gift-lid{position:absolute;left:15px;top:47px;width:160px;height:32px;border-radius:8px;background:linear-gradient(135deg,#f0a8c4,#d47ba7);z-index:2;transition:transform .7s}
+.gift-lid:before{content:"";position:absolute;left:64px;top:0;width:31px;height:32px;background:#f8d8a8}
+.gift-bow{position:absolute;left:76px;top:22px;width:40px;height:28px;z-index:3;transition:transform .7s}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:24px;height:18px;border:6px solid #f8d8a8;border-radius:50% 50% 5px 50%;top:0}
+.gift-bow:before{left:-7px;transform:rotate(25deg)}.gift-bow:after{right:-7px;transform:scaleX(-1) rotate(25deg)}
+.gift-stage.open .gift-lid{transform:translate(18px,-48px) rotate(18deg)}
+.gift-stage.open .gift-bow{transform:translate(18px,-48px) rotate(18deg);opacity:0}
+.surprise-note{display:none;max-width:510px;margin:20px auto;padding:25px 22px;border:1px solid #ffffff25;border-radius:22px;background:linear-gradient(145deg,#fff8f1,#f6dce8);color:#594052;box-shadow:0 20px 60px #0005;text-align:left}
+.surprise-note.show{display:block;animation:appear .8s ease}
+.surprise-note h2{color:#a6537b;font-size:30px;text-align:center}
+.surprise-note p{color:#624e5d;font-family:'Playfair Display',serif;font-size:17px;line-height:1.8}
+.surprise-note .tiny{font:12px 'DM Sans';text-align:center;color:#9b7188}
+.surprise-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto}
+.sparkle{position:fixed;z-index:5;pointer-events:none;font-size:18px;animation:burst 1.4s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+
+
+.secret-entry{margin-top:30px}
+.secret-link{background:transparent;color:#aebbd2;border:1px solid #ffffff20;box-shadow:none;padding:9px 15px;font-size:11px;letter-spacing:.08em;opacity:.72}
+.secret-link:hover{opacity:1;background:#ffffff0b}
+.secret-card{max-width:520px;margin:22px auto;padding:24px 20px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#202d43ee,#182235ee);box-shadow:0 20px 60px #0005}
+.secret-input{width:100%;min-height:90px;resize:vertical;border:1px solid #ffffff28;border-radius:15px;background:#0d1728;color:#fff;padding:14px;font:14px 'DM Sans';outline:none}
+.secret-input:focus{border-color:#f3a9c5;box-shadow:0 0 0 3px #f3a9c522}
+.secret-gift-scene{height:290px;display:grid;place-items:center;perspective:900px;margin:8px auto 0}
+.gift3d{position:relative;width:210px;height:190px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-23deg);transition:transform 1s;filter:drop-shadow(18px 24px 22px #0008)}
+.gift3d .box-body{position:absolute;left:25px;bottom:10px;width:160px;height:120px;transform-style:preserve-3d;background:linear-gradient(135deg,#d879a4,#a84f80);border:1px solid #f8c5da55;border-radius:3px}
+.gift3d .box-front{position:absolute;inset:0;background:linear-gradient(110deg,#e58bb3,#bd5f91);transform:translateZ(0)}
+.gift3d .box-side{position:absolute;top:0;right:-34px;width:34px;height:120px;background:linear-gradient(90deg,#9c4775,#71365d);transform-origin:left;transform:rotateY(90deg)}
+.gift3d .box-body:after{content:"";position:absolute;left:64px;top:0;width:30px;height:100%;background:linear-gradient(90deg,#fbe0ad,#eecb8e)}
+.gift3d .box-lid{position:absolute;left:15px;top:38px;width:180px;height:32px;transform-style:preserve-3d;transform-origin:50% 100%;z-index:5;background:linear-gradient(180deg,#f0a8c4,#d47ba7);border-radius:4px;box-shadow:0 5px 8px #0004;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gift3d .box-lid:before{content:"";position:absolute;left:73px;top:0;width:32px;height:100%;background:#f8d8a8}
+.gift3d .lid-side{position:absolute;right:-25px;top:0;width:25px;height:32px;background:#b75b8b;transform-origin:left;transform:rotateY(90deg)}
+.gift3d .ribbon-bow{position:absolute;z-index:7;left:87px;top:8px;width:38px;height:27px;transition:opacity .4s}
+.gift3d .ribbon-bow:before,.gift3d .ribbon-bow:after{content:"";position:absolute;width:23px;height:18px;border:6px solid #f8d8a8;border-radius:50% 50% 4px 50%}
+.gift3d .ribbon-bow:before{left:-8px;transform:rotate(25deg)}
+.gift3d .ribbon-bow:after{right:-8px;transform:scaleX(-1) rotate(25deg)}
+.gift3d .inner-letter{position:absolute;z-index:2;left:47px;bottom:35px;width:116px;height:90px;padding:12px 8px;background:#fff8ee;color:#80536a;border-radius:4px;font:14px 'Playfair Display',serif;text-align:center;transform:translateY(25px) translateZ(8px);opacity:0;transition:all .9s .25s}
+.gift3d.open{transform:rotateX(-5deg) rotateY(-13deg) translateY(3px)}
+.gift3d.open .box-lid{transform:translateY(-28px) rotateX(118deg) translateZ(8px)}
+.gift3d.open .ribbon-bow{opacity:0}
+.gift3d.open .inner-letter{opacity:1;transform:translateY(-68px) translateZ(35px) rotate(-3deg)}
+.secret-letter{display:none;max-width:500px;margin:0 auto 15px;padding:25px 22px;background:linear-gradient(145deg,#fffaf2,#f4dce8);color:#594052;border-radius:18px;text-align:left;box-shadow:0 18px 50px #0005}
+.secret-letter.show{display:block;animation:appear .8s ease}
+.secret-letter h2{color:#a6537b;font-size:29px;text-align:center}
+.secret-letter p{color:#624e5d;font:17px/1.8 'Playfair Display',serif}
+.secret-status{min-height:24px;color:#c5b9ff;font-size:12px;margin:10px 0}
+@media(max-width:420px){.secret-gift-scene{height:260px}.gift3d{transform:scale(.88) rotateX(-8deg) rotateY(-23deg)}.gift3d.open{transform:scale(.88) rotateX(-5deg) rotateY(-13deg)}}
+
 </style>
 </head>
 <body><div id="stars"></div><main>
-<section class="page active" id="p0"><div class="orb">✦</div><div class="eyebrow">маленькая история для одного человека</div><h1>Для тебя,<br><span class="pink">Элина</span></h1><p>Иногда одно знакомство начинается с обычного сообщения…<br>А потом становится приятной частью жизни.</p><button onclick="showPage(1)">Посмотреть историю →</button></section>
-<section class="page" id="p1"><div class="eyebrow">глава 1 · первое сообщение</div><h2>Всё началось в <span class="pink">Telegram</span></h2><p>Помнишь тот момент, когда мы впервые начали общаться?</p><div class="phone"><div class="phone-top"><div class="avatar">Э</div><div><div class="contact">Элина</div><div class="online">была недавно</div></div></div><div class="chat"><div class="date">наше первое знакомство</div><div class="bubble left" style="animation-delay:.7s">Привет :)</div><div class="bubble right" style="animation-delay:1.7s">Привет!</div><div class="bubble left" style="animation-delay:2.7s">Как дела?</div><div class="bubble right" style="animation-delay:3.7s">Теперь уже лучше :)</div><div class="typing show" id="typing">печатает <span class="dots">•••</span></div></div></div><p class="hint">Это художественная реконструкция переписки — не настоящие сообщения.</p><button onclick="showPage(2)">Продолжить →</button></section>
-<section class="page" id="p2"><div class="eyebrow">глава 2 · после знакомства</div><h2>И вот мы уже <span class="pink">общаемся</span></h2><div class="phone"><div class="phone-top"><div class="avatar">Э</div><div><div class="contact">Элина</div><div class="online">наш чат ♡</div></div></div><div class="chat"><div class="date">маленькие моменты</div><div class="bubble left" style="animation-delay:.4s">Ахах, ну ты даёшь 😂</div><div class="bubble right" style="animation-delay:1.4s">Зато скучно не бывает</div><div class="bubble left" style="animation-delay:2.4s">Это точно :)</div><div class="bubble right" style="animation-delay:3.4s">Рад, что мы познакомились</div></div></div><p>Самое ценное иногда — не громкие события, а простые разговоры и моменты, которые хочется помнить.</p><button onclick="showPage(3)">А теперь письмо →</button></section>
-<section class="page" id="p3"><div class="eyebrow">несколько слов для тебя</div><h2>Элина, это <span class="pink">тебе</span></h2><p>Я приготовил для тебя маленькое письмо.<br>Нажми на конверт, чтобы открыть его.</p><div class="envelope-wrap" onclick="openLetter()"><div class="env" id="env"><div class="paper-mini">Для Элины, с теплом ♡</div><div class="seal">♥</div></div></div><button onclick="openLetter()">Открыть письмо</button><div class="letter" id="letter"><h2>Элина ♡</h2><p>Я просто хотел сказать, что рад нашему знакомству. Кто бы мог подумать, что обычное сообщение в Telegram приведёт к такому приятному общению.</p><p>Спасибо тебе за разговоры, улыбки и моменты, которые делают дни чуточку лучше. Оставайся такой же замечательной, не переставай улыбаться и пусть у тебя всё складывается хорошо.</p><p>Пусть этот маленький сайт будет напоминанием о том, что я ценю наше знакомство.</p><p class="sign">С теплом,<br>твой друг ♡</p></div></section>
+<section class="page active" id="p0"><div class="orb">✦</div><div class="eyebrow">я кое-что для тебя приготовил</div><h1>Элина,<br><span class="pink">это тебе</span></h1><p>Я не особо умею делать такие вещи и подбирать красивые слова.<br>Но захотелось сделать для тебя что-то своё, а не просто написать пару строк в сообщении.</p><button onclick="showPage(1)">Посмотреть, что я сделал →</button><div class="secret-entry"><button class="secret-link" onclick="showPage(6)">✦ секретная кнопка</button></div></section>
+<section class="page" id="p1"><div class="eyebrow">с самого начала</div><h2>Всё началось с <span class="pink">сообщения</span></h2><p>Казалось бы, обычное знакомство в Telegram. Но я рад, что тогда мы начали общаться.</p><div class="phone"><div class="phone-top"><div class="avatar">Э</div><div><div class="contact">Элина</div><div class="online">была недавно</div></div></div><div class="chat"><div class="date">наше первое знакомство</div><div class="bubble left" style="animation-delay:.7s">Привет :)</div><div class="bubble right" style="animation-delay:1.7s">Привет!</div><div class="bubble left" style="animation-delay:2.7s">Как дела?</div><div class="bubble right" style="animation-delay:3.7s">Теперь уже лучше :)</div><div class="typing show" id="typing">печатает <span class="dots">•••</span></div></div></div><p class="hint">Это художественная реконструкция переписки — не настоящие сообщения.</p><button onclick="showPage(2)">Продолжить →</button></section>
+<section class="page" id="p2"><div class="eyebrow">и это мне нравится</div><h2>А потом появились <span class="pink">разговоры</span></h2><div class="phone"><div class="phone-top"><div class="avatar">Э</div><div><div class="contact">Элина</div><div class="online">наш чат ♡</div></div></div><div class="chat"><div class="date">маленькие моменты</div><div class="bubble left" style="animation-delay:.4s">Ахах, ну ты даёшь 😂</div><div class="bubble right" style="animation-delay:1.4s">Зато скучно не бывает</div><div class="bubble left" style="animation-delay:2.4s">Это точно :)</div><div class="bubble right" style="animation-delay:3.4s">Рад, что мы познакомились</div></div></div><p>Мне нравится, что мы можем просто общаться, шутить и делиться всякой мелочью. Не знаю, как это правильно объяснить, но я правда рад, что мы познакомились.</p><button onclick="showPage(3)">А теперь письмо →</button></section>
+<section class="page" id="p3"><div class="eyebrow">я хотел сказать это лично</div><h2>Несколько слов <span class="pink">от меня</span></h2><p>В обычном сообщении это было бы как-то не так.<br>Поэтому я сделал для тебя целую маленькую страницу.</p><div class="envelope-wrap" onclick="openLetter()"><div class="env" id="env"><div class="paper-mini">Для Элины, с теплом ♡</div><div class="seal">♥</div></div></div><button onclick="openLetter()">Открыть письмо</button><div class="letter" id="letter"><h2>Элина ♡</h2><p>Элина, я не знаю, насколько хорошо у меня получилось сделать этот сайт, но я действительно старался. Хотелось, чтобы у тебя было что-то, что я сделал сам — специально для тебя.</p><p>Я рад, что мы познакомились и начали общаться. Спасибо тебе за наши разговоры, за смешные моменты и просто за то, что ты есть в моей жизни.</p><p>Не хочу писать слишком много громких слов. Просто знай: наше знакомство для меня важно, и я искренне желаю тебе побольше счастливых дней, поводов улыбаться и всего самого хорошего.</p><p class="sign">От меня,<br>с теплом ♡</p></div><div style="margin-top:24px"><p>А теперь небольшая викторина :)</p><button onclick="startQuiz()">Пройти викторину →</button></div></section>
+<section class="page" id="p4"><div class="eyebrow">маленькая проверка внимания</div><h2>Викторина для <span class="pink">Элины</span></h2><p>Пять лёгких вопросов по мотивам этой маленькой истории.</p><div class="quiz-card" id="quizCard"><div class="quiz-count" id="quizCount">Вопрос 1 из 5</div><div class="quiz-progress"><span id="quizBar"></span></div><div class="quiz-question" id="quizQuestion"></div><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div><div class="quiz-actions"><button id="quizNext" onclick="nextQuestion()" style="display:none">Дальше →</button></div></div><div id="quizEnd" style="display:none"><div class="orb">✦</div><div class="quiz-result" id="quizScore"></div><p id="quizMessage"></p><div class="quiz-actions"><button onclick="showPage(5)">Открыть сюрприз 🎁</button><button onclick="restartQuiz()">Пройти ещё раз</button></div></div></section>
+<section class="page" id="p5"><div class="eyebrow">и ещё кое-что от меня</div><h2>Я приготовил <span class="pink">сюрприз</span></h2><p>Тут нет ничего дорогого. Просто ещё одна маленькая вещь, которую я сделал для тебя.</p><div class="gift-stage" id="giftStage" onclick="openSurprise()" role="button" aria-label="Открыть подарок" tabindex="0"><div class="gift-lid"></div><div class="gift-bow"></div><div class="gift-box"></div></div><button id="giftButton" onclick="openSurprise()">Открыть подарок</button><div class="surprise-note" id="surpriseNote"><h2>Это всё для тебя, Элина ♡</h2><p>Я хотел, чтобы ты открыла эту коробку и поняла одну простую вещь: я не поленился потратить время и сделать для тебя что-то особенное.</p><p>Надеюсь, ты улыбнулась, пока смотрела этот сайт. Именно этого мне и хотелось — подарить тебе хотя бы один приятный момент.</p><p>Береги себя, не забывай радоваться мелочам и знай, что я очень ценю наше знакомство.</p><p class="tiny">P.S. Да, я сам заморочился с этим сайтом. Надеюсь, тебе понравилось :)</p></div><div class="surprise-actions"><button onclick="showPage(0)">Посмотреть историю сначала</button><button onclick="showPage(3)">Перечитать письмо</button></div></section>
+
+<section class="page" id="p6">
+ <div class="eyebrow">ты нашла секретную страницу</div>
+ <h2>Напиши <span class="pink">ему</span></h2>
+ <p>Оставь ему пару слов — хоть одно предложение. А потом откроется маленький подарок, который он приготовил для тебя.</p>
+ <div class="secret-card" id="secretForm">
+  <textarea class="secret-input" id="secretMessage" maxlength="350" placeholder="Напиши ему что-нибудь..."></textarea>
+  <div class="secret-status" id="secretStatus">После нажатия откроется Telegram с твоим текстом уже в поле сообщения.</div>
+  <button onclick="unlockSecretGift()">Написать и открыть подарок ♡</button>
+ </div>
+ <div id="secretGift" style="display:none">
+  <p>Для тебя приготовлена коробка. Нажми на неё — внутри письмо.</p>
+  <div class="secret-gift-scene">
+   <div class="gift3d" id="gift3d" role="button" tabindex="0" aria-label="Открыть трёхмерную коробку" onclick="open3DGift()">
+    <div class="box-body"><div class="box-front"></div><div class="box-side"></div></div>
+    <div class="inner-letter">Письмо<br>для Элины ♡</div>
+    <div class="box-lid"><div class="lid-side"></div></div>
+    <div class="ribbon-bow"></div>
+   </div>
+  </div>
+  <button id="open3dButton" onclick="open3DGift()">Открыть коробку</button>
+  <div class="secret-letter" id="secretLetter">
+   <h2>Элина, это тебе ♡</h2>
+   <p>Если ты читаешь это, значит, ты нашла мой маленький секрет. Я хотел оставить для тебя не просто кнопку на сайте, а небольшой подарок, который нужно было открыть самой.</p>
+   <p>Я сделал всё это своими руками и очень надеюсь, что тебе понравилось. Спасибо, что ты есть и что однажды мы познакомились. Пусть у тебя будет побольше счастливых моментов и причин улыбаться.</p>
+   <p>И даже если это всего лишь письмо на экране — оно сделано с теплом именно для тебя.</p>
+   <p style="text-align:right;color:#9e5578">От меня, с теплом ♡</p>
+  </div>
+ </div>
+ <div class="surprise-actions"><button onclick="showPage(0)">На главную</button><button onclick="showPage(3)">К письму</button></div>
+</section>
+
 </main><script>
 for(let i=0;i<70;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.2+Math.random()*.65;document.getElementById('stars').appendChild(s)}
 function showPage(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function openLetter(){document.getElementById('env').classList.add('open');setTimeout(()=>{document.getElementById('letter').classList.add('show');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'})},650)}
+const quizData=[
+ {q:'Где началась эта история?',a:['В Telegram','В школьном коридоре','На концерте','В игровом чате'],c:0,why:'Вы познакомились именно в Telegram.'},
+ {q:'Для кого создан этот сайт?',a:['Для Алины','Для Элины','Для Софии','Для Анны'],c:1,why:'На первой странице написано: «Для тебя, Элина».'},
+ {q:'Что спрятано в конверте?',a:['Фотография','Карта','Письмо','Секретный код'],c:2,why:'Внутри конверта находится небольшое письмо.'},
+ {q:'Как называется глава о первом сообщении?',a:['Первое путешествие','Первое сообщение','Новый день','Наш секрет'],c:1,why:'Так называется первая глава истории.'},
+ {q:'Что можно сделать после письма?',a:['Пройти викторину','Заказать пиццу','Посмотреть прогноз','Сыграть в гонку'],c:0,why:'После письма тебя ждёт эта небольшая викторина :)'}
+];
+let quizIndex=0,quizPoints=0,quizLocked=false;
+function startQuiz(){showPage(4);restartQuiz()}
+function renderQuestion(){
+ const item=quizData[quizIndex];quizLocked=false;
+ document.getElementById('quizCount').textContent='Вопрос '+(quizIndex+1)+' из '+quizData.length;
+ document.getElementById('quizBar').style.width=(quizIndex/quizData.length*100)+'%';
+ document.getElementById('quizQuestion').textContent=item.q;
+ document.getElementById('quizFeedback').textContent='';
+ document.getElementById('quizNext').style.display='none';
+ const box=document.getElementById('quizOptions');box.innerHTML='';
+ item.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=answer;b.onclick=()=>chooseAnswer(i);box.appendChild(b)});
+}
+function chooseAnswer(choice){
+ if(quizLocked)return;quizLocked=true;
+ const item=quizData[quizIndex],buttons=document.querySelectorAll('.quiz-option');
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});
+ if(choice===item.c){quizPoints++;document.getElementById('quizFeedback').textContent='Верно! '+item.why}
+ else{document.getElementById('quizFeedback').textContent='Не совсем. '+item.why}
+ document.getElementById('quizBar').style.width=((quizIndex+1)/quizData.length*100)+'%';
+ document.getElementById('quizNext').textContent=quizIndex===quizData.length-1?'Узнать результат':'Следующий вопрос →';
+ document.getElementById('quizNext').style.display='inline-block';
+}
+function nextQuestion(){
+ if(!quizLocked)return;
+ if(quizIndex<quizData.length-1){quizIndex++;renderQuestion();return}
+ document.getElementById('quizCard').style.display='none';
+ document.getElementById('quizEnd').style.display='block';
+ document.getElementById('quizScore').textContent=quizPoints+' / '+quizData.length;
+ document.getElementById('quizMessage').textContent=quizPoints===5?'Идеально! Ты отлично знаешь эту маленькую историю. ♡':quizPoints>=3?'Здорово! Ты хорошо справилась. Спасибо, что прошла викторину.':'Спасибо за участие! Надеюсь, эта маленькая история подняла тебе настроение.';
+}
+function restartQuiz(){quizIndex=0;quizPoints=0;document.getElementById('quizCard').style.display='block';document.getElementById('quizEnd').style.display='none';renderQuestion()}
+let surpriseOpened=false;
+function openSurprise(){
+ const stage=document.getElementById('giftStage');
+ if(surpriseOpened)return;
+ surpriseOpened=true;
+ stage.classList.add('open');
+ document.getElementById('giftButton').textContent='Подарок открыт ♡';
+ setTimeout(()=>{
+   document.getElementById('surpriseNote').classList.add('show');
+   document.getElementById('surpriseNote').scrollIntoView({behavior:'smooth',block:'center'});
+   for(let i=0;i<28;i++){
+     const s=document.createElement('span');s.className='sparkle';
+     s.textContent=['✦','♡','✧','★'][i%4];
+     s.style.left=(45+Math.random()*10)+'vw';s.style.top=(35+Math.random()*15)+'vh';
+     s.style.setProperty('--dx',(Math.random()*300-150)+'px');
+     s.style.setProperty('--dy',(Math.random()*-240-30)+'px');
+     document.body.appendChild(s);setTimeout(()=>s.remove(),1500);
+   }
+ },550);
+}
+document.getElementById('giftStage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSurprise()}});
+
+let secretGiftUnlocked=false,secretGiftOpened=false;
+function unlockSecretGift(){
+ const message=document.getElementById('secretMessage').value.trim();
+ if(!message){
+  document.getElementById('secretStatus').textContent='Напиши хотя бы пару слов — и подарок откроется.';
+  document.getElementById('secretMessage').focus();
+  return;
+ }
+ secretGiftUnlocked=true;
+ const telegramText = message;
+ const telegramUrl = 'https://t.me/rove006?text=' + encodeURIComponent(telegramText);
+ // Open Telegram directly from the user's click so the browser does not block it.
+ window.open(telegramUrl, '_blank');
+ document.getElementById('secretStatus').textContent='Открываю Telegram… Отправь сообщение там, когда будешь готова.';
+ document.getElementById('secretForm').style.display='none';
+ document.getElementById('secretGift').style.display='block';
+ document.getElementById('secretGift').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function open3DGift(){
+ if(!secretGiftUnlocked || secretGiftOpened)return;
+ secretGiftOpened=true;
+ document.getElementById('gift3d').classList.add('open');
+ document.getElementById('open3dButton').textContent='Коробка открыта ♡';
+ setTimeout(()=>{
+  document.getElementById('secretLetter').classList.add('show');
+  document.getElementById('secretLetter').scrollIntoView({behavior:'smooth',block:'center'});
+ },850);
+}
+document.getElementById('gift3d').addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();open3DGift()}
+});
+
 </script></body></html>
