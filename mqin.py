@@ -1,56 +1,94 @@
 import os
-import requests
+import json
+import urllib.request
 from datetime import datetime
-from flask import Flask, request, jsonify
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
-app = Flask(__name__)
-
-TOKEN = os.environ.get('9264685209:AAHH76Ou7cmdu9NCgPFKRAAVi2fvNz_sSaI')
-CHAT_ID = os.environ.get('8400890981')
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 
-@app.route('/')
-def index():
-    with open('index.html', 'r', encoding='utf-8') as f:
-        return f.read()
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/" or self.path == "/index.html":
+            try:
+                with open("index.html", "r", encoding="utf-8") as f:
+                    html = f.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(html.encode("utf-8"))
+            except FileNotFoundError:
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b"index.html not found")
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def do_POST(self):
+        if self.path == "/api/send":
+            length = int(self.headers.get("Content-Length", 0))
+            raw = self.rfile.read(length).decode("utf-8")
+
+            try:
+                data = json.loads(raw)
+                message = (data.get("message") or "").strip()
+            except Exception:
+                message = ""
+
+            if not message:
+                self._json(400, {"error": "Empty message"})
+                return
+            if len(message) > 1000:
+                self._json(400, {"error": "Too long"})
+                return
+            if not TOKEN or not CHAT_ID:
+                self._json(500, {"error": "Env vars not set"})
+                return
+
+            now = datetime.now().strftime("%d.%m.%Y %H:%M")
+            text = f"💌 <b>Новое сообщение с сайта</b>\n\n{message}\n\n🕐 {now}"
+
+            url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+            payload = json.dumps({
+                "chat_id": CHAT_ID,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            }).encode("utf-8")
+
+            req = urllib.request.Request(
+                url,
+                data=payload,
+                headers={"Content-Type": "application/json"}
+            )
+
+            try:
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    if resp.status == 200:
+                        self._json(200, {"ok": True})
+                    else:
+                        self._json(500, {"error": "Telegram error"})
+            except Exception as e:
+                print("TG error:", e)
+                self._json(500, {"error": "Telegram send failed"})
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def _json(self, code, obj):
+        body = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
 
 
-@app.route('/api/send', methods=['POST'])
-def send_message():
-    data = request.get_json(silent=True) or {}
-    message = (data.get('message') or '').strip()
-
-    if not message:
-        return jsonify(error='Пустое сообщение'), 400
-    if len(message) > 1000:
-        return jsonify(error='Слишком длинное'), 400
-    if not TOKEN or not CHAT_ID:
-        return jsonify(error='Секреты не заданы'), 500
-
-    now = datetime.now().strftime('%d.%m.%Y %H:%M')
-    text = f"💌 <b>Новое сообщение с сайта</b>\n\n{message}\n\n🕐 {now}"
-
-    try:
-        r = requests.post(
-            f'https://api.telegram.org/bot{TOKEN}/sendMessage',
-            json={
-                'chat_id': CHAT_ID,
-                'text': text,
-                'parse_mode': 'HTML',
-                'disable_web_page_preview': True,
-            },
-            timeout=10,
-        )
-        if not r.ok:
-            print('Telegram error:', r.text)
-            return jsonify(error='Не удалось отправить'), 500
-    except Exception as e:
-        print('Error:', e)
-        return jsonify(error='Ошибка сети'), 500
-
-    return jsonify(ok=True)
-
-
-if __name__ == '__main__':
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", "5000"))
+    print(f"🚀 Сайт запущен на порту {port}")
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
