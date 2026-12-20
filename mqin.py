@@ -5,8 +5,8 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
-CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID')
+TOKEN = os.environ.get('9264685209:AAHH76Ou7cmdu9NCgPFKRAAVi2fvNz_sSaI')
+CHAT_ID = os.environ.get('8400890981')
 
 
 @app.route('/')
