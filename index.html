@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Лабиринт</title>
+<title>Угадай пароль</title>
 <style>
   :root{
     --bg:#0b0f17; --panel:#121a26; --line:#1f2b3d;
@@ -50,6 +50,7 @@
   input{
     width:100%; padding:13px 14px; border-radius:11px; border:1px solid var(--line);
     background:#0d1520; color:var(--txt); font-size:15px; outline:none; transition:.2s;
+    letter-spacing:1px;
   }
   input:focus{border-color:var(--acc); box-shadow:0 0 0 3px rgba(49,208,170,.15)}
 
@@ -82,12 +83,13 @@
   .msg.err{color:var(--err)}
   .msg.ok{color:var(--acc)}
 
-  .progress{display:flex; gap:8px; margin-bottom:20px}
+  .progress{display:flex; gap:6px; margin-bottom:20px}
   .dot{flex:1; height:5px; border-radius:99px; background:#1c2839; transition:.3s}
   .dot.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+  .dot.now{background:var(--warn)}
 
   .hud{
-    display:flex; justify-content:space-between; gap:10px;
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
     margin-bottom:14px; font-size:12px; color:var(--mut);
   }
   .hud b{color:var(--txt); font-weight:600; margin-left:4px}
@@ -97,16 +99,27 @@
     display:flex; align-items:center; gap:4px;
   }
 
-  .hint{
-    background:#0d1520; border-left:3px solid var(--acc);
-    padding:14px 16px; border-radius:8px; font-size:14px; line-height:1.6;
-    margin:6px 0 18px;
+  .lockbox{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding:16px; margin:6px 0 18px;
+    background:#0d1520; border:1px solid var(--line); border-radius:12px;
+    font-family:'Consolas',monospace; font-size:24px; letter-spacing:6px;
+    color:var(--warn);
     animation:cardIn .6s .1s both;
   }
-  .hint.extra{
-    border-left-color:var(--warn);
-    background:#1a1408;
+  .lockbox .aster{color:var(--mut)}
+
+  .hint-row{
+    display:flex; gap:8px; flex-wrap:wrap;
+    font-size:12px; margin-bottom:14px;
   }
+  .tag{
+    background:#0d1520; border:1px solid var(--line);
+    padding:5px 10px; border-radius:8px; color:var(--mut);
+  }
+  .tag b{color:var(--txt)}
+  .tag.warn{border-color:var(--warn); color:var(--warn)}
+  .tag.warn b{color:var(--warn)}
 
   .stage-num{font-size:12px; color:var(--acc); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px}
   .big{font-size:44px; text-align:center; margin:6px 0 10px}
@@ -136,7 +149,7 @@
 <div id="app"></div>
 
 <script>
-/* ============ ЗВУКИ (Web Audio, без файлов) ============ */
+/* ============ ЗВУКИ ============ */
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let actx = null;
 function beep(freq, dur, type = 'sine', vol = 0.08){
@@ -157,9 +170,7 @@ function beep(freq, dur, type = 'sine', vol = 0.08){
 const sfx = {
   ok:  () => { beep(660, .12); setTimeout(() => beep(880, .18), 100); },
   err: () => beep(180, .2, 'square', .06),
-  win: () => {
-    [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 100));
-  },
+  win: () => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 100)); },
   pop: () => beep(880, .05, 'sine', .04)
 };
 
@@ -227,7 +238,6 @@ function spawnConfetti(n = 140){
   }
   if (!confettiRunning){ confettiRunning = true; loopConfetti(); }
 }
-
 function loopConfetti(){
   fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
   confetti.forEach(p => {
@@ -241,12 +251,8 @@ function loopConfetti(){
     fxCtx.restore();
   });
   confetti = confetti.filter(p => p.life > 0 && p.y < fxCanvas.height + 30);
-  if (confetti.length){
-    requestAnimationFrame(loopConfetti);
-  } else {
-    confettiRunning = false;
-    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-  }
+  if (confetti.length){ requestAnimationFrame(loopConfetti); }
+  else { confettiRunning = false; fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); }
 }
 
 /* ============ ХЭШ ============ */
@@ -262,26 +268,34 @@ function hash(str){
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 }
 
-/* ============ ДАННЫЕ УРОВНЕЙ ============ */
-const RAW = ['MTk2MQ==','dG9reW8=','MTIw','b3BlbnNlc2FtZQ=='];
-const ANSWERS = RAW.map(b => hash(atob(b)));
-const TITLES = ['Дверь №1', 'Дверь №2', 'Дверь №3', 'Сейф'];
-const HINTS = [
-  'Я — год, когда человек впервые покинул Землю и полетел в космос.',
-  'Я — столица страны восходящего солнца. Напиши латиницей (5 букв).',
-  'Я — факториал пяти. Маленькое, но гордое число.',
-  'Фраза, открывающая пещеру разбойников, без пробела. Латиница.'
+/* ============ УРОВНИ (пароли закодированы в base64) ============ */
+const RAW = [
+  { enc: 'MTIzNA==',   type: 'digits'  }, // 1234
+  { enc: 'cXdlcnR5',   type: 'letters' }, // qwerty
+  { enc: 'YWRtaW4=',   type: 'letters' }, // admin
+  { enc: 'MDAwMA==',   type: 'digits'  }, // 0000
+  { enc: 'cGFzc3dvcmQ=', type: 'letters' }, // password
+  { enc: 'MTIzNDU=',   type: 'digits'  }, // 12345
+  { enc: 'bGV0bWVpbg==', type: 'letters' }, // letmein
+  { enc: 'ZHJhZ29u',   type: 'letters' }, // dragon
+  { enc: 'bW9ua2V5',   type: 'letters' }, // monkey
+  { enc: 'MTIzNDU2',   type: 'digits'  }  // 123456
 ];
-const EXTRA_HINTS = [
-  'Число из 4 цифр. Начинается на 1 и заканчивается на 1.',
-  'Слово начинается на "t", заканчивается на "o".',
-  'Число между 100 и 140, делится на 5 и на 24.',
-  '4 слова, слитно. Первое слово — "open".'
-];
+const LEVELS = RAW.map(r => {
+  const pw = atob(r.enc);
+  return {
+    password: pw,
+    hash: hash(pw.toLowerCase()),
+    length: pw.length,
+    firstLetter: pw[0].toLowerCase(),
+    type: r.type
+  };
+});
+const TOTAL = LEVELS.length;
 
 /* ============ ХРАНИЛИЩЕ ============ */
-const DB_KEY = 'pl_users_v1';
-const SESS_KEY = 'pl_sess_v1';
+const DB_KEY = 'pl_users_v2';
+const SESS_KEY = 'pl_sess_v2';
 const loadDB = () => JSON.parse(localStorage.getItem(DB_KEY) || '{}');
 const saveDB = d => localStorage.setItem(DB_KEY, JSON.stringify(d));
 
@@ -319,20 +333,20 @@ function screenRegister(){
   el(`
   <div class="card">
     <h1>Регистрация</h1>
-    <div class="sub">Создай аккаунт, чтобы начать игру.</div>
+    <div class="sub">Создай аккаунт.</div>
 
     <label>Логин</label>
     <input id="u" autocomplete="off" placeholder="hacker_01">
 
     <label>Пароль</label>
-    <input id="p" type="password" placeholder="мин. 4 символа">
+    <input id="p" type="password" placeholder="пиздец ——> 4 символа">
 
-    <label>Повтори пароль</label>
+    <label>пароль повтори❌</label>
     <input id="p2" type="password">
 
-    <button id="go">Создать аккаунт</button>
+    <button id="go">Создать аккаунт✅</button>
     <div class="msg" id="m"></div>
-    <span class="link" id="toLogin">Уже есть аккаунт? Войти</span>
+    <span class="link" id="toLogin">Войти</span>
   </div>`);
 
   ['u','p','p2'].forEach(id =>
@@ -352,7 +366,7 @@ function screenRegister(){
     if (p.length < 4)   return msg('Пароль слишком короткий', 'err');
     if (p !== p2)       return msg('Пароли не совпадают', 'err');
 
-    db[u] = { pass: hash(p), progress: 0, attempts: 0, bestTime: null };
+    db[u] = { pass: hash(p), progress: 0, attempts: 0, bestTime: null, extraHintLevel: -1 };
     saveDB(db);
     session = u;
     sessionStorage.setItem(SESS_KEY, u);
@@ -414,34 +428,49 @@ function screenGame(){
   const db = loadDB();
   const user = db[session];
   if (!user) { sessionStorage.removeItem(SESS_KEY); return screenRegister(); }
-  if (user.progress >= HINTS.length) return screenWin();
+  if (user.progress >= TOTAL) return screenWin();
 
   if (!timerInterval) startTimer();
 
   const i = user.progress;
-  const dots = HINTS.map((_, k) => `<div class="dot ${k < i ? 'on' : ''}"></div>`).join('');
-  const wrongOnLevel = user.attempts || 0;
-  const showHintBtn = wrongOnLevel >= 3;
-  const extraHintShown = (user.extraHintLevel === i);
+  const L = LEVELS[i];
+
+  const dots = LEVELS.map((_, k) => {
+    let cls = 'dot';
+    if (k < i) cls += ' on';
+    else if (k === i) cls += ' now';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+
+  const aster = '*'.repeat(L.length);
+  const typeLabel = L.type === 'digits' ? '🔢 только цифры' : '🔤 только буквы';
+  const showFirst = user.extraHintLevel === i;
 
   el(`
   <div class="card">
     <div class="progress">${dots}</div>
-    <div class="stage-num">Уровень ${i + 1} / ${HINTS.length}</div>
-    <h1>${TITLES[i]}</h1>
+    <div class="stage-num">Уровень ${i + 1} / ${TOTAL}</div>
+    <h1>Угадай пароль</h1>
 
     <div class="hud">
       <div class="chip">⏱ <b id="timer">${fmtTime(elapsedSec)}</b></div>
-      <div class="chip">🎯 попыток: <b>${wrongOnLevel}</b></div>
+      <div class="chip">🎯 попыток: <b>${user.attempts || 0}</b></div>
     </div>
 
-    <div class="hint">${HINTS[i]}</div>
-    ${extraHintShown ? `<div class="hint extra">💡 ${EXTRA_HINTS[i]}</div>` : ''}
+    <div class="lockbox">
+      <span class="aster">${aster}</span>
+    </div>
 
-    <label>Ответ</label>
-    <input id="ans" autocomplete="off" placeholder="...">
+    <div class="hint-row">
+      <div class="tag">Длина: <b>${L.length}</b></div>
+      <div class="tag">${typeLabel}</div>
+      ${showFirst ? `<div class="tag warn">Первая: <b>${L.firstLetter}</b></div>` : ''}
+    </div>
+
+    <label>Твой вариант</label>
+    <input id="ans" autocomplete="off" placeholder="введи пароль..." spellcheck="false">
     <button id="go">Проверить</button>
-    ${showHintBtn && !extraHintShown ? `<button class="hint-btn" id="hintBtn">💡 Показать подсказку</button>` : ''}
+    ${(user.attempts || 0) >= 3 && !showFirst ? `<button class="hint-btn" id="hintBtn">💡 Показать первую букву</button>` : ''}
     <div class="msg" id="m"></div>
   </div>`);
 
@@ -463,9 +492,9 @@ function screenGame(){
 
   document.getElementById('go').onclick = () => {
     const val = input.value.trim().toLowerCase();
-    if (!val) return msg('Введи ответ', 'err');
+    if (!val) return msg('Введи пароль', 'err');
 
-    if (hash(val) === ANSWERS[i]){
+    if (hash(val) === L.hash){
       db[session].progress = i + 1;
       db[session].attempts = 0;
       db[session].extraHintLevel = -1;
@@ -478,7 +507,7 @@ function screenGame(){
       saveDB(db);
       sfx.err();
       const att = db[session].attempts;
-      msg(att >= 3 ? '❌ Не подходит. Можно взять подсказку.' : '❌ Не подходит', 'err');
+      msg(att >= 3 ? '❌ Не подходит. Можно подсмотреть первую букву.' : '❌ Не подходит', 'err');
       input.classList.remove('shake');
       void input.offsetWidth;
       input.classList.add('shake');
@@ -489,7 +518,7 @@ function screenGame(){
         const btn = document.createElement('button');
         btn.className = 'hint-btn';
         btn.id = 'hintBtn';
-        btn.textContent = '💡 Показать подсказку';
+        btn.textContent = '💡 Показать первую букву';
         btn.onclick = () => {
           db[session].extraHintLevel = i;
           saveDB(db);
@@ -534,8 +563,8 @@ function screenWin(){
   el(`
   <div class="card">
     <div class="big">🏆</div>
-    <h1 style="text-align:center">Победа!</h1>
-    <div class="sub" style="text-align:center">Все пароли разгаданы.</div>
+    <h1 style="text-align:center">Все пароли взломаны!</h1>
+    <div class="sub" style="text-align:center">${TOTAL} из ${TOTAL} уровней пройдено.</div>
 
     <div class="hud">
       <div class="chip">⏱ твоё время: <b>${fmtTime(time)}</b></div>
