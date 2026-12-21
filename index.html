@@ -470,7 +470,7 @@ function screenGame(){
     <label>Твой вариант</label>
     <input id="ans" autocomplete="off" placeholder="введи пароль..." spellcheck="false">
     <button id="go">Проверить</button>
-    ${(user.attempts || 0) >= 3 && !showFirst ? `<button class="hint-btn" id="hintBtn">💡 Показать первую букву</button>` : ''}
+    ${(user.attempts || 0) >= 3 && !showFirst ? `<button class="hint-btn" id="hintBtn">думай бля!</button>` : ''}
     <div class="msg" id="m"></div>
   </div>`);
 
@@ -507,7 +507,7 @@ function screenGame(){
       saveDB(db);
       sfx.err();
       const att = db[session].attempts;
-      msg(att >= 3 ? '❌ Не подходит. Можно подсмотреть первую букву.' : '❌ Не подходит', 'err');
+      msg(att >= 3 ? '❌ Не подходит. думай бля.' : '❌ Не подходит', 'err');
       input.classList.remove('shake');
       void input.offsetWidth;
       input.classList.add('shake');
@@ -518,7 +518,7 @@ function screenGame(){
         const btn = document.createElement('button');
         btn.className = 'hint-btn';
         btn.id = 'hintBtn';
-        btn.textContent = '💡 Показать первую букву';
+        btn.textContent = 'надо жми';
         btn.onclick = () => {
           db[session].extraHintLevel = i;
           saveDB(db);
@@ -576,7 +576,7 @@ function screenWin(){
       ${lbHtml}
     </div>
 
-    <button id="again">Пройти заново</button>
+    <button id="again">НЕ ЖМИ</button>
     <span class="link" id="logout">Выйти из аккаунта</span>
   </div>`);
 
