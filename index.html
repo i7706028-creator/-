@@ -1,610 +1,902 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>угадай пароль бля!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>ENIGMA ROOM</title>
+
 <style>
-  :root{
-    --bg:#0b0f17; --panel:#121a26; --line:#1f2b3d;
-    --acc:#31d0aa; --acc2:#4ea8ff; --txt:#e6eefc; --mut:#7d8ba3;
-    --err:#ff5c7a; --warn:#ffb84d;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0; min-height:100vh; overflow:hidden;
-    background:
-      radial-gradient(900px 500px at 10% -10%, #16304a 0%, transparent 60%),
-      radial-gradient(700px 500px at 110% 110%, #1a3b33 0%, transparent 60%),
-      var(--bg);
-    color:var(--txt); font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-    display:flex; align-items:center; justify-content:center; padding:20px;
-  }
-  #snow{position:fixed; inset:0; pointer-events:none; z-index:0}
-  #fx  {position:fixed; inset:0; pointer-events:none; z-index:5}
-  #app {width:100%; max-width:520px; position:relative; z-index:1}
+:root {
+    --bg: #101116;
+    --panel: #181a22;
+    --panel2: #20232d;
+    --text: #f0f1f5;
+    --muted: #9297a7;
+    --accent: #8b83ff;
+    --border: #2b2e3a;
+    --green: #63d6a0;
+    --red: #ff7777;
+}
 
-  .card{
-    background:rgba(18,26,38,.85); border:1px solid var(--line);
-    border-radius:18px; padding:28px; backdrop-filter:blur(10px);
-    box-shadow:0 20px 60px rgba(0,0,0,.5);
-    animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes cardIn{
-    from{opacity:0; transform:translateY(24px) scale(.97)}
-    to{opacity:1; transform:translateY(0) scale(1)}
-  }
+* {
+    box-sizing: border-box;
+}
 
-  h1{
-    font-size:22px; margin:0 0 6px; letter-spacing:.5px;
-    animation:titleIn .55s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes titleIn{
-    from{opacity:0; transform:translateY(-10px)}
-    to{opacity:1; transform:translateY(0)}
-  }
-  .sub{color:var(--mut); font-size:13px; margin-bottom:22px}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
 
-  label{display:block; font-size:12px; color:var(--mut); margin:14px 0 6px; text-transform:uppercase; letter-spacing:1px}
-  input{
-    width:100%; padding:13px 14px; border-radius:11px; border:1px solid var(--line);
-    background:#0d1520; color:var(--txt); font-size:15px; outline:none; transition:.2s;
-    letter-spacing:1px;
-  }
-  input:focus{border-color:var(--acc); box-shadow:0 0 0 3px rgba(49,208,170,.15)}
+button, input, textarea, select {
+    font: inherit;
+}
 
-  button{
-    width:100%; margin-top:22px; padding:13px; border:none; border-radius:11px;
-    background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#04121a;
-    font-weight:700; font-size:15px; cursor:pointer; letter-spacing:.3px;
-    opacity:0; transform:translateY(14px) scale(.96);
-    animation:btnIn .55s cubic-bezier(.2,.8,.2,1) forwards;
-    animation-delay:.15s;
-    transition:filter .2s, transform .2s, box-shadow .2s;
-    box-shadow:0 6px 20px rgba(49,208,170,.25);
-  }
-  @keyframes btnIn{to{opacity:1; transform:translateY(0) scale(1)}}
-  button:hover{
-    filter:brightness(1.1);
-    transform:translateY(-2px) scale(1.01);
-    box-shadow:0 10px 28px rgba(49,208,170,.4);
-  }
-  button:active{transform:translateY(0) scale(.98)}
-  button:disabled{opacity:.5; cursor:not-allowed; transform:none}
+button {
+    cursor: pointer;
+}
 
-  .link{
-    color:var(--acc2); cursor:pointer; font-size:13px; text-align:center;
-    margin-top:16px; display:block; opacity:0; animation:btnIn .5s .3s forwards;
-  }
-  .link:hover{text-decoration:underline}
+.hidden {
+    display: none !important;
+}
 
-  .msg{font-size:13px; margin-top:12px; min-height:18px}
-  .msg.err{color:var(--err)}
-  .msg.ok{color:var(--acc)}
+.auth {
+    width: min(420px, calc(100% - 32px));
+    margin: 10vh auto;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
 
-  .progress{display:flex; gap:6px; margin-bottom:20px}
-  .dot{flex:1; height:5px; border-radius:99px; background:#1c2839; transition:.3s}
-  .dot.on{background:linear-gradient(90deg,var(--acc),var(--acc2))}
-  .dot.now{background:var(--warn)}
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-align: center;
+}
 
-  .hud{
-    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
-    margin-bottom:14px; font-size:12px; color:var(--mut);
-  }
-  .hud b{color:var(--txt); font-weight:600; margin-left:4px}
-  .hud .chip{
-    background:#0d1520; border:1px solid var(--line);
-    padding:6px 10px; border-radius:8px;
-    display:flex; align-items:center; gap:4px;
-  }
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 25px;
+}
 
-  .lockbox{
-    display:flex; align-items:center; justify-content:center; gap:14px;
-    padding:16px; margin:6px 0 18px;
-    background:#0d1520; border:1px solid var(--line); border-radius:12px;
-    font-family:'Consolas',monospace; font-size:24px; letter-spacing:6px;
-    color:var(--warn);
-    animation:cardIn .6s .1s both;
-  }
-  .lockbox .aster{color:var(--mut)}
+.field {
+    margin: 15px 0;
+}
 
-  .hint-row{
-    display:flex; gap:8px; flex-wrap:wrap;
-    font-size:12px; margin-bottom:14px;
-  }
-  .tag{
-    background:#0d1520; border:1px solid var(--line);
-    padding:5px 10px; border-radius:8px; color:var(--mut);
-  }
-  .tag b{color:var(--txt)}
-  .tag.warn{border-color:var(--warn); color:var(--warn)}
-  .tag.warn b{color:var(--warn)}
+.field label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
 
-  .stage-num{font-size:12px; color:var(--acc); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px}
-  .big{font-size:44px; text-align:center; margin:6px 0 10px}
-  .shake{animation:sh .35s}
-  @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    color: var(--text);
+    background: #11131a;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
 
-  .hint-btn{
-    background:transparent; border:1px solid var(--warn); color:var(--warn);
-    padding:8px; font-size:13px; margin-top:10px; opacity:1; transform:none;
-    animation:none; box-shadow:none;
-  }
-  .hint-btn:hover{background:rgba(255,184,77,.1); box-shadow:none; transform:none}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+}
 
-  .leaderboard{margin-top:22px; border-top:1px solid var(--line); padding-top:16px}
-  .leaderboard h2{font-size:13px; color:var(--mut); text-transform:uppercase; letter-spacing:1px; margin:0 0 10px}
-  .lb-row{display:flex; justify-content:space-between; font-size:13px; padding:6px 0; border-bottom:1px dashed var(--line)}
-  .lb-row:last-child{border-bottom:none}
-  .lb-row .name{color:var(--txt); font-weight:600}
-  .lb-row .time{color:var(--acc)}
-  .lb-row.me .name{color:var(--acc2)}
-  .lb-empty{color:var(--mut); font-size:13px}
+textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+.primary {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.primary:hover {
+    opacity: .88;
+}
+
+.secondary {
+    padding: 11px 15px;
+    color: var(--text);
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.switch {
+    color: var(--accent);
+    cursor: pointer;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.message {
+    font-size: 13px;
+    margin-top: 12px;
+    color: var(--red);
+}
+
+header {
+    height: 66px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: #14151c;
+}
+
+.header-logo {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.welcome {
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 28px 0 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 15px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.secret {
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--green);
+    margin: 18px 0;
+    word-break: break-all;
+}
+
+.tool {
+    margin-top: 18px;
+}
+
+.tool textarea {
+    margin: 10px 0;
+}
+
+.tool-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tool-row button {
+    flex: 1;
+    min-width: 100px;
+}
+
+.result {
+    margin-top: 13px;
+    padding: 13px;
+    background: #101219;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    min-height: 45px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.status {
+    color: var(--green);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.review {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 0 16px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .auth {
+        margin-top: 7vh;
+        padding: 23px;
+    }
+}
 </style>
 </head>
+
 <body>
-<canvas id="snow"></canvas>
-<canvas id="fx"></canvas>
-<div id="app"></div>
+
+<!-- AUTH -->
+<section id="authScreen" class="auth">
+    <div class="logo">ENIGMA ROOM</div>
+    <div class="subtitle">PRIVATE CRYPTOGRAPHIC SPACE</div>
+
+    <div id="registerForm">
+        <h3>Создание аккаунта</h3>
+
+        <div class="field">
+            <label>Имя пользователя</label>
+            <input id="regName" maxlength="24"
+                   placeholder="Введите ник">
+        </div>
+
+        <div class="field">
+            <label>Пароль</label>
+            <input id="regPassword" type="password"
+                   placeholder="Минимум 6 символов">
+        </div>
+
+        <button class="primary" onclick="register()">
+            Создать аккаунт
+        </button>
+
+        <div class="switch" onclick="showLogin()">
+            Уже есть аккаунт? Войти
+        </div>
+    </div>
+
+    <div id="loginForm" class="hidden">
+        <h3>Вход в систему</h3>
+
+        <div class="field">
+            <label>Имя пользователя</label>
+            <input id="loginName" maxlength="24"
+                   placeholder="Ваш ник">
+        </div>
+
+        <div class="field">
+            <label>Пароль</label>
+            <input id="loginPassword" type="password"
+                   placeholder="Ваш пароль">
+        </div>
+
+        <button class="primary" onclick="login()">
+            Войти
+        </button>
+
+        <div class="switch" onclick="showRegister()">
+            Нет аккаунта? Зарегистрироваться
+        </div>
+    </div>
+
+    <div id="authMessage" class="message"></div>
+</section>
+
+
+<!-- MAIN SITE -->
+<div id="site" class="hidden">
+
+<header>
+    <div class="header-logo">ENIGMA ROOM</div>
+
+    <div class="header-right">
+        <span id="usernameDisplay"></span>
+        <button class="secondary" onclick="logout()">
+            Выйти
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Рабочее пространство</h1>
+        <p>Инструменты обработки, преобразования и анализа текста.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>CRYPTOGRAPHY</h3>
+            <p>
+                Инструменты шифрования и преобразования
+                текстовых сообщений.
+            </p>
+            <div class="status">SYSTEM AVAILABLE</div>
+        </div>
+
+        <div class="card">
+            <h3>USER PROFILE</h3>
+            <p>Текущий пользователь:</p>
+            <strong id="profileName">---</strong>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">SECRET MESSAGE</h2>
+
+    <div class="card">
+        <p>Получено зашифрованное сообщение:</p>
+
+        <div class="secret">U0VDUkVU</div>
+
+        <p>Подсказка: Base64</p>
+
+        <div class="field">
+            <label>Введите расшифрованное сообщение</label>
+            <input id="secretAnswer"
+                   placeholder="Ваш ответ">
+        </div>
+
+        <button class="primary"
+                onclick="checkSecret()">
+            Проверить
+        </button>
+
+        <div id="secretResult" class="message"></div>
+    </div>
+
+    <h2 class="section-title">CRYPTO LAB</h2>
+
+    <div class="card tool">
+        <h3>Текстовый инструмент</h3>
+
+        <div class="field">
+            <label>Исходный текст</label>
+            <textarea id="sourceText"
+                placeholder="Введите текст для обработки..."></textarea>
+        </div>
+
+        <div class="field">
+            <label>Метод обработки</label>
+            <select id="method">
+                <option value="base64">Base64</option>
+                <option value="caesar">Caesar</option>
+                <option value="reverse">Reverse</option>
+                <option value="hex">HEX</option>
+                <option value="rot13">ROT13</option>
+            </select>
+        </div>
+
+        <div id="shiftField" class="field hidden">
+            <label>Сдвиг Цезаря</label>
+            <input id="shift" type="number" value="3"
+                   min="-1000" max="1000">
+        </div>
+
+        <div class="tool-row">
+            <button class="primary"
+                    onclick="processText('encode')">
+                Зашифровать
+            </button>
+
+            <button class="secondary"
+                    onclick="processText('decode')">
+                Расшифровать
+            </button>
+        </div>
+
+        <div class="field">
+            <label>Результат</label>
+            <div id="output" class="result">
+                Здесь появится результат...
+            </div>
+        </div>
+
+        <div class="tool-row">
+            <button class="secondary"
+                    onclick="copyResult()">
+                Копировать
+            </button>
+
+            <button class="secondary"
+                    onclick="clearTool()">
+                Очистить
+            </button>
+        </div>
+
+        <div id="toolStatus" class="status"></div>
+    </div>
+
+    <h2 class="section-title">SYSTEM INFORMATION</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>LOCAL STORAGE</h3>
+            <p>Данные аккаунта хранятся в браузере.</p>
+        </div>
+
+        <div class="card">
+            <h3>CRYPTO ENGINE</h3>
+            <p>Текстовые операции выполняются локально.</p>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <a class="review"
+       href="https://t.me/Rregist_bot"
+       target="_blank"
+       rel="noopener noreferrer">
+        ✉ Написать отзыв
+    </a>
+
+    <p>ENIGMA ROOM · AN INDEPENDENT CRYPTO PROJECT</p>
+    <p>© 2026</p>
+</footer>
+
+</div>
+
 
 <script>
-/* ============ ЗВУКИ ============ */
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let actx = null;
-function beep(freq, dur, type = 'sine', vol = 0.08){
-  try{
-    if (!actx) actx = new AudioCtx();
-    if (actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator();
-    const g = actx.createGain();
-    o.type = type;
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
-    o.connect(g).connect(actx.destination);
-    o.start();
-    o.stop(actx.currentTime + dur);
-  }catch(e){}
-}
-const sfx = {
-  ok:  () => { beep(660, .12); setTimeout(() => beep(880, .18), 100); },
-  err: () => beep(180, .2, 'square', .06),
-  win: () => { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 100)); },
-  pop: () => beep(880, .05, 'sine', .04)
-};
+const ACCOUNT_KEY = "enigma_room_account";
+const SESSION_KEY = "enigma_room_session";
 
-/* ============ СНЕГ ============ */
-(function(){
-  const c = document.getElementById('snow');
-  const ctx = c.getContext('2d');
-  let W, H, flakes = [];
-  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
-  resize(); addEventListener('resize', resize);
-  const COUNT = Math.min(180, Math.floor(innerWidth / 8));
-  function make(){
-    return {
-      x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() * 2.2 + 0.6,
-      s: Math.random() * 0.8 + 0.3,
-      d: Math.random() * 0.7 - 0.35,
-      a: Math.random() * 0.5 + 0.3,
-      t: Math.random() * Math.PI * 2
-    };
-  }
-  for (let i = 0; i < COUNT; i++) flakes.push(make());
-  function tick(){
-    ctx.clearRect(0, 0, W, H);
-    for (const f of flakes){
-      f.t += 0.01;
-      f.x += f.d + Math.sin(f.t) * 0.4;
-      f.y += f.s;
-      if (f.y > H + 5){ f.y = -5; f.x = Math.random() * W; }
-      if (f.x > W + 5) f.x = -5;
-      if (f.x < -5) f.x = W + 5;
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(220,235,255,${f.a})`;
-      ctx.shadowBlur = 6;
-      ctx.shadowColor = 'rgba(200,225,255,.6)';
-      ctx.fill();
+function getAccount() {
+    try {
+        return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
+    } catch {
+        return null;
     }
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(tick);
-  }
-  tick();
-})();
-
-/* ============ КОНФЕТТИ ============ */
-const fxCanvas = document.getElementById('fx');
-const fxCtx = fxCanvas.getContext('2d');
-let confetti = [], confettiRunning = false;
-function resizeFx(){ fxCanvas.width = innerWidth; fxCanvas.height = innerHeight; }
-resizeFx(); addEventListener('resize', resizeFx);
-
-function spawnConfetti(n = 140){
-  for (let i = 0; i < n; i++){
-    confetti.push({
-      x: Math.random() * fxCanvas.width,
-      y: -20 - Math.random() * fxCanvas.height,
-      vx: Math.random() * 4 - 2,
-      vy: Math.random() * 3 + 2,
-      size: Math.random() * 8 + 4,
-      color: ['#31d0aa', '#4ea8ff', '#ffb84d', '#ff5c7a', '#e6eefc'][Math.floor(Math.random() * 5)],
-      rot: Math.random() * Math.PI,
-      vr: Math.random() * 0.2 - 0.1,
-      life: 1
-    });
-  }
-  if (!confettiRunning){ confettiRunning = true; loopConfetti(); }
-}
-function loopConfetti(){
-  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-  confetti.forEach(p => {
-    p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.rot += p.vr; p.life -= 0.004;
-    fxCtx.save();
-    fxCtx.translate(p.x, p.y);
-    fxCtx.rotate(p.rot);
-    fxCtx.globalAlpha = Math.max(0, p.life);
-    fxCtx.fillStyle = p.color;
-    fxCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
-    fxCtx.restore();
-  });
-  confetti = confetti.filter(p => p.life > 0 && p.y < fxCanvas.height + 30);
-  if (confetti.length){ requestAnimationFrame(loopConfetti); }
-  else { confettiRunning = false; fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); }
 }
 
-/* ============ ХЭШ ============ */
-function hash(str){
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0; i < str.length; i++){
-    const ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+function showMessage(text, color = "var(--red)") {
+    const element = document.getElementById("authMessage");
+    element.textContent = text;
+    element.style.color = color;
 }
 
-/* ============ УРОВНИ (пароли закодированы в base64) ============ */
-const RAW = [
-  { enc: 'MTIzNA==',   type: 'digits'  }, // 1234
-  { enc: 'cXdlcnR5',   type: 'letters' }, // qwerty
-  { enc: 'YWRtaW4=',   type: 'letters' }, // admin
-  { enc: 'MDAwMA==',   type: 'digits'  }, // 0000
-  { enc: 'cGFzc3dvcmQ=', type: 'letters' }, // password
-  { enc: 'MTIzNDU=',   type: 'digits'  }, // 12345
-  { enc: 'bGV0bWVpbg==', type: 'letters' }, // letmein
-  { enc: 'ZHJhZ29u',   type: 'letters' }, // dragon
-  { enc: 'bW9ua2V5',   type: 'letters' }, // monkey
-  { enc: 'MTIzNDU2',   type: 'digits'  }  // 123456
-];
-const LEVELS = RAW.map(r => {
-  const pw = atob(r.enc);
-  return {
-    password: pw,
-    hash: hash(pw.toLowerCase()),
-    length: pw.length,
-    firstLetter: pw[0].toLowerCase(),
-    type: r.type
-  };
-});
-const TOTAL = LEVELS.length;
-
-/* ============ ХРАНИЛИЩЕ ============ */
-const DB_KEY = 'pl_users_v2';
-const SESS_KEY = 'pl_sess_v2';
-const loadDB = () => JSON.parse(localStorage.getItem(DB_KEY) || '{}');
-const saveDB = d => localStorage.setItem(DB_KEY, JSON.stringify(d));
-
-let session = null;
-let timerInterval = null;
-let elapsedSec = 0;
-
-const app = document.getElementById('app');
-const el  = html => app.innerHTML = html;
-const msg = (text, type) => {
-  const m = document.getElementById('m');
-  if (m){ m.textContent = text; m.className = 'msg ' + (type || ''); }
-};
-const fmtTime = s => {
-  const m = Math.floor(s / 60), sec = s % 60;
-  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-};
-
-/* ============ ТАЙМЕР ============ */
-function startTimer(){
-  stopTimer();
-  timerInterval = setInterval(() => {
-    elapsedSec++;
-    const tEl = document.getElementById('timer');
-    if (tEl) tEl.textContent = fmtTime(elapsedSec);
-  }, 1000);
-}
-function stopTimer(){
-  if (timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+function showRegister() {
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("hidden");
+    showMessage("");
 }
 
-/* ============ РЕГИСТРАЦИЯ ============ */
-function screenRegister(){
-  stopTimer();
-  el(`
-  <div class="card">
-    <h1>Регистрация</h1>
-    <div class="sub">Создай аккаунт.</div>
-
-    <label>Логин</label>
-    <input id="u" autocomplete="off" placeholder="hacker_01">
-
-    <label>Пароль</label>
-    <input id="p" type="password" placeholder="пиздец ——> 4 символа">
-
-    <label>пароль повтори❌</label>
-    <input id="p2" type="password">
-
-    <button id="go">Создать аккаунт✅</button>
-    <div class="msg" id="m"></div>
-    <span class="link" id="toLogin">Войти</span>
-  </div>`);
-
-  ['u','p','p2'].forEach(id =>
-    document.getElementById(id).addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('go').click();
-    })
-  );
-
-  document.getElementById('go').onclick = () => {
-    const u  = document.getElementById('u').value.trim();
-    const p  = document.getElementById('p').value;
-    const p2 = document.getElementById('p2').value;
-    const db = loadDB();
-
-    if (u.length < 3)   return msg('Логин слишком короткий', 'err');
-    if (db[u])          return msg('Логин уже занят', 'err');
-    if (p.length < 4)   return msg('Пароль слишком короткий', 'err');
-    if (p !== p2)       return msg('Пароли не совпадают', 'err');
-
-    db[u] = { pass: hash(p), progress: 0, attempts: 0, bestTime: null, extraHintLevel: -1 };
-    saveDB(db);
-    session = u;
-    sessionStorage.setItem(SESS_KEY, u);
-    elapsedSec = 0;
-    msg('✅ Аккаунт создан!', 'ok');
-    sfx.ok();
-    setTimeout(screenGame, 600);
-  };
-
-  document.getElementById('toLogin').onclick = screenLogin;
+function showLogin() {
+    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("loginForm").classList.remove("hidden");
+    showMessage("");
 }
 
-/* ============ ВХОД ============ */
-function screenLogin(){
-  stopTimer();
-  el(`
-  <div class="card">
-    <h1>Вход</h1>
-    <div class="sub">Введи данные, чтобы продолжить.</div>
+async function hashPassword(password, salt) {
+    if (!crypto.subtle) {
+        throw new Error(
+            "Для регистрации откройте сайт через HTTPS или localhost."
+        );
+    }
 
-    <label>Логин</label>
-    <input id="u" autocomplete="off">
+    const encoder = new TextEncoder();
 
-    <label>Пароль</label>
-    <input id="p" type="password">
+    const key = await crypto.subtle.importKey(
+        "raw",
+        encoder.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
 
-    <button id="go">Войти</button>
-    <div class="msg" id="m"></div>
-    <span class="link" id="toReg">Нет аккаунта? Зарегистрироваться</span>
-  </div>`);
+    const bits = await crypto.subtle.deriveBits({
+        name: "PBKDF2",
+        salt: encoder.encode(salt),
+        iterations: 120000,
+        hash: "SHA-256"
+    }, key, 256);
 
-  ['u','p'].forEach(id =>
-    document.getElementById(id).addEventListener('keydown', e => {
-      if (e.key === 'Enter') document.getElementById('go').click();
-    })
-  );
-
-  document.getElementById('go').onclick = () => {
-    const u  = document.getElementById('u').value.trim();
-    const p  = document.getElementById('p').value;
-    const db = loadDB();
-
-    if (!db[u])                 return msg('Игрок не найден', 'err');
-    if (db[u].pass !== hash(p)) return msg('Неверный пароль', 'err');
-
-    session = u;
-    sessionStorage.setItem(SESS_KEY, u);
-    elapsedSec = 0;
-    msg('✅ Добро пожаловать!', 'ok');
-    sfx.ok();
-    setTimeout(screenGame, 500);
-  };
-
-  document.getElementById('toReg').onclick = screenRegister;
+    return Array.from(new Uint8Array(bits))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
 }
 
-/* ============ ИГРА ============ */
-function screenGame(){
-  const db = loadDB();
-  const user = db[session];
-  if (!user) { sessionStorage.removeItem(SESS_KEY); return screenRegister(); }
-  if (user.progress >= TOTAL) return screenWin();
+async function register() {
+    const name = document.getElementById("regName")
+        .value.trim();
 
-  if (!timerInterval) startTimer();
+    const password = document.getElementById("regPassword")
+        .value;
 
-  const i = user.progress;
-  const L = LEVELS[i];
+    if (!name || !password) {
+        return showMessage("Заполните все поля.");
+    }
 
-  const dots = LEVELS.map((_, k) => {
-    let cls = 'dot';
-    if (k < i) cls += ' on';
-    else if (k === i) cls += ' now';
-    return `<div class="${cls}"></div>`;
-  }).join('');
+    if (name.length < 3) {
+        return showMessage("Ник должен содержать минимум 3 символа.");
+    }
 
-  const aster = '*'.repeat(L.length);
-  const typeLabel = L.type === 'digits' ? '🔢 только цифры' : '🔤 только буквы';
-  const showFirst = user.extraHintLevel === i;
+    if (password.length < 6) {
+        return showMessage("Пароль должен содержать минимум 6 символов.");
+    }
 
-  el(`
-  <div class="card">
-    <div class="progress">${dots}</div>
-    <div class="stage-num">Уровень ${i + 1} / ${TOTAL}</div>
-    <h1>Угадай пароль</h1>
+    if (getAccount()) {
+        return showMessage("Аккаунт уже существует. Войдите.");
+    }
 
-    <div class="hud">
-      <div class="chip">⏱ <b id="timer">${fmtTime(elapsedSec)}</b></div>
-      <div class="chip">🎯 попыток: <b>${user.attempts || 0}</b></div>
-    </div>
+    try {
+        const salt = crypto.randomUUID();
 
-    <div class="lockbox">
-      <span class="aster">${aster}</span>
-    </div>
+        const passwordHash = await hashPassword(password, salt);
 
-    <div class="hint-row">
-      <div class="tag">Длина: <b>${L.length}</b></div>
-      <div class="tag">${typeLabel}</div>
-      ${showFirst ? `<div class="tag warn">Первая: <b>${L.firstLetter}</b></div>` : ''}
-    </div>
-
-    <label>Твой вариант</label>
-    <input id="ans" autocomplete="off" placeholder="введи пароль..." spellcheck="false">
-    <button id="go">Проверить</button>
-    ${(user.attempts || 0) >= 3 && !showFirst ? `<button class="hint-btn" id="hintBtn">думай бля!</button>` : ''}
-    <div class="msg" id="m"></div>
-  </div>`);
-
-  const input = document.getElementById('ans');
-  input.focus();
-  input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') document.getElementById('go').click();
-  });
-
-  const hintBtn = document.getElementById('hintBtn');
-  if (hintBtn){
-    hintBtn.onclick = () => {
-      db[session].extraHintLevel = i;
-      saveDB(db);
-      sfx.pop();
-      screenGame();
-    };
-  }
-
-  document.getElementById('go').onclick = () => {
-    const val = input.value.trim().toLowerCase();
-    if (!val) return msg('Введи пароль', 'err');
-
-    if (hash(val) === L.hash){
-      db[session].progress = i + 1;
-      db[session].attempts = 0;
-      db[session].extraHintLevel = -1;
-      saveDB(db);
-      sfx.ok();
-      msg('✅ Верно!', 'ok');
-      setTimeout(screenGame, 700);
-    } else {
-      db[session].attempts = (db[session].attempts || 0) + 1;
-      saveDB(db);
-      sfx.err();
-      const att = db[session].attempts;
-      msg(att >= 3 ? '❌ Не подходит. думай бля.' : '❌ Не подходит', 'err');
-      input.classList.remove('shake');
-      void input.offsetWidth;
-      input.classList.add('shake');
-      input.select();
-      const attEl = document.querySelector('.hud .chip:last-child b');
-      if (attEl) attEl.textContent = att;
-      if (att >= 3 && !document.getElementById('hintBtn') && db[session].extraHintLevel !== i){
-        const btn = document.createElement('button');
-        btn.className = 'hint-btn';
-        btn.id = 'hintBtn';
-        btn.textContent = 'надо жми';
-        btn.onclick = () => {
-          db[session].extraHintLevel = i;
-          saveDB(db);
-          sfx.pop();
-          screenGame();
+        const account = {
+            name,
+            salt,
+            passwordHash
         };
-        const m = document.getElementById('m');
-        m.parentNode.insertBefore(btn, m);
-      }
+
+        localStorage.setItem(
+            ACCOUNT_KEY,
+            JSON.stringify(account)
+        );
+
+        localStorage.setItem(SESSION_KEY, "true");
+
+        openSite(name);
+    } catch (error) {
+        showMessage(error.message || "Ошибка регистрации.");
     }
-  };
 }
 
-/* ============ ФИНАЛ ============ */
-function screenWin(){
-  stopTimer();
-  const db = loadDB();
-  const user = db[session];
-  const time = elapsedSec;
+async function login() {
+    const name = document.getElementById("loginName")
+        .value.trim();
 
-  if (!user.bestTime || time < user.bestTime){
-    user.bestTime = time;
-    saveDB(db);
-  }
+    const password = document.getElementById("loginPassword")
+        .value;
 
-  sfx.win();
-  spawnConfetti(160);
+    const account = getAccount();
 
-  const lb = Object.entries(db)
-    .filter(([, v]) => v.bestTime != null)
-    .sort((a, b) => a[1].bestTime - b[1].bestTime)
-    .slice(0, 5);
+    if (!account) {
+        return showMessage("Аккаунт не найден.");
+    }
 
-  const lbHtml = lb.length
-    ? lb.map(([name, v], idx) =>
-        `<div class="lb-row ${name === session ? 'me' : ''}">
-           <span class="name">${idx + 1}. ${name}</span>
-           <span class="time">${fmtTime(v.bestTime)}</span>
-         </div>`).join('')
-    : '<div class="lb-empty">Пока никто не прошёл. Будь первым!</div>';
+    if (!name || !password) {
+        return showMessage("Заполните все поля.");
+    }
 
-  el(`
-  <div class="card">
-    <div class="big">🏆</div>
-    <h1 style="text-align:center">Все пароли взломаны!</h1>
-    <div class="sub" style="text-align:center">${TOTAL} из ${TOTAL} уровней пройдено.</div>
+    try {
+        const hash = await hashPassword(
+            password,
+            account.salt
+        );
 
-    <div class="hud">
-      <div class="chip">⏱ твоё время: <b>${fmtTime(time)}</b></div>
-      <div class="chip">🥇 рекорд: <b>${fmtTime(user.bestTime)}</b></div>
-    </div>
+        if (
+            name.toLowerCase() !== account.name.toLowerCase() ||
+            hash !== account.passwordHash
+        ) {
+            return showMessage("Неверный ник или пароль.");
+        }
 
-    <div class="leaderboard">
-      <h2>Таблица рекордов</h2>
-      ${lbHtml}
-    </div>
+        localStorage.setItem(SESSION_KEY, "true");
+        openSite(account.name);
 
-    <button id="again">НЕ ЖМИ</button>
-    <span class="link" id="logout">Выйти из аккаунта</span>
-  </div>`);
-
-  document.getElementById('again').onclick = () => {
-    const db = loadDB();
-    db[session].progress = 0;
-    db[session].attempts = 0;
-    db[session].extraHintLevel = -1;
-    saveDB(db);
-    elapsedSec = 0;
-    screenGame();
-  };
-
-  document.getElementById('logout').onclick = () => {
-    session = null;
-    sessionStorage.removeItem(SESS_KEY);
-    stopTimer();
-    screenRegister();
-  };
+    } catch (error) {
+        showMessage(error.message || "Ошибка входа.");
+    }
 }
 
-/* ============ СТАРТ ============ */
-(function init(){
-  const saved = sessionStorage.getItem(SESS_KEY);
-  const db = loadDB();
-  if (saved && db[saved]){ session = saved; screenGame(); }
-  else { screenRegister(); }
-})();
+function openSite(name) {
+    document.getElementById("authScreen")
+        .classList.add("hidden");
+
+    document.getElementById("site")
+        .classList.remove("hidden");
+
+    document.getElementById("usernameDisplay")
+        .textContent = name;
+
+    document.getElementById("profileName")
+        .textContent = name;
+}
+
+function logout() {
+    localStorage.removeItem(SESSION_KEY);
+
+    document.getElementById("site")
+        .classList.add("hidden");
+
+    document.getElementById("authScreen")
+        .classList.remove("hidden");
+
+    showLogin();
+}
+
+function checkSession() {
+    const account = getAccount();
+
+    if (
+        account &&
+        localStorage.getItem(SESSION_KEY) === "true"
+    ) {
+        openSite(account.name);
+    }
+}
+
+function checkSecret() {
+    const answer = document.getElementById("secretAnswer")
+        .value.trim().toUpperCase();
+
+    const result = document.getElementById("secretResult");
+
+    if (answer === "SECRET") {
+        result.style.color = "var(--green)";
+        result.textContent = "Верно. Сообщение расшифровано.";
+    } else {
+        result.style.color = "var(--red)";
+        result.textContent = "Ответ неверный. Проверьте кодировку.";
+    }
+}
+
+document.getElementById("method").addEventListener(
+    "change",
+    function() {
+        document.getElementById("shiftField")
+            .classList.toggle(
+                "hidden",
+                this.value !== "caesar"
+            );
+    }
+);
+
+function base64Encode(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+
+    bytes.forEach(byte => {
+        binary += String.fromCharCode(byte);
+    });
+
+    return btoa(binary);
+}
+
+function base64Decode(text) {
+    const binary = atob(text.trim());
+
+    const bytes = Uint8Array.from(
+        binary,
+        char => char.charCodeAt(0)
+    );
+
+    return new TextDecoder("utf-8", {
+        fatal: true
+    }).decode(bytes);
+}
+
+function caesar(text, shift) {
+    const ru = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    const en = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    return Array.from(text).map(char => {
+        const upper = char.toUpperCase();
+
+        let alphabet = null;
+
+        if (ru.includes(upper)) alphabet = ru;
+        if (en.includes(upper)) alphabet = en;
+
+        if (!alphabet) return char;
+
+        const index = alphabet.indexOf(upper);
+        const next = (
+            (index + shift) % alphabet.length +
+            alphabet.length
+        ) % alphabet.length;
+
+        const converted = alphabet[next];
+
+        return char === upper
+            ? converted
+            : converted.toLowerCase();
+
+    }).join("");
+}
+
+function rot13(text) {
+    return text.replace(/[a-zA-Z]/g, char => {
+        const base = char <= "Z" ? 65 : 97;
+
+        return String.fromCharCode(
+            (char.charCodeAt(0) - base + 13) % 26 + base
+        );
+    });
+}
+
+function hexEncode(text) {
+    return Array.from(new TextEncoder().encode(text))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join(" ");
+}
+
+function hexDecode(text) {
+    const cleaned = text.trim();
+
+    if (!cleaned) return "";
+
+    const parts = cleaned.split(/[\s,]+/);
+
+    if (parts.some(part => !/^[0-9a-fA-F]{2}$/.test(part))) {
+        throw new Error("Неверный HEX-формат.");
+    }
+
+    const bytes = new Uint8Array(
+        parts.map(part => parseInt(part, 16))
+    );
+
+    return new TextDecoder("utf-8", {
+        fatal: true
+    }).decode(bytes);
+}
+
+function processText(mode) {
+    const text = document.getElementById("sourceText").value;
+    const method = document.getElementById("method").value;
+
+    const output = document.getElementById("output");
+    const status = document.getElementById("toolStatus");
+
+    if (!text.trim()) {
+        output.textContent = "Введите текст.";
+        status.textContent = "";
+        return;
+    }
+
+    try {
+        let result = "";
+
+        switch (method) {
+            case "base64":
+                result = mode === "encode"
+                    ? base64Encode(text)
+                    : base64Decode(text);
+                break;
+
+            case "caesar": {
+                const shift = Number(
+                    document.getElementById("shift").value
+                );
+
+                if (!Number.isInteger(shift)) {
+                    throw new Error("Введите целое число.");
+                }
+
+                result = caesar(
+                    text,
+                    mode === "encode" ? shift : -shift
+                );
+                break;
+            }
+
+            case "reverse":
+                result = Array.from(text).reverse().join("");
+                break;
+
+            case "hex":
+                result = mode === "encode"
+                    ? hexEncode(text)
+                    : hexDecode(text);
+                break;
+
+            case "rot13":
+                result = rot13(text);
+                break;
+
+            default:
+                throw new Error("Неизвестный метод.");
+        }
+
+        output.textContent = result;
+        status.textContent = "Операция выполнена.";
+    } catch (error) {
+        output.textContent = "Ошибка: " + error.message;
+        status.textContent = "";
+    }
+}
+
+async function copyResult() {
+    const text = document.getElementById("output").textContent;
+    const status = document.getElementById("toolStatus");
+
+    try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Результат скопирован.";
+    } catch {
+        status.textContent = "Не удалось скопировать результат.";
+    }
+}
+
+function clearTool() {
+    document.getElementById("sourceText").value = "";
+    document.getElementById("output").textContent =
+        "Здесь появится результат...";
+    document.getElementById("toolStatus").textContent = "";
+}
+
+checkSession();
 </script>
+
 </body>
 </html>
