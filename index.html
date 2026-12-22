@@ -2,439 +2,369 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101116">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c12">
 <title>ENIGMA ROOM</title>
 
 <style>
 :root {
-    --bg: #101116;
-    --panel: #181a22;
-    --panel2: #20232d;
-    --text: #f0f1f5;
-    --muted: #9297a7;
-    --accent: #8b83ff;
-    --border: #2b2e3a;
-    --green: #63d6a0;
-    --red: #ff7777;
+    --bg:#0b0c12;
+    --panel:#151722;
+    --panel2:#1d2030;
+    --border:#292c3d;
+    --text:#f2f2f8;
+    --muted:#9296aa;
+    --accent:#9278ff;
+    --green:#59d9a1;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
+    margin:0;
+    background:
+        radial-gradient(ellipse at 70% 0%,#211b3c,transparent 40%),
+        var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
 }
 
-button, input, textarea, select {
-    font: inherit;
-}
+button,a { font:inherit; }
+button { cursor:pointer; }
 
-button {
-    cursor: pointer;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.auth {
-    width: min(420px, calc(100% - 32px));
-    margin: 10vh auto;
-    padding: 30px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
+.sidebar {
+    position:fixed;
+    top:0;bottom:0;left:0;
+    width:235px;
+    background:#10121b;
+    border-right:1px solid var(--border);
+    padding:25px 16px;
+    display:flex;
+    flex-direction:column;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-align: center;
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin:5px 8px 35px;
 }
 
-.subtitle {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    margin: 10px 0 25px;
+.logo span { color:var(--accent); }
+
+.label {
+    color:#696d82;
+    font-size:10px;
+    letter-spacing:2px;
+    margin:15px 10px;
 }
 
-.field {
-    margin: 15px 0;
+.nav {
+    width:100%;
+    background:transparent;
+    border:1px solid transparent;
+    color:#a5a9bb;
+    text-align:left;
+    padding:13px;
+    border-radius:10px;
+    margin-bottom:5px;
 }
 
-.field label {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 8px;
+.nav:hover,.nav.active {
+    background:#9278ff19;
+    color:white;
+    border-color:#9278ff35;
 }
 
-input, textarea, select {
-    width: 100%;
-    padding: 13px;
-    color: var(--text);
-    background: #11131a;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    outline: none;
+.main {
+    margin-left:235px;
+    min-height:100vh;
 }
 
-input:focus, textarea:focus, select:focus {
-    border-color: var(--accent);
+.topbar {
+    height:68px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    background:#10121bcc;
 }
 
-textarea {
-    min-height: 145px;
-    resize: vertical;
+.online {
+    color:var(--green);
+    font-size:11px;
 }
 
-.primary {
-    width: 100%;
-    padding: 13px;
-    background: var(--accent);
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    font-weight: bold;
-    margin-top: 10px;
+.content {
+    max-width:1100px;
+    margin:auto;
+    padding:35px;
 }
 
-.primary:hover {
-    opacity: .88;
+.page { display:none; }
+.page.active { display:block; }
+
+h1 { font-size:28px; margin:0 0 10px; }
+h2 { font-size:21px; }
+h3 { font-size:15px; }
+
+.muted {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
 }
 
-.secondary {
-    padding: 11px 15px;
-    color: var(--text);
-    background: var(--panel2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
+.hero {
+    background:linear-gradient(120deg,#292047,#171827);
+    border:1px solid #55458a66;
+    border-radius:18px;
+    padding:30px;
+    margin:25px 0;
 }
 
-.switch {
-    color: var(--accent);
-    cursor: pointer;
-    text-align: center;
-    margin-top: 18px;
-    font-size: 13px;
+.hero small {
+    color:#b7a6ff;
+    letter-spacing:2px;
 }
 
-.message {
-    font-size: 13px;
-    margin-top: 12px;
-    color: var(--red);
-}
-
-header {
-    height: 66px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
-    background: #14151c;
-}
-
-.header-logo {
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 35px 20px;
-}
-
-.welcome {
-    margin-bottom: 28px;
-}
-
-.welcome h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.welcome p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.section-title {
-    font-size: 17px;
-    margin: 28px 0 15px;
+.hero h2 {
+    font-size:27px;
+    margin:17px 0 10px;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
 }
 
 .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    min-width: 0;
-}
-
-.card h3 {
-    margin-top: 0;
-    font-size: 15px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:21px;
+    min-width:0;
 }
 
 .card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
 }
 
-.secret {
-    font-size: 22px;
-    letter-spacing: 3px;
-    color: var(--green);
-    margin: 18px 0;
-    word-break: break-all;
+.section-title {
+    margin:30px 0 15px;
+    font-size:16px;
 }
 
-.tool {
-    margin-top: 18px;
+.primary {
+    display:inline-block;
+    background:linear-gradient(110deg,#7054e8,#a18aff);
+    color:white;
+    border:0;
+    padding:13px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:10px;
 }
 
-.tool textarea {
-    margin: 10px 0;
+.primary:hover { filter:brightness(1.15); }
+
+.secondary {
+    background:var(--panel2);
+    border:1px solid var(--border);
+    color:white;
+    padding:12px 15px;
+    border-radius:10px;
 }
 
-.tool-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+input,textarea,select {
+    width:100%;
+    background:#0d0f17;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:13px;
+    color:white;
+    outline:none;
+    margin-top:8px;
 }
 
-.tool-row button {
-    flex: 1;
-    min-width: 100px;
+textarea {
+    min-height:130px;
+    resize:vertical;
+}
+
+input:focus,textarea:focus,select:focus {
+    border-color:var(--accent);
+}
+
+.field { margin:17px 0; }
+
+.field label {
+    color:var(--muted);
+    font-size:12px;
 }
 
 .result {
-    margin-top: 13px;
-    padding: 13px;
-    background: #101219;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    min-height: 45px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: 13px;
+    background:#0d0f17;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:15px;
+    min-height:55px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    color:#c6b8ff;
+    font-size:13px;
 }
 
-.status {
-    color: var(--green);
-    font-size: 12px;
-    margin-top: 10px;
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.actions button { flex:1; }
+
+.notice {
+    border-left:3px solid var(--accent);
+    background:#9278ff12;
+    padding:13px;
+    color:#c6b8ff;
+    font-size:12px;
+    line-height:1.6;
+    margin-top:15px;
 }
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 25px 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    margin-top:40px;
+    padding:25px 0;
+    color:#666b80;
+    font-size:11px;
 }
 
-footer a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.review {
-    display: inline-block;
-    margin: 15px 0;
-    padding: 12px 20px;
-    background: var(--accent);
-    color: white;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-@media(max-width: 650px) {
-    .grid {
-        grid-template-columns: 1fr;
+@media(max-width:700px) {
+    .sidebar {
+        top:auto;
+        bottom:0;
+        width:100%;
+        height:65px;
+        padding:5px;
+        flex-direction:row;
+        justify-content:space-around;
+        z-index:10;
+        border-right:0;
+        border-top:1px solid var(--border);
     }
 
-    header {
-        padding: 0 16px;
+    .sidebar .logo,.label { display:none; }
+
+    .nav {
+        flex:1;
+        text-align:center;
+        padding:10px 3px;
+        font-size:10px;
+        margin:0 2px;
     }
 
-    main {
-        padding: 25px 15px;
-    }
-
-    .welcome h1 {
-        font-size: 23px;
-    }
-
-    .auth {
-        margin-top: 7vh;
-        padding: 23px;
-    }
+    .main { margin-left:0; padding-bottom:70px; }
+    .content { padding:23px 15px; }
+    .topbar { padding:0 17px; }
+    .grid { grid-template-columns:1fr; }
+    .hero { padding:22px; }
+    .hero h2 { font-size:23px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- AUTH -->
-<section id="authScreen" class="auth">
-    <div class="logo">ENIGMA ROOM</div>
-    <div class="subtitle">PRIVATE CRYPTOGRAPHIC SPACE</div>
+<aside class="sidebar">
+    <div class="logo">ENIGMA <span>ROOM</span></div>
 
-    <div id="registerForm">
-        <h3>Создание аккаунта</h3>
+    <div class="label">WORKSPACE</div>
 
-        <div class="field">
-            <label>Имя пользователя</label>
-            <input id="regName" maxlength="24"
-                   placeholder="Введите ник">
-        </div>
+    <button class="nav active" onclick="showPage('home',this)">
+        ◈ Главная
+    </button>
 
-        <div class="field">
-            <label>Пароль</label>
-            <input id="regPassword" type="password"
-                   placeholder="Минимум 6 символов">
-        </div>
+    <button class="nav" onclick="showPage('crypto',this)">
+        ⌘ Crypto Lab
+    </button>
 
-        <button class="primary" onclick="register()">
-            Создать аккаунт
+    <button class="nav" onclick="showPage('bot',this)">
+        ✉ Зашифровать мне
+    </button>
+
+    <button class="nav" onclick="showPage('support',this)">
+        ◉ Поддержка
+    </button>
+</aside>
+
+<div class="main">
+<header class="topbar">
+    <span id="breadcrumb">WORKSPACE / HOME</span>
+    <span class="online">● SYSTEM ONLINE</span>
+</header>
+
+<main class="content">
+
+<section class="page active" id="home">
+    <h1>ENIGMA ROOM</h1>
+    <p class="muted">
+        Пространство для шифрования, обработки и анализа сообщений.
+    </p>
+
+    <div class="hero">
+        <small>PRIVATE CRYPTOGRAPHIC PLATFORM</small>
+        <h2>Ваши сообщения. Ваши правила.</h2>
+        <p class="muted">
+            Используйте инструменты шифрования прямо в браузере
+            или отправьте сообщение боту для защищённого преобразования.
+        </p>
+
+        <button class="primary" onclick="showPage('crypto')">
+            Открыть Crypto Lab
         </button>
-
-        <div class="switch" onclick="showLogin()">
-            Уже есть аккаунт? Войти
-        </div>
     </div>
 
-    <div id="loginForm" class="hidden">
-        <h3>Вход в систему</h3>
+    <h2 class="section-title">Основные инструменты</h2>
 
-        <div class="field">
-            <label>Имя пользователя</label>
-            <input id="loginName" maxlength="24"
-                   placeholder="Ваш ник">
+    <div class="grid">
+        <div class="card">
+            <h3>CRYPTO LAB</h3>
+            <p>Пять методов преобразования текста и декодирования.</p>
+            <button class="secondary" onclick="showPage('crypto')">
+                Открыть
+            </button>
         </div>
 
-        <div class="field">
-            <label>Пароль</label>
-            <input id="loginPassword" type="password"
-                   placeholder="Ваш пароль">
-        </div>
-
-        <button class="primary" onclick="login()">
-            Войти
-        </button>
-
-        <div class="switch" onclick="showRegister()">
-            Нет аккаунта? Зарегистрироваться
+        <div class="card">
+            <h3>ENCRYPT FOR ME</h3>
+            <p>Отправьте сообщение Telegram-боту и получите результат.</p>
+            <button class="primary" onclick="showPage('bot')">
+                Перейти
+            </button>
         </div>
     </div>
-
-    <div id="authMessage" class="message"></div>
 </section>
 
 
-<!-- MAIN SITE -->
-<div id="site" class="hidden">
-
-<header>
-    <div class="header-logo">ENIGMA ROOM</div>
-
-    <div class="header-right">
-        <span id="usernameDisplay"></span>
-        <button class="secondary" onclick="logout()">
-            Выйти
-        </button>
-    </div>
-</header>
-
-<main>
-
-    <div class="welcome">
-        <h1>Рабочее пространство</h1>
-        <p>Инструменты обработки, преобразования и анализа текста.</p>
-    </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>CRYPTOGRAPHY</h3>
-            <p>
-                Инструменты шифрования и преобразования
-                текстовых сообщений.
-            </p>
-            <div class="status">SYSTEM AVAILABLE</div>
-        </div>
-
-        <div class="card">
-            <h3>USER PROFILE</h3>
-            <p>Текущий пользователь:</p>
-            <strong id="profileName">---</strong>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">SECRET MESSAGE</h2>
+<section class="page" id="crypto">
+    <h1>Crypto Lab</h1>
+    <p class="muted">Локальная обработка текста в браузере.</p>
 
     <div class="card">
-        <p>Получено зашифрованное сообщение:</p>
-
-        <div class="secret">U0VDUkVU</div>
-
-        <p>Подсказка: Base64</p>
-
         <div class="field">
-            <label>Введите расшифрованное сообщение</label>
-            <input id="secretAnswer"
-                   placeholder="Ваш ответ">
-        </div>
-
-        <button class="primary"
-                onclick="checkSecret()">
-            Проверить
-        </button>
-
-        <div id="secretResult" class="message"></div>
-    </div>
-
-    <h2 class="section-title">CRYPTO LAB</h2>
-
-    <div class="card tool">
-        <h3>Текстовый инструмент</h3>
-
-        <div class="field">
-            <label>Исходный текст</label>
-            <textarea id="sourceText"
-                placeholder="Введите текст для обработки..."></textarea>
+            <label>ИСХОДНЫЙ ТЕКСТ</label>
+            <textarea id="source" placeholder="Введите сообщение..."></textarea>
         </div>
 
         <div class="field">
-            <label>Метод обработки</label>
+            <label>МЕТОД</label>
             <select id="method">
                 <option value="base64">Base64</option>
                 <option value="caesar">Caesar</option>
@@ -444,458 +374,239 @@ footer a {
             </select>
         </div>
 
-        <div id="shiftField" class="field hidden">
-            <label>Сдвиг Цезаря</label>
-            <input id="shift" type="number" value="3"
-                   min="-1000" max="1000">
+        <div class="field" id="shiftBox" style="display:none">
+            <label>СДВИГ ЦЕЗАРЯ</label>
+            <input id="shift" type="number" value="3">
         </div>
 
-        <div class="tool-row">
-            <button class="primary"
-                    onclick="processText('encode')">
-                Зашифровать
-            </button>
-
-            <button class="secondary"
-                    onclick="processText('decode')">
-                Расшифровать
-            </button>
+        <div class="actions">
+            <button class="primary" onclick="process('encode')">Зашифровать</button>
+            <button class="secondary" onclick="process('decode')">Расшифровать</button>
         </div>
 
-        <div class="field">
-            <label>Результат</label>
-            <div id="output" class="result">
-                Здесь появится результат...
-            </div>
+        <h3>РЕЗУЛЬТАТ</h3>
+        <div class="result" id="output">Здесь появится результат...</div>
+
+        <div class="actions" style="margin-top:12px">
+            <button class="secondary" onclick="copyOutput()">Копировать</button>
+            <button class="secondary" onclick="clearOutput()">Очистить</button>
         </div>
 
-        <div class="tool-row">
-            <button class="secondary"
-                    onclick="copyResult()">
-                Копировать
-            </button>
+        <p id="status" class="muted"></p>
+    </div>
+</section>
 
-            <button class="secondary"
-                    onclick="clearTool()">
-                Очистить
-            </button>
+
+<section class="page" id="bot">
+    <h1>Зашифровать сообщение для вас</h1>
+    <p class="muted">
+        Используйте Telegram-бота, чтобы зашифровать сообщение
+        с помощью собственного пароля.
+    </p>
+
+    <div class="card">
+        <h3>ENIGMA MESSAGE SERVICE</h3>
+        <p>
+            1. Откройте Telegram-бота.<br>
+            2. Выберите «Зашифровать сообщение».<br>
+            3. Отправьте текст и придумайте пароль.<br>
+            4. Получите зашифрованный результат.
+        </p>
+
+        <a class="primary"
+           href="https://t.me/Rregist_bot?start=encrypt"
+           target="_blank"
+           rel="noopener noreferrer">
+            Зашифровать сообщение в Telegram ↗
+        </a>
+
+        <div class="notice">
+            Пароль нужен для последующей расшифровки.
+            Не отправляйте его другим людям.
         </div>
-
-        <div id="toolStatus" class="status"></div>
     </div>
 
-    <h2 class="section-title">SYSTEM INFORMATION</h2>
+    <div class="card" style="margin-top:15px">
+        <h3>Расшифровка</h3>
+        <p>
+            Если у вас уже есть сообщение, зашифрованное этим ботом,
+            выберите в нём функцию расшифровки и введите пароль.
+        </p>
+        <a class="primary"
+           href="https://t.me/Rregist_bot?start=decrypt"
+           target="_blank"
+           rel="noopener noreferrer">
+            Расшифровать сообщение ↗
+        </a>
+    </div>
+</section>
 
-    <div class="grid">
-        <div class="card">
-            <h3>LOCAL STORAGE</h3>
-            <p>Данные аккаунта хранятся в браузере.</p>
-        </div>
 
-        <div class="card">
-            <h3>CRYPTO ENGINE</h3>
-            <p>Текстовые операции выполняются локально.</p>
-        </div>
+<section class="page" id="support">
+    <h1>Поддержка</h1>
+    <p class="muted">Связь с разработчиком ENIGMA ROOM.</p>
+
+    <div class="card">
+        <h3>Написать отзыв</h3>
+        <p>
+            Есть замечание, идея или предложение?
+            Отправьте сообщение через Telegram.
+        </p>
+
+        <a class="primary"
+           href="https://t.me/Rregist_bot?start=review"
+           target="_blank"
+           rel="noopener noreferrer">
+            Написать отзыв ↗
+        </a>
     </div>
 
-</main>
+    <div class="card" style="margin-top:15px">
+        <h3>О проекте</h3>
+        <p>
+            ENIGMA ROOM — независимый проект для обработки
+            и шифрования текстовых сообщений.
+        </p>
+        <p>Версия интерфейса: 3.0</p>
+    </div>
+</section>
 
 <footer>
-    <a class="review"
-       href="https://t.me/Rregist_bot"
-       target="_blank"
-       rel="noopener noreferrer">
-        ✉ Написать отзыв
-    </a>
-
-    <p>ENIGMA ROOM · AN INDEPENDENT CRYPTO PROJECT</p>
-    <p>© 2026</p>
+    ENIGMA ROOM · INDEPENDENT CRYPTO PROJECT · 2026
 </footer>
 
+</main>
 </div>
 
-
 <script>
-const ACCOUNT_KEY = "enigma_room_account";
-const SESSION_KEY = "enigma_room_session";
-
-function getAccount() {
-    try {
-        return JSON.parse(localStorage.getItem(ACCOUNT_KEY));
-    } catch {
-        return null;
-    }
-}
-
-function showMessage(text, color = "var(--red)") {
-    const element = document.getElementById("authMessage");
-    element.textContent = text;
-    element.style.color = color;
-}
-
-function showRegister() {
-    document.getElementById("registerForm").classList.remove("hidden");
-    document.getElementById("loginForm").classList.add("hidden");
-    showMessage("");
-}
-
-function showLogin() {
-    document.getElementById("registerForm").classList.add("hidden");
-    document.getElementById("loginForm").classList.remove("hidden");
-    showMessage("");
-}
-
-async function hashPassword(password, salt) {
-    if (!crypto.subtle) {
-        throw new Error(
-            "Для регистрации откройте сайт через HTTPS или localhost."
-        );
-    }
-
-    const encoder = new TextEncoder();
-
-    const key = await crypto.subtle.importKey(
-        "raw",
-        encoder.encode(password),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-    );
-
-    const bits = await crypto.subtle.deriveBits({
-        name: "PBKDF2",
-        salt: encoder.encode(salt),
-        iterations: 120000,
-        hash: "SHA-256"
-    }, key, 256);
-
-    return Array.from(new Uint8Array(bits))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-}
-
-async function register() {
-    const name = document.getElementById("regName")
-        .value.trim();
-
-    const password = document.getElementById("regPassword")
-        .value;
-
-    if (!name || !password) {
-        return showMessage("Заполните все поля.");
-    }
-
-    if (name.length < 3) {
-        return showMessage("Ник должен содержать минимум 3 символа.");
-    }
-
-    if (password.length < 6) {
-        return showMessage("Пароль должен содержать минимум 6 символов.");
-    }
-
-    if (getAccount()) {
-        return showMessage("Аккаунт уже существует. Войдите.");
-    }
-
-    try {
-        const salt = crypto.randomUUID();
-
-        const passwordHash = await hashPassword(password, salt);
-
-        const account = {
-            name,
-            salt,
-            passwordHash
-        };
-
-        localStorage.setItem(
-            ACCOUNT_KEY,
-            JSON.stringify(account)
-        );
-
-        localStorage.setItem(SESSION_KEY, "true");
-
-        openSite(name);
-    } catch (error) {
-        showMessage(error.message || "Ошибка регистрации.");
-    }
-}
-
-async function login() {
-    const name = document.getElementById("loginName")
-        .value.trim();
-
-    const password = document.getElementById("loginPassword")
-        .value;
-
-    const account = getAccount();
-
-    if (!account) {
-        return showMessage("Аккаунт не найден.");
-    }
-
-    if (!name || !password) {
-        return showMessage("Заполните все поля.");
-    }
-
-    try {
-        const hash = await hashPassword(
-            password,
-            account.salt
-        );
-
-        if (
-            name.toLowerCase() !== account.name.toLowerCase() ||
-            hash !== account.passwordHash
-        ) {
-            return showMessage("Неверный ник или пароль.");
-        }
-
-        localStorage.setItem(SESSION_KEY, "true");
-        openSite(account.name);
-
-    } catch (error) {
-        showMessage(error.message || "Ошибка входа.");
-    }
-}
-
-function openSite(name) {
-    document.getElementById("authScreen")
-        .classList.add("hidden");
-
-    document.getElementById("site")
-        .classList.remove("hidden");
-
-    document.getElementById("usernameDisplay")
-        .textContent = name;
-
-    document.getElementById("profileName")
-        .textContent = name;
-}
-
-function logout() {
-    localStorage.removeItem(SESSION_KEY);
-
-    document.getElementById("site")
-        .classList.add("hidden");
-
-    document.getElementById("authScreen")
-        .classList.remove("hidden");
-
-    showLogin();
-}
-
-function checkSession() {
-    const account = getAccount();
-
-    if (
-        account &&
-        localStorage.getItem(SESSION_KEY) === "true"
-    ) {
-        openSite(account.name);
-    }
-}
-
-function checkSecret() {
-    const answer = document.getElementById("secretAnswer")
-        .value.trim().toUpperCase();
-
-    const result = document.getElementById("secretResult");
-
-    if (answer === "SECRET") {
-        result.style.color = "var(--green)";
-        result.textContent = "Верно. Сообщение расшифровано.";
-    } else {
-        result.style.color = "var(--red)";
-        result.textContent = "Ответ неверный. Проверьте кодировку.";
-    }
-}
-
-document.getElementById("method").addEventListener(
-    "change",
-    function() {
-        document.getElementById("shiftField")
-            .classList.toggle(
-                "hidden",
-                this.value !== "caesar"
-            );
-    }
-);
-
-function base64Encode(text) {
-    const bytes = new TextEncoder().encode(text);
-    let binary = "";
-
-    bytes.forEach(byte => {
-        binary += String.fromCharCode(byte);
+function showPage(id,button) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
     });
 
+    document.querySelectorAll(".nav").forEach(n => {
+        n.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    if(button) button.classList.add("active");
+
+    const names = {
+        home:"WORKSPACE / HOME",
+        crypto:"WORKSPACE / CRYPTO LAB",
+        bot:"WORKSPACE / ENCRYPT MESSAGE",
+        support:"WORKSPACE / SUPPORT"
+    };
+
+    breadcrumb.textContent = names[id];
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+method.addEventListener("change",()=>{
+    shiftBox.style.display =
+        method.value === "caesar" ? "block" : "none";
+});
+
+function b64encode(s) {
+    const bytes = new TextEncoder().encode(s);
+    let binary = "";
+    bytes.forEach(b => binary += String.fromCharCode(b));
     return btoa(binary);
 }
 
-function base64Decode(text) {
-    const binary = atob(text.trim());
-
-    const bytes = Uint8Array.from(
-        binary,
-        char => char.charCodeAt(0)
-    );
-
-    return new TextDecoder("utf-8", {
-        fatal: true
-    }).decode(bytes);
+function b64decode(s) {
+    const binary = atob(s.trim());
+    const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
+    return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
 }
 
-function caesar(text, shift) {
-    const ru = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-    const en = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function caesar(s,shift) {
+    const ru="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+    const en="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    return Array.from(text).map(char => {
-        const upper = char.toUpperCase();
-
-        let alphabet = null;
-
-        if (ru.includes(upper)) alphabet = ru;
-        if (en.includes(upper)) alphabet = en;
-
-        if (!alphabet) return char;
-
-        const index = alphabet.indexOf(upper);
-        const next = (
-            (index + shift) % alphabet.length +
-            alphabet.length
-        ) % alphabet.length;
-
-        const converted = alphabet[next];
-
-        return char === upper
-            ? converted
-            : converted.toLowerCase();
-
+    return Array.from(s).map(c=>{
+        const u=c.toUpperCase();
+        const a=ru.includes(u)?ru:en.includes(u)?en:null;
+        if(!a)return c;
+        const i=a.indexOf(u);
+        const n=((i+shift)%a.length+a.length)%a.length;
+        const result=a[n];
+        return c===u?result:result.toLowerCase();
     }).join("");
 }
 
-function rot13(text) {
-    return text.replace(/[a-zA-Z]/g, char => {
-        const base = char <= "Z" ? 65 : 97;
-
-        return String.fromCharCode(
-            (char.charCodeAt(0) - base + 13) % 26 + base
-        );
+function rot13(s) {
+    return s.replace(/[a-z]/gi,c=>{
+        const b=c<="Z"?65:97;
+        return String.fromCharCode((c.charCodeAt(0)-b+13)%26+b);
     });
 }
 
-function hexEncode(text) {
-    return Array.from(new TextEncoder().encode(text))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join(" ");
+function hexEncode(s) {
+    return Array.from(new TextEncoder().encode(s))
+        .map(b=>b.toString(16).padStart(2,"0")).join(" ");
 }
 
-function hexDecode(text) {
-    const cleaned = text.trim();
-
-    if (!cleaned) return "";
-
-    const parts = cleaned.split(/[\s,]+/);
-
-    if (parts.some(part => !/^[0-9a-fA-F]{2}$/.test(part))) {
-        throw new Error("Неверный HEX-формат.");
-    }
-
-    const bytes = new Uint8Array(
-        parts.map(part => parseInt(part, 16))
-    );
-
-    return new TextDecoder("utf-8", {
-        fatal: true
-    }).decode(bytes);
+function hexDecode(s) {
+    if(!s.trim())return "";
+    const parts=s.trim().split(/\s+/);
+    if(parts.some(x=>!/^[0-9a-f]{2}$/i.test(x)))
+        throw Error("Неверный HEX-формат");
+    return new TextDecoder("utf-8",{fatal:true})
+        .decode(new Uint8Array(parts.map(x=>parseInt(x,16))));
 }
 
-function processText(mode) {
-    const text = document.getElementById("sourceText").value;
-    const method = document.getElementById("method").value;
-
-    const output = document.getElementById("output");
-    const status = document.getElementById("toolStatus");
-
-    if (!text.trim()) {
-        output.textContent = "Введите текст.";
-        status.textContent = "";
+function process(mode) {
+    const text=source.value;
+    if(!text.trim()) {
+        output.textContent="Введите текст.";
         return;
     }
 
     try {
-        let result = "";
-
-        switch (method) {
+        let result;
+        switch(method.value) {
             case "base64":
-                result = mode === "encode"
-                    ? base64Encode(text)
-                    : base64Decode(text);
+                result=mode==="encode"?b64encode(text):b64decode(text);
                 break;
-
-            case "caesar": {
-                const shift = Number(
-                    document.getElementById("shift").value
-                );
-
-                if (!Number.isInteger(shift)) {
-                    throw new Error("Введите целое число.");
-                }
-
-                result = caesar(
-                    text,
-                    mode === "encode" ? shift : -shift
-                );
+            case "caesar":
+                const n=Number(shift.value);
+                if(!Number.isInteger(n))throw Error("Нужен целый сдвиг");
+                result=caesar(text,mode==="encode"?n:-n);
                 break;
-            }
-
             case "reverse":
-                result = Array.from(text).reverse().join("");
+                result=Array.from(text).reverse().join("");
                 break;
-
             case "hex":
-                result = mode === "encode"
-                    ? hexEncode(text)
-                    : hexDecode(text);
+                result=mode==="encode"?hexEncode(text):hexDecode(text);
                 break;
-
             case "rot13":
-                result = rot13(text);
+                result=rot13(text);
                 break;
-
-            default:
-                throw new Error("Неизвестный метод.");
         }
-
-        output.textContent = result;
-        status.textContent = "Операция выполнена.";
-    } catch (error) {
-        output.textContent = "Ошибка: " + error.message;
-        status.textContent = "";
+        output.textContent=result;
+        status.textContent="Операция выполнена.";
+    } catch(e) {
+        output.textContent="Ошибка: "+e.message;
+        status.textContent="";
     }
 }
 
-async function copyResult() {
-    const text = document.getElementById("output").textContent;
-    const status = document.getElementById("toolStatus");
-
+async function copyOutput() {
     try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = "Результат скопирован.";
+        await navigator.clipboard.writeText(output.textContent);
+        status.textContent="Скопировано.";
     } catch {
-        status.textContent = "Не удалось скопировать результат.";
+        status.textContent="Не удалось скопировать.";
     }
 }
 
-function clearTool() {
-    document.getElementById("sourceText").value = "";
-    document.getElementById("output").textContent =
-        "Здесь появится результат...";
-    document.getElementById("toolStatus").textContent = "";
+function clearOutput() {
+    source.value="";
+    output.textContent="Здесь появится результат...";
+    status.textContent="";
 }
-
-checkSession();
 </script>
 
 </body>
