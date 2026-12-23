@@ -1,31 +1,191 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d20"><title>ENIGMA ROOM</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ильнур делает сайты</title>
+<meta name="claude:search" content="Сайт-визитка разработчика сайтов с примерными ценами, формой входа с проверкой email и телефона и кнопкой Telegram. Светлый дизайн с тёмно-зелёными акцентами, этапами работы и вопросами.">
 <style>
-:root{--bg:#0d0b18;--p:#a78bfa;--pink:#ec8bdf;--line:#393054;--txt:#f4f0ff;--muted:#aaa1c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#302052,transparent 38%),var(--bg);color:var(--txt);font:15px system-ui}header,main{max-width:1000px;margin:auto;padding:20px}.top{display:flex;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:1.5px;margin-right:auto}.brand span{color:var(--p)}button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;background:linear-gradient(120deg,var(--p),var(--pink));color:#160f25}.ghost{background:#ffffff0b;border:1px solid var(--line);color:var(--txt)}.hero{padding:30px 0}.hero h1{font-size:clamp(38px,8vw,64px);line-height:1;margin:10px 0}.muted{color:var(--muted)}.card{background:#19142bf2;border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:block;margin:12px 0}.field span{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}textarea,input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d0b18;color:var(--txt);font:inherit}textarea{min-height:120px;resize:vertical}.out{background:#0c0915;border:1px dashed #51436e;padding:13px;border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap;font:12px monospace;min-height:60px}.row{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.code{font-size:34px;letter-spacing:8px;font-weight:900;text-align:center;padding:18px;color:var(--p)}.msg{color:#7ee0b1;font-size:13px;margin-top:8px}.danger{color:#ff8297}.item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item button{padding:7px 10px}.foot{text-align:center;color:#807796;font-size:12px;padding:25px}@media(max-width:700px){.grid{grid-template-columns:1fr}header,main{padding:15px}}
-</style></head><body>
-<header class="top"><div class="brand">🔐 ENIGMA <span>ROOM</span></div><div id="account" class="muted">Не выполнен вход</div><button id="loginBtn">Войти через Telegram</button><button id="logoutBtn" class="ghost hidden">Выйти</button></header>
-<main><section class="hero"><div style="color:var(--pink);font-weight:800;letter-spacing:2px">PRIVATE MESSAGE LAB · ER1</div><h1>Твои сообщения.<br><span style="color:var(--p)">Твой секрет.</span></h1><p class="muted">Вход через Telegram. Шифрование без ручного пароля. История сохраняется в зашифрованной базе данных.</p></section>
-<section id="loginCard" class="card hidden"><h2>Подтверждение входа</h2><p class="muted">Открой Telegram по ссылке, отправь показанный код боту, затем нажми такую же кнопку с этим кодом в Telegram.</p><div id="loginCode" class="code">------</div><div class="row"><button id="openBot">Открыть Telegram</button><button id="cancelLogin" class="ghost">Отмена</button></div><div id="loginStatus" class="msg">Ожидаем подтверждение…</div></section>
-<section id="workspace" class="hidden"><div class="grid"><article class="card"><h2>✍️ Зашифровать</h2><label class="field"><span>Сообщение</span><textarea id="plain" maxlength="12000" placeholder="Напиши сообщение..."></textarea></label><div class="row"><button id="encrypt">🔒 Зашифровать</button><button id="copyCipher" class="ghost">📋 Копировать</button></div><p class="muted">ER1 использует случайный ключ, включённый в строку. Передавай её только тому, кому доверяешь.</p><div id="cipher" class="out">Результат появится здесь.</div><div id="saveStatus" class="msg"></div></article>
-<article class="card"><h2>🔓 Расшифровать</h2><label class="field"><span>Полная строка ER1</span><textarea id="cipherInput" placeholder="ER1.КЛЮЧ.ВЕКТОР.ДАННЫЕ"></textarea></label><div class="row"><button id="decrypt">Расшифровать</button><button id="copyPlain" class="ghost">📋 Копировать</button></div><div id="plainOutput" class="out">Здесь будет исходный текст.</div><div id="decryptStatus" class="msg"></div></article></div>
-<article class="card"><h2>🗂️ Моя история</h2><p class="muted">Сохранённые ER1-строки. В базе они дополнительно зашифрованы.</p><div id="history" class="muted">Загрузка…</div></article></section>
-<p class="foot">ENIGMA ROOM · ER1</p></main>
+:root{--g:#0f5b46;--bg:#fff;--soft:#f1f5f3;--ink:#16201d;--mute:#5a6863;--line:#dce4e0;--b:"Golos Text",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--b)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,8vw,64px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,36px);line-height:1.2;margin-bottom:28px}
+h3{font-size:21px}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.soft{background:var(--soft)}
+.btn{font:600 16px var(--b);display:inline-block;padding:13px 22px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;text-decoration:none;text-align:center;cursor:pointer}
+.line{background:transparent;color:var(--g)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+nav{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:4}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+nav b{font-size:19px}
+nav .btn{padding:8px 14px;font-size:14px;max-width:60vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav .menu{display:flex;gap:22px}
+nav .menu a{color:var(--mute);text-decoration:none}
+@media(max-width:720px){nav .menu{display:none}}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero p{font-size:20px;color:var(--mute);margin:20px 0 28px;max-width:26em}
+.hero ul{list-style:none;margin:0;padding:8px 26px;background:var(--g);color:#fff;border-radius:18px}
+.hero li{padding:20px 0;border-bottom:1px solid #ffffff33}
+.hero li:last-child{border:0}
+.hero li b{display:block;font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+article p{color:var(--mute);margin:6px 0 16px}
+article strong{font-size:24px}
+article ul{padding-left:20px;margin:14px 0 22px;flex:1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;list-style:none;padding:0;margin:0;counter-reset:n}
+.steps li{counter-increment:n;border-top:3px solid var(--g);padding-top:14px}
+.steps b{display:block;font-size:19px}
+.steps b::before{content:counter(n) ". "}
+.steps span{color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mute);margin-top:8px}
+.cities{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}
+.cities a{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--g);text-decoration:none}
+textarea{width:100%;min-height:130px;margin-bottom:14px;padding:16px;font:inherit;border:1px solid #b9c6c0;border-radius:12px}
+#st{margin-top:12px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:15px}
+dialog{width:min(94vw,400px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:18px;padding:0;color:var(--ink)}
+dialog::backdrop{background:#0b1f19b3;touch-action:none}
+html:has(dialog[open]),html:has(dialog[open]) body{overflow:hidden}
+.top{padding:24px 24px 0}
+.top p{font-size:14px;color:var(--mute);margin-top:6px}
+dialog form{padding:18px 24px 20px}
+dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+dialog input{display:block;width:100%;margin-top:4px;padding:13px 14px;font:16px var(--b);border:1px solid #b9c6c0;border-radius:10px}
+#err{color:#b3261e;font-size:14px;min-height:1.6em}
+.wide{width:100%;margin-top:8px}
+.x{width:100%;border:0;background:none;color:var(--mute);font:inherit;padding:10px;cursor:pointer}
+.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0003;z-index:5}
+.cookie p{margin-bottom:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body.ordering>header,body.ordering>section{display:none}
+#order{min-height:80vh}
+.form{max-width:680px}
+.form h2{margin-top:18px}
+.form label{display:block;font-weight:600;margin-bottom:6px}
+.chosen{background:#fff;border:2px solid var(--g);border-radius:16px;padding:20px 24px;margin-bottom:24px}
+.chosen .lbl{color:var(--g);font-weight:700}
+.chosen strong{font-size:24px}
+.chosen ul{padding-left:20px;margin:10px 0}
+.chosen a{color:var(--g)}
+#oerr{color:#b3261e;min-height:1.6em}
+#ost{margin:14px 0;color:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
+</head>
+<body>
+<nav><div class="w"><b>Ильнур</b><div class="menu"><a href="#services">Услуги</a><a href="#how">Как работаю</a><a href="#faq">Вопросы</a><a href="#msg">Контакты</a></div><button type="button" class="btn line" id="auth">Войти / Регистрация</button></div></nav>
+<header class="w hero"><div><h1>Делаю сайты для малого бизнеса</h1><p>Чтобы клиент с телефона сразу понял, что вы предлагаете, и смог вам написать.</p><div class="links"><a class="btn write" href="#msg">Написать мне</a><a class="btn line" href="#services">Посмотреть цены</a></div></div>
+<ul><li><b>Сразу под телефон</b>Проверяю каждую страницу на маленьком экране.</li><li><b>Понятная цена</b>Называю сумму до начала работы.</li><li><b>Связь напрямую</b>Пишете мне, без менеджеров.</li></ul></header>
+<section class="soft" id="services"><div class="w"><h2>Услуги и цены</h2><div class="cards">
+<article><h3>Визитка</h3><p>Одна страница о вас или вашем деле.</p><strong>от 2 000 ₽</strong><ul><li>Адаптация под телефон</li><li>Кнопки связи</li><li>Ссылки на карты</li></ul><button type="button" class="btn line order" data-s="Визитка">Заказать</button></article>
+<article><h3>Лендинг</h3><p>Страница под услугу или товар.</p><strong>от 5 000 ₽</strong><ul><li>Структура и тексты</li><li>Форма заявки</li><li>Подключение аналитики</li></ul><button type="button" class="btn line order" data-s="Лендинг">Заказать</button></article>
+<article><h3>Магазин</h3><p>Каталог с корзиной и заказами.</p><strong>от 12 000 ₽</strong><ul><li>Карточки товаров</li><li>Корзина</li><li>Оплата онлайн</li></ul><button type="button" class="btn line order" data-s="Магазин">Заказать</button></article>
+<article><h3>Поддержка</h3><p>Когда сайт уже есть.</p><strong>от 1 000 ₽ в месяц</strong><ul><li>Правки текстов и фото</li><li>Обновления</li><li>Помощь с ошибками</li></ul><button type="button" class="btn line order" data-s="Поддержка">Заказать</button></article>
+</div></div></section>
+<section id="how"><div class="w"><h2>Как идёт работа</h2><ol class="steps"><li><b>Ваш дизайн</b><span>Вы сами говорите, каким должен быть сайт: цвета, стиль, примеры.</span></li><li><b>Сборка</b><span>Делаю сайт по вашему описанию.</span></li><li><b>Оплата</b><span>Вы платите мне за готовую работу.</span></li><li><b>Домен</b><span>Домен вы подключаете сами.</span></li></ol></div></section>
+<section class="soft"><div class="w"><h2>Где мы работаем</h2><p>Встречаемся в этих городах или делаем всё онлайн.</p><ul class="cities"><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0">Самара</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A2%D0%BE%D0%BB%D1%8C%D1%8F%D1%82%D1%82%D0%B8">Тольятти</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A1%D1%8B%D0%B7%D1%80%D0%B0%D0%BD%D1%8C">Сызрань</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D0%BA%D1%83%D0%B9%D0%B1%D1%8B%D1%88%D0%B5%D0%B2%D1%81%D0%BA">Новокуйбышевск</a></li></ul></div></section>
+<section id="faq"><div class="w"><h2>Частые вопросы</h2><details><summary>Сколько времени занимает сайт?</summary><p>Визитка обычно 2–4 дня, лендинг около недели, магазин от трёх недель.</p></details><details><summary>Что нужно от меня?</summary><p>Описание дизайна, название, контакты и фото.</p></details><details><summary>Можно потом что-то поменять?</summary><p>Да. Мелкие правки после запуска обсудим, для регулярных есть поддержка.</p></details><details><summary>Как проходит оплата?</summary><p>Вы платите мне за работу. Домен подключаете сами.</p></details></div></section>
+<section class="soft" id="msg"><div class="w"><h2>Напишите мне</h2><textarea id="text" aria-label="Ваше сообщение">Здравствуйте! Хочу заказать сайт.</textarea>
+<div class="links"><a class="btn" id="tg" target="_blank" rel="noopener" href="https://t.me/PAVEL_DuROv014">Написать в Telegram</a><button type="button" class="btn line" id="cp">Скопировать текст</button></div><p id="st" role="status">Telegram: @PAVEL_DuROv014</p></div></section>
+<main id="order" class="soft" hidden><section><div class="w form">
+<a href="#services">← Назад к услугам</a>
+<h2>Ваш заказ</h2>
+<div class="chosen"><p class="lbl">✓ Вы выбрали</p><h3 id="osrv"></h3><strong id="oprice"></strong><ul id="oinc"></ul><a href="#services">Выбрать другое</a></div>
+<label for="idea">Идея сайта</label><textarea id="idea" placeholder="Чем вы занимаетесь и что должно быть на сайте"></textarea>
+<label for="design">Дизайн</label><textarea id="design" placeholder="Цвета, стиль, ссылки на сайты, которые нравятся"></textarea>
+<p id="oerr" role="alert"></p>
+<div class="links"><button type="button" class="btn" id="osend">Отправить в Telegram</button><button type="button" class="btn line" id="ocopy">Скопировать</button></div>
+<p id="ost" role="status">Откроется Telegram с готовым текстом, останется нажать «Отправить».</p>
+<a id="olink" class="btn" target="_blank" rel="noopener" hidden>Открыть Telegram</a>
+</div></section></main>
+<footer><div class="w">Ильнур, разработка сайтов. Самара</div></footer>
+<div class="cookie" id="ck" role="region" aria-label="Согласие на cookie" hidden>
+<p>Запомнить вас на этом устройстве?</p>
+<div class="links"><button type="button" class="btn" id="yes">Разрешить</button><button type="button" class="btn ghost" id="no">Отклонить</button></div>
+</div>
+<dialog id="dlg" aria-labelledby="dh"><div class="top"><h2 id="dh">Регистрация</h2><p>Аккаунт сохраняется только на этом устройстве.</p></div>
+<form id="af" novalidate>
+<div id="reg">
+<label>Ваше имя<input id="name" autocomplete="name"></label>
+<label>Email<input id="mail" type="email" autocomplete="email" placeholder="name@mail.ru"></label>
+<label>Телефон<input id="tel" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+<label>Пароль<input id="pass" type="password" autocomplete="new-password" placeholder="Минимум 8 символов"></label>
+</div>
+<div id="log" hidden><label>Email или телефон<input id="login" autocomplete="username"></label><label>Пароль<input id="lpass" type="password" autocomplete="current-password"></label></div>
+<p id="err" role="alert"></p>
+<button class="btn wide" id="go">Зарегистрироваться</button>
+<button type="button" class="btn ghost wide" id="sw">Войти</button>
+<button type="button" class="x" id="close">Закрыть</button>
+</form></dialog>
 <script>
-const $=id=>document.getElementById(id);let poller=null,activeChallenge=null,lastToken='';
-function b64u(buf){let s='';new Uint8Array(buf).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function encryptER1(text){const kb=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await crypto.subtle.importKey('raw',kb,{name:'AES-GCM'},false,['encrypt']);const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));return 'ER1.'+[b64u(kb),b64u(iv),b64u(data)].join('.')}
-async function decryptER1(token){const p=token.trim().split('.');if(p.length!==4||p[0]!=='ER1')throw Error('Неверный формат ER1');const key=await crypto.subtle.importKey('raw',unb64u(p[1]),{name:'AES-GCM'},false,['decrypt']);const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64u(p[2])},key,unb64u(p[3]));return new TextDecoder().decode(data)}
-async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка сервера');return d}
-async function checkMe(){try{const d=await api('/api/me');if(d.authenticated){$('account').textContent='👤 '+d.name;$('loginBtn').classList.add('hidden');$('logoutBtn').classList.remove('hidden');$('workspace').classList.remove('hidden');$('loginCard').classList.add('hidden');loadHistory()}else{$('account').textContent='Не выполнен вход';$('loginBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('workspace').classList.add('hidden')}}catch(e){$('account').textContent='Сервер недоступен'}}
-$('loginBtn').onclick=async()=>{try{const d=await api('/api/login/start',{method:'POST',body:'{}'});activeChallenge=d.challenge_id;$('loginCode').textContent=d.code;$('openBot').onclick=()=>location.href=d.telegram_url;$('loginCard').classList.remove('hidden');$('loginStatus').textContent='Открой бота, отправь код и выбери такую же кнопку.';if(poller)clearInterval(poller);poller=setInterval(async()=>{try{const s=await api('/api/login/status/'+activeChallenge);if(s.status==='verified'){clearInterval(poller);$('loginStatus').textContent='Вход подтверждён!';await checkMe()}else if(s.status==='expired'){clearInterval(poller);$('loginStatus').textContent='Код истёк. Начни вход заново.';}}catch(e){}},1800)}catch(e){alert(e.message)}};
-$('cancelLogin').onclick=()=>{if(poller)clearInterval(poller);$('loginCard').classList.add('hidden')};
-$('logoutBtn').onclick=async()=>{await api('/api/logout',{method:'POST',body:'{}'});checkMe()};
-$('encrypt').onclick=async()=>{const t=$('plain').value;if(!t.trim())return $('saveStatus').textContent='Сначала введи текст.';try{lastToken=await encryptER1(t);$('cipher').textContent=lastToken;$('cipherInput').value=lastToken;const d=await api('/api/messages',{method:'POST',body:JSON.stringify({token:lastToken,label:t.slice(0,55)})});$('saveStatus').textContent='Зашифровано и сохранено в истории.';loadHistory()}catch(e){$('saveStatus').textContent=e.message}};
-$('decrypt').onclick=async()=>{try{$('plainOutput').textContent=await decryptER1($('cipherInput').value);$('decryptStatus').textContent='Успешно расшифровано.'}catch(e){$('plainOutput').textContent='';$('decryptStatus').textContent=e.message}};
-$('copyCipher').onclick=()=>copy($('cipher').textContent);$('copyPlain').onclick=()=>copy($('plainOutput').textContent);
-async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){alert('Не удалось скопировать')}}
-async function loadHistory(){try{const d=await api('/api/messages');$('history').innerHTML='';if(!d.messages.length){$('history').textContent='Пока нет сохранённых сообщений.';return}for(const m of d.messages){const el=document.createElement('div');el.className='item';const pre=document.createElement('div');pre.textContent=(m.label||'Сообщение')+' · '+new Date(m.created_at*1000).toLocaleString();const val=document.createElement('div');val.className='out';val.textContent=m.token;const row=document.createElement('div');row.className='row';const use=document.createElement('button');use.className='ghost';use.textContent='Открыть';use.onclick=()=>{$('cipherInput').value=m.token;window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='ghost';del.textContent='Удалить';del.onclick=async()=>{await fetch('/api/messages/'+m.id,{method:'DELETE'});loadHistory()};row.append(use,del);el.append(pre,val,row);$('history').append(el)}}catch(e){$('history').textContent='Не удалось загрузить историю.'}}
-checkMe();
-</script></body></html>
+const $=id=>document.getElementById(id),t=$('text');
+function upd(){const q=encodeURIComponent(t.value);$('tg').href='https://t.me/PAVEL_DuROv014?text='+q}
+t.addEventListener('input',upd);upd();
+document.querySelector('.write').onclick=e=>{e.preventDefault();$('msg').scrollIntoView();t.focus({preventScroll:true})};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);$('st').textContent='Текст скопирован'}catch(e){t.select();$('st').textContent='Скопируйте выделенный текст вручную'}};
+const G=id=>document.getElementById(id),val=id=>G(id).value.trim(),digits=v=>v.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
+const ab=G('auth'),dlg=G('dlg'),err=G('err');
+let user='',acc=null,login=false,want='';
+try{user=localStorage.getItem('viz-user')||'';acc=JSON.parse(localStorage.getItem('viz-acc'))}catch(e){}
+function show(){ab.textContent=user?'Выйти ('+user+')':'Войти / Регистрация'}
+function setUser(v){user=v;try{v&&ok()?localStorage.setItem('viz-user',v):localStorage.removeItem('viz-user')}catch(e){}show()}
+function mode(l){login=l;G('reg').hidden=l;G('log').hidden=!l;err.textContent='';
+G('dh').textContent=l?'Вход':'Регистрация';G('go').textContent=l?'Войти':'Зарегистрироваться';G('sw').textContent=l?'Создать аккаунт':'Войти'}
+function open_(){G('af').reset();mode(false);dlg.showModal()}
+function order(){const c=document.querySelector('.order[data-s="'+want+'"]').closest('article');
+G('osrv').textContent=want;G('oprice').textContent=c.querySelector('strong').textContent;G('oinc').innerHTML=c.querySelector('ul').innerHTML;want='';location.hash==='#order'?route():location.hash='order'}
+ab.onclick=()=>{want='';user?setUser(''):open_()};
+document.querySelectorAll('.order').forEach(b=>b.onclick=()=>{want=b.dataset.s;user?order():open_()});
+G('sw').onclick=()=>mode(!login);
+G('close').onclick=()=>dlg.close();
+async function hash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
+G('af').onsubmit=async e=>{e.preventDefault();let x='';
+if(login){const v=val('login');
+ if(!acc)x='Аккаунта в этом браузере нет. Сначала зарегистрируйтесь';
+ else if(v.toLowerCase()!==acc.m.toLowerCase()&&digits(v)!==digits(acc.p))x='Email или телефон не совпадает';
+ else if(!acc.h)x='Для этого аккаунта нет пароля. Зарегистрируйтесь заново';
+ else if(await hash(G('lpass').value,acc.s)!==acc.h)x='Неверный пароль';
+ if(x){err.textContent=x;return}
+ setUser(acc.n)}
+else{const n=val('name'),m=val('mail'),p=val('tel'),d=digits(p);
+ if(n.length<2)x='Введите имя, хотя бы 2 буквы';
+ else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))x='Проверьте email, например name@mail.ru';
+ else if(!/^\+?[\d\s()-]+$/.test(p)||d.length<10||d.length>15)x='Проверьте телефон: нужно от 10 до 15 цифр';
+ else if(G('pass').value.length<8)x='Пароль должен быть не короче 8 символов';
+ if(x){err.textContent=x;return}
+ const salt=String(crypto.getRandomValues(new Uint32Array(4)));
+ acc={n,m,p,s:salt,h:await hash(G('pass').value,salt)};try{ok()&&localStorage.setItem('viz-acc',JSON.stringify(acc))}catch(e){}setUser(n)}
+dlg.close();if(want)order()};
+show();
+function route(){const h=location.hash,o=h==='#order'&&!!user&&!!G('osrv').textContent;
+document.body.classList.toggle('ordering',o);G('order').hidden=!o;
+if(o)scrollTo(0,0);else if(h.length>1&&G(h.slice(1)))G(h.slice(1)).scrollIntoView()}
+addEventListener('hashchange',route);route();
+function brief(){const i=val('idea'),d=val('design');
+if(i.length<5){G('oerr').textContent='Опишите идею хотя бы в паре слов';return''}
+G('oerr').textContent='';
+return 'Здравствуйте! Меня зовут '+user+'. Заказ: '+G('osrv').textContent+' ('+G('oprice').textContent+').\nИдея: '+i+'\nДизайн: '+(d||'обсудим')+(acc?'\nТелефон: '+acc.p+'\nEmail: '+acc.m:'')}
+G('osend').onclick=()=>{const x=brief();if(!x)return;const l=G('olink');l.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(x);l.hidden=false;l.click()};
+G('ocopy').onclick=async()=>{const x=brief();if(!x)return;try{await navigator.clipboard.writeText(x);G('ost').textContent='Текст скопирован'}catch(e){G('ost').textContent='Не получилось скопировать, нажмите «Отправить в Telegram»'}};
+let consent='';try{consent=localStorage.getItem('viz-cookie')||''}catch(e){}
+function ok(){return consent==='yes'}
+G('ck').hidden=!!consent;
+function choose(v){consent=v;G('ck').hidden=true;try{localStorage.setItem('viz-cookie',v);
+if(v==='yes'){user&&localStorage.setItem('viz-user',user);acc&&localStorage.setItem('viz-acc',JSON.stringify(acc))}
+else{localStorage.removeItem('viz-user');localStorage.removeItem('viz-acc')}}catch(e){}}
+G('yes').onclick=()=>choose('yes');G('no').onclick=()=>choose('no');
+</script>
+</body>
+</html>
