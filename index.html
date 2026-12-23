@@ -113,79 +113,132 @@ body.ordering>header,body.ordering>section{display:none}
 <p>Запомнить вас на этом устройстве?</p>
 <div class="links"><button type="button" class="btn" id="yes">Разрешить</button><button type="button" class="btn ghost" id="no">Отклонить</button></div>
 </div>
-<dialog id="dlg" aria-labelledby="dh"><div class="top"><h2 id="dh">Регистрация</h2><p>Аккаунт сохраняется только на этом устройстве.</p></div>
+<dialog id="dlg" aria-labelledby="dh"><div class="top"><h2 id="dh">Регистрация</h2><p>Аккаунт защищён Firebase. Email и телефон подтверждаются отдельно.</p></div>
 <form id="af" novalidate>
 <div id="reg">
 <label>Ваше имя<input id="name" autocomplete="name"></label>
 <label>Email<input id="mail" type="email" autocomplete="email" placeholder="name@mail.ru"></label>
 <label>Телефон<input id="tel" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+<button type="button" class="btn line wide" id="sendSms">Отправить SMS-код</button>
+<label id="codeWrap" hidden>Код из SMS<input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 цифр"></label>
+<button type="button" class="btn line wide" id="confirmSms" hidden>Подтвердить телефон</button>
+<div id="recaptcha-container"></div>
 <label>Пароль<input id="pass" type="password" autocomplete="new-password" placeholder="Минимум 8 символов"></label>
 </div>
-<div id="log" hidden><label>Email или телефон<input id="login" autocomplete="username"></label><label>Пароль<input id="lpass" type="password" autocomplete="current-password"></label></div>
+<div id="log" hidden><label>Email<input id="login" type="email" autocomplete="username"></label><label>Пароль<input id="lpass" type="password" autocomplete="current-password"></label></div>
 <p id="err" role="alert"></p>
 <button class="btn wide" id="go">Зарегистрироваться</button>
 <button type="button" class="btn ghost wide" id="sw">Войти</button>
 <button type="button" class="x" id="close">Закрыть</button>
 </form></dialog>
-<script>
-const $=id=>document.getElementById(id),t=$('text');
-function upd(){const q=encodeURIComponent(t.value);$('tg').href='https://t.me/PAVEL_DuROv014?text='+q}
-t.addEventListener('input',upd);upd();
-document.querySelector('.write').onclick=e=>{e.preventDefault();$('msg').scrollIntoView();t.focus({preventScroll:true})};
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);$('st').textContent='Текст скопирован'}catch(e){t.select();$('st').textContent='Скопируйте выделенный текст вручную'}};
-const G=id=>document.getElementById(id),val=id=>G(id).value.trim(),digits=v=>v.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
-const ab=G('auth'),dlg=G('dlg'),err=G('err');
-let user='',acc=null,login=false,want='';
-try{user=localStorage.getItem('viz-user')||'';acc=JSON.parse(localStorage.getItem('viz-acc'))}catch(e){}
-function show(){ab.textContent=user?'Выйти ('+user+')':'Войти / Регистрация'}
-function setUser(v){user=v;try{v&&ok()?localStorage.setItem('viz-user',v):localStorage.removeItem('viz-user')}catch(e){}show()}
-function mode(l){login=l;G('reg').hidden=l;G('log').hidden=!l;err.textContent='';
-G('dh').textContent=l?'Вход':'Регистрация';G('go').textContent=l?'Войти':'Зарегистрироваться';G('sw').textContent=l?'Создать аккаунт':'Войти'}
-function open_(){G('af').reset();mode(false);dlg.showModal()}
-function order(){const c=document.querySelector('.order[data-s="'+want+'"]').closest('article');
-G('osrv').textContent=want;G('oprice').textContent=c.querySelector('strong').textContent;G('oinc').innerHTML=c.querySelector('ul').innerHTML;want='';location.hash==='#order'?route():location.hash='order'}
-ab.onclick=()=>{want='';user?setUser(''):open_()};
-document.querySelectorAll('.order').forEach(b=>b.onclick=()=>{want=b.dataset.s;user?order():open_()});
-G('sw').onclick=()=>mode(!login);
-G('close').onclick=()=>dlg.close();
-async function hash(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
-return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
-G('af').onsubmit=async e=>{e.preventDefault();let x='';
-if(login){const v=val('login');
- if(!acc)x='Аккаунта в этом браузере нет. Сначала зарегистрируйтесь';
- else if(v.toLowerCase()!==acc.m.toLowerCase()&&digits(v)!==digits(acc.p))x='Email или телефон не совпадает';
- else if(!acc.h)x='Для этого аккаунта нет пароля. Зарегистрируйтесь заново';
- else if(await hash(G('lpass').value,acc.s)!==acc.h)x='Неверный пароль';
- if(x){err.textContent=x;return}
- setUser(acc.n)}
-else{const n=val('name'),m=val('mail'),p=val('tel'),d=digits(p);
- if(n.length<2)x='Введите имя, хотя бы 2 буквы';
- else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))x='Проверьте email, например name@mail.ru';
- else if(!/^\+?[\d\s()-]+$/.test(p)||d.length<10||d.length>15)x='Проверьте телефон: нужно от 10 до 15 цифр';
- else if(G('pass').value.length<8)x='Пароль должен быть не короче 8 символов';
- if(x){err.textContent=x;return}
- const salt=String(crypto.getRandomValues(new Uint32Array(4)));
- acc={n,m,p,s:salt,h:await hash(G('pass').value,salt)};try{ok()&&localStorage.setItem('viz-acc',JSON.stringify(acc))}catch(e){}setUser(n)}
-dlg.close();if(want)order()};
-show();
-function route(){const h=location.hash,o=h==='#order'&&!!user&&!!G('osrv').textContent;
-document.body.classList.toggle('ordering',o);G('order').hidden=!o;
-if(o)scrollTo(0,0);else if(h.length>1&&G(h.slice(1)))G(h.slice(1)).scrollIntoView()}
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, sendEmailVerification,
+  signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  updateProfile, RecaptchaVerifier, linkWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBrpRU_LfEx3taykEeuWcqDU5fUEt6iCx8",
+  authDomain: "vizitka-com.firebaseapp.com",
+  projectId: "vizitka-com",
+  storageBucket: "vizitka-com.firebasestorage.app",
+  messagingSenderId: "734010995917",
+  appId: "1:734010995917:web:7565c4e4afec76878ce584",
+  measurementId: "G-8YL193DYQ7"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app);
+const $=id=>document.getElementById(id), t=$('text');
+function upd(){ $('tg').href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(t.value); }
+t.addEventListener('input',upd); upd();
+$('.write').onclick=e=>{e.preventDefault();$('msg').scrollIntoView();t.focus({preventScroll:true});};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);$('st').textContent='Текст скопирован';}catch(e){t.select();$('st').textContent='Скопируйте выделенный текст вручную';}};
+const val=id=>$(id).value.trim(), digits=v=>v.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
+const ab=$('auth'),dlg=$('dlg'),err=$('err');
+let user='',acc=null,login=false,want='',confirmation=null,recaptcha=null;
+function show(){ab.textContent=user?'Выйти ('+user+')':'Войти / Регистрация';}
+function mode(l){login=l;$('reg').hidden=l;$('log').hidden=!l;$('sendSms').hidden=l||!auth.currentUser;err.textContent='';$('dh').textContent=l?'Вход':'Регистрация';$('go').textContent=l?'Войти':'Зарегистрироваться';$('sw').textContent=l?'Создать аккаунт':'Войти';$('sendSms').hidden=l;$('codeWrap').hidden=true;$('confirmSms').hidden=true;}
+function open_(){$('af').reset();confirmation=null;mode(false);dlg.showModal();}
+ab.onclick=async()=>{want='';if(user){await signOut(auth);return;}open_();};
+$('sw').onclick=()=>mode(!login);$('close').onclick=()=>dlg.close();
+function ensureRecaptcha(){
+  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
+  return recaptcha;
+}
+$('sendSms').onclick=async()=>{
+  err.textContent='';
+  try{
+    const phone=val('tel');
+    if(!/^\+[1-9]\d{7,14}$/.test(phone)){err.textContent='Укажите телефон в международном формате, например +79990000000';return;}
+    if(!auth.currentUser){err.textContent='Сначала создайте аккаунт по email и паролю.';return;}
+    confirmation=await linkWithPhoneNumber(auth.currentUser,phone,ensureRecaptcha());
+    $('codeWrap').hidden=false;$('confirmSms').hidden=false;
+    err.style.color='';err.textContent='SMS отправлено. Введите код из сообщения.';
+  }catch(e){err.textContent=authError(e);if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}}
+};
+$('confirmSms').onclick=async()=>{
+  try{
+    if(!confirmation){err.textContent='Сначала запросите SMS-код.';return;}
+    await confirmation.confirm(val('smsCode'));
+    err.textContent='Телефон подтверждён.';
+    err.style.color='#147344';
+    const u=auth.currentUser; if(u){acc={n:u.displayName||val('name'),m:u.email||'',p:val('tel')};setUser(acc.n);dlg.close();if(want)order();}
+  }catch(e){err.style.color='#b3261e';err.textContent=authError(e);}
+};
+function authError(e){const map={
+ 'auth/email-already-in-use':'Этот email уже зарегистрирован.',
+ 'auth/invalid-email':'Неверный формат email.',
+ 'auth/weak-password':'Пароль должен содержать не менее 6 символов.',
+ 'auth/invalid-credential':'Неверный email или пароль.',
+ 'auth/user-not-found':'Аккаунт не найден.',
+ 'auth/wrong-password':'Неверный пароль.',
+ 'auth/too-many-requests':'Слишком много попыток. Попробуйте позже.',
+ 'auth/operation-not-allowed':'В Firebase не включён этот способ входа.',
+ 'auth/unauthorized-domain':'Добавьте адрес сайта в Firebase → Authentication → Settings → Authorized domains.',
+ 'auth/invalid-phone-number':'Проверьте номер телефона в международном формате.',
+ 'auth/quota-exceeded':'Лимит SMS Firebase исчерпан. Попробуйте позже.',
+ 'auth/invalid-verification-code':'Неверный SMS-код.',
+ 'auth/provider-already-linked':'Этот телефон уже привязан к аккаунту.'
+};return map[e.code]||('Ошибка Firebase: '+(e.code||e.message||'неизвестная ошибка'));}
+function setUser(v){user=v||'';show();}
+$('af').onsubmit=async e=>{
+  e.preventDefault();err.style.color='#b3261e';err.textContent='';
+  try{
+    if(login){
+      const credential=await signInWithEmailAndPassword(auth,val('login'),$('lpass').value);
+      if(!credential.user.emailVerified){await sendEmailVerification(credential.user);await signOut(auth);err.textContent='Email ещё не подтверждён. Мы отправили письмо для подтверждения.';return;}
+      acc={n:credential.user.displayName||credential.user.email.split('@')[0],m:credential.user.email,p:''};setUser(acc.n);dlg.close();if(want)order();
+    }else{
+      const n=val('name'),m=val('mail'),p=val('tel'),pw=$('pass').value;
+      if(n.length<2)throw new Error('Введите имя, хотя бы 2 буквы.');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))throw new Error('Проверьте email.');
+      if(!/^\+[1-9]\d{7,14}$/.test(p))throw new Error('Телефон укажите в международном формате, например +79990000000.');
+      if(pw.length<6)throw new Error('Пароль должен содержать не менее 6 символов.');
+      const credential=await createUserWithEmailAndPassword(auth,m,pw);
+      await updateProfile(credential.user,{displayName:n});
+      await sendEmailVerification(credential.user);
+      acc={n,m,p};
+      err.style.color='#147344';
+      err.textContent='Аккаунт создан. Подтвердите email по ссылке из письма, затем нажмите «Отправить SMS-код», чтобы подтвердить телефон.';
+      $('sendSms').hidden=false;
+    }
+  }catch(e){err.style.color='#b3261e';err.textContent=e.message&& !e.code?e.message:authError(e);}
+};
+onAuthStateChanged(auth,u=>{
+  if(u&&u.emailVerified){acc={n:u.displayName||u.email.split('@')[0],m:u.email,p:''};setUser(acc.n);}
+  else if(!u){acc=null;setUser('');}
+});
+function order(){const c=document.querySelector('.order[data-s="'+want+'"]')?.closest('article');if(!c)return;$('osrv').textContent=want;$('oprice').textContent=c.querySelector('strong').textContent;$('oinc').innerHTML=c.querySelector('ul').innerHTML;want='';location.hash==='#order'?route():location.hash='order';}
+document.querySelectorAll('.order').forEach(b=>b.onclick=()=>{want=b.dataset.s;user?order():open_();});
+function route(){const h=location.hash,o=h==='#order'&&!!user&&!!$('osrv').textContent;document.body.classList.toggle('ordering',o);$('order').hidden=!o;if(o)scrollTo(0,0);else if(h.length>1&&$(h.slice(1)))$(h.slice(1)).scrollIntoView();}
 addEventListener('hashchange',route);route();
-function brief(){const i=val('idea'),d=val('design');
-if(i.length<5){G('oerr').textContent='Опишите идею хотя бы в паре слов';return''}
-G('oerr').textContent='';
-return 'Здравствуйте! Меня зовут '+user+'. Заказ: '+G('osrv').textContent+' ('+G('oprice').textContent+').\nИдея: '+i+'\nДизайн: '+(d||'обсудим')+(acc?'\nТелефон: '+acc.p+'\nEmail: '+acc.m:'')}
-G('osend').onclick=()=>{const x=brief();if(!x)return;const l=G('olink');l.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(x);l.hidden=false;l.click()};
-G('ocopy').onclick=async()=>{const x=brief();if(!x)return;try{await navigator.clipboard.writeText(x);G('ost').textContent='Текст скопирован'}catch(e){G('ost').textContent='Не получилось скопировать, нажмите «Отправить в Telegram»'}};
-let consent='';try{consent=localStorage.getItem('viz-cookie')||''}catch(e){}
-function ok(){return consent==='yes'}
-G('ck').hidden=!!consent;
-function choose(v){consent=v;G('ck').hidden=true;try{localStorage.setItem('viz-cookie',v);
-if(v==='yes'){user&&localStorage.setItem('viz-user',user);acc&&localStorage.setItem('viz-acc',JSON.stringify(acc))}
-else{localStorage.removeItem('viz-user');localStorage.removeItem('viz-acc')}}catch(e){}}
-G('yes').onclick=()=>choose('yes');G('no').onclick=()=>choose('no');
+function brief(){const i=val('idea'),d=val('design');if(i.length<5){$('oerr').textContent='Опишите идею хотя бы в паре слов';return'';}$('oerr').textContent='';return 'Здравствуйте! Меня зовут '+user+'. Заказ: '+$('osrv').textContent+' ('+$('oprice').textContent+').\nИдея: '+i+'\nДизайн: '+(d||'обсудим')+(acc?'\nТелефон: '+(acc.p||'указан в аккаунте')+'\nEmail: '+acc.m:'');}
+$('osend').onclick=()=>{const x=brief();if(!x)return;const l=$('olink');l.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(x);l.hidden=false;l.click();};
+$('ocopy').onclick=async()=>{const x=brief();if(!x)return;try{await navigator.clipboard.writeText(x);$('ost').textContent='Текст скопирован';}catch(e){$('ost').textContent='Не получилось скопировать, нажмите «Отправить в Telegram»';}};
+let consent='';try{consent=localStorage.getItem('viz-cookie')||'';}catch(e){}$('ck').hidden=!!consent;
+function choose(v){consent=v;$('ck').hidden=true;try{localStorage.setItem('viz-cookie',v);}catch(e){}}
+$('yes').onclick=()=>choose('yes');$('no').onclick=()=>choose('no');
 </script>
 </body>
 </html>
