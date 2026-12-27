@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff0f6">
-<title>Выбери подарок 💗</title>
+<title>Новогодний подарок для Элины 🎄</title>
 <style>
 :root{
  --ink:#573447;--muted:#987184;--pink:#ed78a8;--pink2:#f8a9c8;
@@ -75,16 +75,16 @@ h1{font-size:clamp(27px,7vw,34px);line-height:1.08;letter-spacing:-1.1px;margin:
 <body>
 <main class="page">
  <header class="nav">
-  <div class="brand"><div class="logo">🎀</div><span>Подарочки для тебя Элин</span></div>
+  <div class="brand"><div class="logo">🎀</div><span>Новогодний подарок для Элины</span></div>
   <div class="pill">только для тебя ♡</div>
  </header>
  <section class="panel">
   <div id="picker">
    <div class="hero">
-    <div class="kicker">✦ маленький сюрприз ✦</div>
-    <div class="hero-icon">🎁</div>
-    <h1>Элина, выбери<br>свой подарок</h1>
-    <p class="sub">Я приготовил для тебя несколько вариантов. Какой тебе нравится больше? 💗</p>
+    <div class="kicker">✦ новогоднее чудо ✦</div>
+    <div class="hero-icon">🎄🎁✨</div>
+    <h1>Элина, выбери<br>новогодний подарок</h1>
+    <p class="sub">Пусть под Новый год сбудется маленькое желание! Выбирай свой сюрприз 🎄</p>
    </div>
    <div class="section-head"><b>Выбери один подарок</b><span>нажми на карточку</span></div>
    <div class="grid" id="giftGrid">
@@ -122,13 +122,13 @@ h1{font-size:clamp(27px,7vw,34px);line-height:1.08;letter-spacing:-1.1px;margin:
    <button class="primary" id="copyChoice" type="button">📋 Скопировать выбор</button>
    <p class="note" id="copyStatus" aria-live="polite">Скопируй результат и отправь его мне 💗</p>
    <a class="share" id="sendTelegram" href="#" target="_blank" rel="noopener">
-    <button class="primary" type="button">Отправить выбор в Telegram ✈️</button>
+    <button class="primary" type="button">Отправить выбор в Telegram 🎄</button>
    </a>
    <p class="note">В Telegram выбери чат с получателем и отправь сообщение.</p>
    <button class="primary secondary" id="again" type="button">Изменить выбор</button>
   </div>
  </section>
- <footer class="footer">сделано специально для тебя <span>♡</span></footer>
+ <footer class="footer">С Новым годом, Элина! 🎄 С теплом и волшебством ♡</footer>
 </main>
 <script>
 let selected=null;
@@ -162,7 +162,7 @@ confirmButton.addEventListener('click',()=>{
  document.getElementById('result').classList.add('show');
  const message='Элина выбрала подарок: '+name+' — ⭐ '+price+' звёзд 💗';
  document.getElementById('sendTelegram').href=
-  'https://t.me/share/url?url='+encodeURIComponent('Подарок для Элины')+'&text='+encodeURIComponent(message);
+  'https://t.me/share/url?url='+encodeURIComponent('Новогодний подарок для Элины')+'&text='+encodeURIComponent(message);
  document.getElementById('copyChoice').onclick=async()=>{
   const status=document.getElementById('copyStatus');
   try{
