@@ -1,192 +1,239 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Подарок для Элины ❤️</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подарки для Элины 💗</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px 14px;background:#17212b;color:#fff;font-family:Arial,sans-serif}
-main{max-width:760px;margin:auto}
-header{text-align:center;padding:22px 10px}
-header h1{font-size:30px;margin:8px}
-header p{color:#aab8c5}
-h2{font-size:20px;margin:25px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gift{background:#202d3a;border:2px solid transparent;border-radius:18px;padding:12px;color:white;text-align:center;cursor:pointer;transition:.2s}
-.gift:hover{transform:translateY(-3px)}
-.gift.selected{border-color:#65b9f5;background:#263d50}
-.gift img{width:100%;height:105px;object-fit:contain}
-.art{height:105px;display:grid;place-items:center;font-size:65px}
-.gift b{display:block;margin:8px 0}
-.price{display:inline-block;background:#344353;padding:7px 12px;border-radius:20px;color:#ffd36b;font-weight:bold}
-button.action{width:100%;padding:16px;border:0;border-radius:14px;background:#3390ec;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:18px}
-button:disabled{opacity:.4;cursor:not-allowed}
-#result{display:none;text-align:center;background:#202d3a;border-radius:20px;padding:25px;margin-top:20px}
-#result .big{font-size:65px}
-#status{color:#83d6a0;min-height:22px}
-.secondary{background:#344353!important}
-footer{text-align:center;color:#8b9baa;padding:25px;font-size:13px}
-@media(max-width:540px){.grid{grid-template-columns:repeat(2,1fr)}}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#fff;
+ background:radial-gradient(circle at top,#39204d,#120d20 65%);
+ min-height:100vh;
+ padding:25px 14px 50px;
+}
+main{max-width:950px;margin:auto}
+header{text-align:center;padding:25px 0}
+h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
+header p{color:#d8c6e7}
+.panel{
+ background:#ffffff10;
+ border:1px solid #ffffff25;
+ border-radius:22px;
+ padding:20px;
+ margin:18px 0;
+ box-shadow:0 12px 40px #0003;
+}
+.balance{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ text-align:center;
+}
+.stat{
+ background:#ffffff10;
+ border-radius:16px;
+ padding:16px 8px;
+}
+.stat strong{display:block;font-size:30px;color:#ffd76b}
+.stat span{font-size:13px;color:#d9cce6}
+.progress{
+ height:12px;background:#ffffff20;
+ border-radius:20px;overflow:hidden;margin:15px 0 8px;
+}
+.progress div{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#ff9ecb,#ffd76b);
+ transition:width .2s;
+}
+.tap{
+ display:block;width:100%;border:0;
+ border-radius:18px;padding:22px;
+ font-size:22px;font-weight:bold;
+ color:#32152f;
+ background:linear-gradient(120deg,#ffb5d5,#ffe3a2);
+ cursor:pointer;
+ transition:transform .1s;
+}
+.tap:active{transform:scale(.97)}
+.hint{text-align:center;color:#d9cce6;font-size:13px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.gift{
+ background:#ffffff10;
+ border:1px solid #ffffff20;
+ border-radius:18px;
+ padding:14px;text-align:center;
+}
+.gift img{
+ width:100%;height:155px;object-fit:contain;
+ border-radius:12px;
+ background:#ffffff08;
+}
+.gift h3{margin:12px 0 5px}
+.price{color:#ffd76b;font-weight:bold;margin:8px}
+.gift button{
+ width:100%;padding:12px;border:0;
+ border-radius:12px;background:#f7b7d2;
+ color:#30152b;font-weight:bold;cursor:pointer;
+}
+.gift button:disabled{
+ opacity:.35;cursor:not-allowed;
+}
+#message{text-align:center;color:#ffd6e8;margin-top:12px}
+footer{text-align:center;color:#bbaacb;margin-top:30px;font-size:13px}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div style="font-size:42px">🎁</div>
-<h1>Элина, это для тебя ❤️</h1>
-<p>Выбери подарок, который тебе понравится ✨</p>
+ <div>✧ special delivery ✧</div>
+ <h1>Подарки для Элины 💗</h1>
+ <p>Накопи звёзды и выбери свой сюрприз!</p>
 </header>
 
-<section id="catalog">
-<h2>🎀 Подарки для тебя</h2>
-<div class="grid" id="gifts"></div>
-<button class="action" id="confirm" disabled>Подтвердить выбор 💗</button>
+<section class="panel">
+ <h2>✨ Твои звёзды</h2>
+ <div class="balance">
+  <div class="stat">
+   <strong id="stars">0 ⭐</strong>
+   <span>Твой баланс</span>
+  </div>
+  <div class="stat">
+   <strong id="taps">0</strong>
+   <span>Всего тапов</span>
+  </div>
+ </div>
+ <div class="progress"><div id="bar"></div></div>
+ <p class="hint" id="progressText">Ещё 1000 тапов до следующей звезды</p>
+ <button class="tap" id="tapButton">Нажми и получи звёзды ✨</button>
+ <p class="hint">1000 тапов = 1 ⭐ · Максимум 100 ⭐</p>
 </section>
 
-<section id="result">
-<div class="big" id="resultEmoji">🎁</div>
-<h2>Прекрасный выбор!</h2>
-<p id="resultName"></p>
-<p id="status">Сохраняем выбор...</p>
-<button class="action" id="copy">Скопировать выбор</button>
-<button class="action secondary" id="telegram">Отправить в Telegram</button>
-<button class="action secondary" id="again">Изменить выбор</button>
+<section class="panel">
+ <h2>🎁 Выбери подарок</h2>
+ <p class="hint">Покупай подарки за накопленные звёзды.</p>
+ <div class="grid" id="gifts"></div>
+ <div id="message"></div>
 </section>
 
-<footer>С Новым годом, Элина ✨</footer>
+<footer>С любовью для тебя 💗</footer>
 </main>
 
 <script>
-const SUPABASE_URL =
-"https://azxuofunhrncagnfmarc.supabase.co";
+const SUPABASE_URL = "https://azxuofunhrncagnfmarc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_NPC90YaytN5riiuPWey0mw_9bZbyjdI";
 
-const SUPABASE_KEY =
-"sb_publishable_NPC90YaytN5riiuPWey0mw_9bZbyjdI";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// Каталог: только 9 выбранных подарков.
-// Для изображений без подтверждённого соответствия
-// пока используются эмодзи, чтобы не перепутать картинки.
 const gifts = [
-  {name:"Мишка-ангел",price:50,emoji:"🧸",
-   image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"},
-  {name:"Сердце",price:15,emoji:"💝"},
-  {name:"Подарок",price:25,emoji:"🎁"},
-  {name:"Роза",price:25,emoji:"🌹"},
-  {name:"Торт",price:50,emoji:"🎂",
-   image:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"},
-  {name:"Букет",price:50,emoji:"💐",
-   image:"https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"},
-  {name:"Ракета",price:50,emoji:"🚀"},
-  {name:"Кольцо",price:100,emoji:"💍"},
-  {name:"Шампанское",price:50,emoji:"🥂"}
+ {name:"Мишка-ангел",price:50,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"},
+ {name:"Сердце",price:15,img:"https://img.ggsel.net/5427874/original/250x250/9224675_imgwebp.webp"},
+ {name:"Подарок",price:25,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258840&dc=645926400&w=576"},
+ {name:"Роза",price:25,img:"https://img.ggsel.net/5427641/original/250x250/9223892_imgwebp.webp"},
+ {name:"Торт",price:50,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"},
+ {name:"Букет",price:50,img:"https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"},
+ {name:"Ракета",price:50,img:"https://img.ggsel.net/5427760/original/250x250/9224881_imgwebp.webp"},
+ {name:"Кольцо",price:100,img:"https://img.ggsel.net/5427851/original/250x250/517018-243016-1b40488059a0d93d7128d0a4dc7bb34a.webp"},
+ {name:"Шампанское",price:50,img:"https://img.ggsel.net/5427705/original/250x250/9224234_imgwebp.webp"}
 ];
 
-let selected = null;
-let savedMessage = "";
+let taps = Number(localStorage.getItem("elina_taps") || 0);
+let stars = Number(localStorage.getItem("elina_stars") || 0);
+let spent = Number(localStorage.getItem("elina_spent") || 0);
 
-const grid = document.getElementById("gifts");
-const confirmBtn = document.getElementById("confirm");
+function save(){
+ localStorage.setItem("elina_taps",taps);
+ localStorage.setItem("elina_stars",stars);
+ localStorage.setItem("elina_spent",spent);
+}
 
-gifts.forEach((gift,index)=>{
-  const card = document.createElement("button");
-  card.className = "gift";
-  card.type = "button";
+function update(){
+ document.getElementById("stars").textContent=stars+" ⭐";
+ document.getElementById("taps").textContent=taps.toLocaleString("ru-RU");
+ const progress=taps%1000;
+ document.getElementById("bar").style.width=(stars>=100?100:progress/10)+"%";
+ document.getElementById("progressText").textContent=
+ stars>=100?"Ты накопила максимум — 100 ⭐!":
+ "Ещё "+(1000-progress)+" тапов до следующей звезды";
+ renderGifts();
+}
 
-  const art = gift.image
-    ? `<img src="${gift.image}" alt="${gift.name}"
-         onerror="this.outerHTML='<div class=art>${gift.emoji}</div>'">`
-    : `<div class="art">${gift.emoji}</div>`;
+document.getElementById("tapButton").addEventListener("click",()=>{
+ if(stars>=100)return;
+ taps++;
+ if(taps>=1000){
+  const earned=Math.floor(taps/1000);
+  const actual=Math.min(earned,100-stars);
+  stars+=actual;
+  taps=taps%1000;
+ }
+ save();update();
+});
 
-  card.innerHTML = `
-    ${art}
-    <b>${gift.name}</b>
-    <span class="price">⭐ ${gift.price}</span>
-  `;
+function renderGifts(){
+ const root=document.getElementById("gifts");
+ root.innerHTML="";
+ gifts.forEach((g,i)=>{
+  const card=document.createElement("article");
+  card.className="gift";
+  const img=document.createElement("img");
+  img.src=g.img;img.alt=g.name;
+  img.onerror=()=>{img.alt="Изображение временно недоступно";};
+  const title=document.createElement("h3");
+  title.textContent=g.name;
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=g.price+" ⭐";
+  const btn=document.createElement("button");
+  btn.textContent=stars>=g.price?"Забрать подарок":"Не хватает звёзд";
+  btn.disabled=stars<g.price;
+  btn.onclick=()=>buy(i);
+  card.append(img,title,price,btn);
+  root.append(card);
+ });
+}
 
-  card.addEventListener("click",()=>{
-    selected = gift;
-    document.querySelectorAll(".gift").forEach(el=>
-      el.classList.remove("selected")
-    );
-    card.classList.add("selected");
-    confirmBtn.disabled = false;
+async function buy(index){
+ const g=gifts[index];
+ if(stars<g.price)return;
+ if(!confirm("Обменять "+g.price+" ⭐ на подарок «"+g.name+"»?"))return;
+
+ const oldStars=stars;
+ stars-=g.price;
+ spent+=g.price;
+ save();update();
+
+ const message=document.getElementById("message");
+ message.textContent="Отправляем твой выбор…";
+
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
+   method:"POST",
+   headers:{
+    "apikey":SUPABASE_KEY,
+    "Authorization":"Bearer "+SUPABASE_KEY,
+    "Content-Type":"application/json",
+    "Prefer":"return=minimal"
+   },
+   body:JSON.stringify({gift_name:g.name,price:g.price})
   });
+  if(!response.ok)throw new Error("Ошибка сохранения");
+  message.textContent="💗 Подарок «"+g.name+"» выбран! Твой выбор отправлен.";
+ }catch(e){
+  stars=oldStars;
+  spent-=g.price;
+  save();update();
+  message.textContent="Не удалось сохранить выбор. Звёзды возвращены. Попробуй ещё раз.";
+ }
+}
 
-  grid.appendChild(card);
-});
-
-confirmBtn.addEventListener("click",async()=>{
-  if(!selected) return;
-
-  confirmBtn.disabled = true;
-
-  document.getElementById("catalog").style.display = "none";
-  document.getElementById("result").style.display = "block";
-
-  document.getElementById("resultEmoji").textContent =
-    selected.emoji;
-
-  document.getElementById("resultName").textContent =
-    selected.name + " — ⭐ " + selected.price;
-
-  savedMessage =
-    "Элина выбрала подарок: " +
-    selected.name + " — ⭐ " +
-    selected.price + " звёзд ❤️";
-
-  const status = document.getElementById("status");
-  status.textContent = "Сохраняем выбор...";
-
-  try {
-    const {error} = await db
-      .from("gift_choices")
-      .insert({
-        gift_name:selected.name,
-        price:selected.price
-      });
-
-    if(error) throw error;
-
-    status.textContent =
-      "✅ Выбор успешно сохранён!";
-
-  } catch(error) {
-    console.error(error);
-    status.textContent =
-      "❌ Ошибка сохранения. Попробуй ещё раз.";
-    confirmBtn.disabled = false;
-  }
-});
-
-document.getElementById("copy").onclick = async()=>{
-  try{
-    await navigator.clipboard.writeText(savedMessage);
-    alert("Скопировано ❤️");
-  }catch(e){
-    alert(savedMessage);
-  }
-};
-
-document.getElementById("telegram").onclick = ()=>{
-  const url = "https://t.me/share/url?url=" +
-    encodeURIComponent("Подарок для Элины") +
-    "&text=" + encodeURIComponent(savedMessage);
-  window.open(url,"_blank");
-};
-
-document.getElementById("again").onclick = ()=>{
-  document.getElementById("result").style.display = "none";
-  document.getElementById("catalog").style.display = "block";
-  confirmBtn.disabled = !selected;
-};
+update();
 </script>
 </body>
 </html>
+```
