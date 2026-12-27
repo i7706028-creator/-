@@ -1,238 +1,473 @@
+
 ```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Подарки для Элины 💗</title>
+<title>Подарок для Элины 💜</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#fff;
- background:radial-gradient(circle at top,#39204d,#120d20 65%);
- min-height:100vh;
- padding:25px 14px 50px;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #54266f 0%, transparent 45%),
+    linear-gradient(145deg, #10091b, #21102e 60%, #10091b);
+  padding: 25px 15px 240px;
 }
-main{max-width:950px;margin:auto}
-header{text-align:center;padding:25px 0}
-h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
-header p{color:#d8c6e7}
-.panel{
- background:#ffffff10;
- border:1px solid #ffffff25;
- border-radius:22px;
- padding:20px;
- margin:18px 0;
- box-shadow:0 12px 40px #0003;
+
+.container {
+  max-width: 950px;
+  margin: auto;
 }
-.balance{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- text-align:center;
+
+header {
+  text-align: center;
+  margin: 25px 0 30px;
 }
-.stat{
- background:#ffffff10;
- border-radius:16px;
- padding:16px 8px;
+
+header h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 0 0 12px;
+  background: linear-gradient(90deg, #fff, #e5aaff);
+  -webkit-background-clip: text;
+  color: transparent;
 }
-.stat strong{display:block;font-size:30px;color:#ffd76b}
-.stat span{font-size:13px;color:#d9cce6}
-.progress{
- height:12px;background:#ffffff20;
- border-radius:20px;overflow:hidden;margin:15px 0 8px;
+
+header p { color: #d7bddf; }
+
+.panel {
+  background: #ffffff0d;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 22px;
+  backdrop-filter: blur(12px);
 }
-.progress div{
- height:100%;width:0%;
- background:linear-gradient(90deg,#ff9ecb,#ffd76b);
- transition:width .2s;
+
+.balance {
+  text-align: center;
 }
-.tap{
- display:block;width:100%;border:0;
- border-radius:18px;padding:22px;
- font-size:22px;font-weight:bold;
- color:#32152f;
- background:linear-gradient(120deg,#ffb5d5,#ffe3a2);
- cursor:pointer;
- transition:transform .1s;
+
+.balance-number {
+  font-size: 38px;
+  font-weight: bold;
+  color: #f0b5ff;
+  margin: 8px;
 }
-.tap:active{transform:scale(.97)}
-.hint{text-align:center;color:#d9cce6;font-size:13px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
+
+.progress-bg {
+  height: 12px;
+  border-radius: 20px;
+  background: #ffffff20;
+  overflow: hidden;
+  margin: 14px 0;
 }
-.gift{
- background:#ffffff10;
- border:1px solid #ffffff20;
- border-radius:18px;
- padding:14px;text-align:center;
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #a64de0, #ff9eea);
+  transition: width .2s;
 }
-.gift img{
- width:100%;height:155px;object-fit:contain;
- border-radius:12px;
- background:#ffffff08;
+
+button {
+  border: 0;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 14px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #8b3dbb, #c15bd7);
+  transition: transform .15s, opacity .15s;
 }
-.gift h3{margin:12px 0 5px}
-.price{color:#ffd76b;font-weight:bold;margin:8px}
-.gift button{
- width:100%;padding:12px;border:0;
- border-radius:12px;background:#f7b7d2;
- color:#30152b;font-weight:bold;cursor:pointer;
+
+button:active { transform: scale(.96); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+.tap-button {
+  width: 100%;
+  max-width: 320px;
+  min-height: 65px;
+  font-size: 20px;
+  margin-top: 10px;
 }
-.gift button:disabled{
- opacity:.35;cursor:not-allowed;
+
+.small-note {
+  color: #cbb5d6;
+  font-size: 13px;
+  line-height: 1.5;
 }
-#message{text-align:center;color:#ffd6e8;margin-top:12px}
-footer{text-align:center;color:#bbaacb;margin-top:30px;font-size:13px}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.gift {
+  background: linear-gradient(150deg, #ffffff12, #ffffff06);
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: center;
+  transition: .2s;
+}
+
+.gift:hover {
+  transform: translateY(-4px);
+  border-color: #d18aff;
+  box-shadow: 0 8px 30px #a044bd30;
+}
+
+.gift img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 13px;
+  background: #ffffff08;
+}
+
+.gift h3 { margin: 13px 0 7px; }
+
+.price {
+  color: #edb3ff;
+  margin: 8px 0 14px;
+  font-weight: bold;
+}
+
+.gift button { width: 100%; }
+
+.status {
+  min-height: 24px;
+  margin-top: 12px;
+  color: #e7b9ff;
+  font-size: 14px;
+}
+
+.music {
+  position: fixed;
+  z-index: 10;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 24px));
+  background: linear-gradient(135deg, #251238f5, #512365f5);
+  border: 1px solid #bd75df88;
+  box-shadow: 0 0 30px #9b42d955;
+  border-radius: 20px;
+  padding: 13px;
+  backdrop-filter: blur(15px);
+}
+
+.music-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.music-title { font-weight: bold; }
+
+.music select {
+  max-width: 180px;
+  background: #321746;
+  color: white;
+  border: 1px solid #b66be9;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.music iframe {
+  width: 100%;
+  height: 150px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.music-link {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  background: #ffffff12;
+  border-radius: 12px;
+  color: #f2caff;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #c9afd5;
+  margin-top: 35px;
+}
 </style>
 </head>
+
 <body>
-<main>
+<div class="container">
+
 <header>
- <div>✧ special delivery ✧</div>
- <h1>Подарки для Элины 💗</h1>
- <p>Накопи звёзды и выбери свой сюрприз!</p>
+  <h1>Подарок для Элины 💜</h1>
+  <p>Маленькое новогоднее чудо, сделанное с любовью ✨</p>
 </header>
 
-<section class="panel">
- <h2>✨ Твои звёзды</h2>
- <div class="balance">
-  <div class="stat">
-   <strong id="stars">0 ⭐</strong>
-   <span>Твой баланс</span>
+<section class="panel balance">
+  <h2>Твои звёзды ⭐</h2>
+  <div class="balance-number" id="stars">0 ⭐</div>
+
+  <div class="progress-bg">
+    <div class="progress" id="progress"></div>
   </div>
-  <div class="stat">
-   <strong id="taps">0</strong>
-   <span>Всего тапов</span>
-  </div>
- </div>
- <div class="progress"><div id="bar"></div></div>
- <p class="hint" id="progressText">Ещё 1000 тапов до следующей звезды</p>
- <button class="tap" id="tapButton">Нажми и получи звёзды ✨</button>
- <p class="hint">1000 тапов = 1 ⭐ · Максимум 100 ⭐</p>
+
+  <div id="tapInfo">0 / 1000 тапов до следующей звезды</div>
+
+  <button class="tap-button" onclick="tap()">✨ Нажми сюда ✨</button>
+
+  <p class="small-note">
+    За каждые 1000 нажатий ты получаешь 1 ⭐.<br>
+    Максимум можно накопить 100 ⭐.
+  </p>
+
+  <div class="status" id="tapStatus"></div>
 </section>
 
 <section class="panel">
- <h2>🎁 Выбери подарок</h2>
- <p class="hint">Покупай подарки за накопленные звёзды.</p>
- <div class="grid" id="gifts"></div>
- <div id="message"></div>
+  <h2 style="text-align:center">🎁 Подарки для тебя</h2>
+  <p class="small-note" style="text-align:center">
+    Выбирай подарок и обменивай на него свои звёзды 💗
+  </p>
+
+  <div class="grid" id="giftGrid"></div>
 </section>
 
-<footer>С любовью для тебя 💗</footer>
-</main>
+<footer>
+  С Новым годом, Элина! Пусть сбываются желания 💜
+</footer>
+</div>
+
+<div class="music">
+  <div class="music-top">
+    <div class="music-title">🎵 Музыка</div>
+    <select id="musicChoice" onchange="changeMusic()">
+      <option value="phonk">🔥 Лютый фонк</option>
+      <option value="onda">💜 Onda Andar</option>
+    </select>
+  </div>
+  <div id="musicFrame">
+    <iframe
+      src="https://rutube.ru/play/embed/c5b36801e92173982942296d4e37987d/"
+      allow="autoplay; clipboard-write"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
 
 <script>
 const SUPABASE_URL = "https://azxuofunhrncagnfmarc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NPC90YaytN5riiuPWey0mw_9bZbyjdI";
 
 const gifts = [
- {name:"Мишка-ангел",price:50,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"},
- {name:"Колечко",price:15,img:"https://img.ggsel.net/5427874/original/250x250/9224675_imgwebp.webp"},
- {name:"Ракета",price:25,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258840&dc=645926400&w=576"},
- {name:"Сердце",price:25,img:"https://img.ggsel.net/5427641/original/250x250/9223892_imgwebp.webp"},
- {name:"Торт",price:50,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"},
- {name:"Букет",price:50,img:"https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"},
- {name:"Роза",price:50,img:"https://img.ggsel.net/5427760/original/250x250/9224881_imgwebp.webp"},
- {name:"Шампанское",price:100,img:"https://img.ggsel.net/5427851/original/250x250/517018-243016-1b40488059a0d93d7128d0a4dc7bb34a.webp"},
- {name:"Подарок",price:50,img:"https://img.ggsel.net/5427705/original/250x250/9224234_imgwebp.webp"}
+  {
+    name: "Мишка-ангел",
+    price: 50,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"
+  },
+  {
+    name: "Колечко",
+    price: 15,
+    img: "https://img.ggsel.net/5427874/original/250x250/9224675_imgwebp.webp"
+  },
+  {
+    name: "Ракета",
+    price: 25,
+    img: "https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258840&dc=645926400&w=576"
+  },
+  {
+    name: "Сердце",
+    price: 25,
+    img: "https://img.ggsel.net/5427641/original/250x250/9223892_imgwebp.webp"
+  },
+  {
+    name: "Торт",
+    price: 50,
+    img: "https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"
+  },
+  {
+    name: "Букет",
+    price: 50,
+    img: "https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"
+  },
+  {
+    name: "Роза",
+    price: 50,
+    img: "https://img.ggsel.net/5427760/original/250x250/9224881_imgwebp.webp"
+  },
+  {
+    name: "Шампанское",
+    price: 100,
+    img: "https://img.ggsel.net/5427851/original/250x250/517018-243016-1b40488059a0d93d7128d0a4dc7bb34a.webp"
+  },
+  {
+    name: "Подарок",
+    price: 50,
+    img: "https://img.ggsel.net/5427705/original/250x250/9224234_imgwebp.webp"
+  }
 ];
 
-let taps = Number(localStorage.getItem("elina_taps") || 0);
 let stars = Number(localStorage.getItem("elina_stars") || 0);
-let spent = Number(localStorage.getItem("elina_spent") || 0);
+let taps = Number(localStorage.getItem("elina_taps") || 0);
 
-function save(){
- localStorage.setItem("elina_taps",taps);
- localStorage.setItem("elina_stars",stars);
- localStorage.setItem("elina_spent",spent);
+stars = Math.min(100, Math.max(0, stars));
+taps = Math.max(0, taps);
+
+function saveProgress() {
+  localStorage.setItem("elina_stars", stars);
+  localStorage.setItem("elina_taps", taps);
+  updateBalance();
 }
 
-function update(){
- document.getElementById("stars").textContent=stars+" ⭐";
- document.getElementById("taps").textContent=taps.toLocaleString("ru-RU");
- const progress=taps%1000;
- document.getElementById("bar").style.width=(stars>=100?100:progress/10)+"%";
- document.getElementById("progressText").textContent=
- stars>=100?"Ты накопила максимум — 100 ⭐!":
- "Ещё "+(1000-progress)+" тапов до следующей звезды";
- renderGifts();
+function updateBalance() {
+  document.getElementById("stars").textContent = stars + " ⭐";
+
+  const progress = (taps / 1000) * 100;
+  document.getElementById("progress").style.width =
+    Math.min(100, progress) + "%";
+
+  document.getElementById("tapInfo").textContent =
+    taps + " / 1000 тапов до следующей звезды";
 }
 
-document.getElementById("tapButton").addEventListener("click",()=>{
- if(stars>=100)return;
- taps++;
- if(taps>=1000){
-  const earned=Math.floor(taps/1000);
-  const actual=Math.min(earned,100-stars);
-  stars+=actual;
-  taps=taps%1000;
- }
- save();update();
-});
+function tap() {
+  if (stars >= 100) {
+    document.getElementById("tapStatus").textContent =
+      "У тебя уже максимальный баланс! 💜";
+    return;
+  }
 
-function renderGifts(){
- const root=document.getElementById("gifts");
- root.innerHTML="";
- gifts.forEach((g,i)=>{
-  const card=document.createElement("article");
-  card.className="gift";
-  const img=document.createElement("img");
-  img.src=g.img;img.alt=g.name;
-  img.onerror=()=>{img.alt="Изображение временно недоступно";};
-  const title=document.createElement("h3");
-  title.textContent=g.name;
-  const price=document.createElement("div");
-  price.className="price";
-  price.textContent=g.price+" ⭐";
-  const btn=document.createElement("button");
-  btn.textContent=stars>=g.price?"Забрать подарок":"Не хватает звёзд";
-  btn.disabled=stars<g.price;
-  btn.onclick=()=>buy(i);
-  card.append(img,title,price,btn);
-  root.append(card);
- });
+  taps++;
+
+  if (taps >= 1000) {
+    taps -= 1000;
+    stars = Math.min(100, stars + 1);
+
+    document.getElementById("tapStatus").textContent =
+      "Ура! Ты получила 1 звезду! ⭐";
+  } else {
+    document.getElementById("tapStatus").textContent = "✨";
+  }
+
+  saveProgress();
 }
 
-async function buy(index){
- const g=gifts[index];
- if(stars<g.price)return;
- if(!confirm("Обменять "+g.price+" ⭐ на подарок «"+g.name+"»?"))return;
+function renderGifts() {
+  const grid = document.getElementById("giftGrid");
 
- const oldStars=stars;
- stars-=g.price;
- spent+=g.price;
- save();update();
+  grid.innerHTML = gifts.map((gift, index) => `
+    <article class="gift">
+      <img
+        src="${gift.img}"
+        alt="${gift.name}"
+        loading="lazy"
+        onerror="this.style.opacity='.25'">
 
- const message=document.getElementById("message");
- message.textContent="Отправляем твой выбор…";
+      <h3>${gift.name}</h3>
+      <div class="price">${gift.price} ⭐</div>
 
- try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
-   method:"POST",
-   headers:{
-    "apikey":SUPABASE_KEY,
-    "Authorization":"Bearer "+SUPABASE_KEY,
-    "Content-Type":"application/json",
-    "Prefer":"return=minimal"
-   },
-   body:JSON.stringify({gift_name:g.name,price:g.price})
-  });
-  if(!response.ok)throw new Error("Ошибка сохранения");
-  message.textContent="💗 Подарок «"+g.name+"» выбран! Твой выбор отправлен.";
- }catch(e){
-  stars=oldStars;
-  spent-=g.price;
-  save();update();
-  message.textContent="Не удалось сохранить выбор. Звёзды возвращены. Попробуй ещё раз.";
- }
+      <button
+        onclick="buyGift(${index})"
+        ${stars < gift.price ? "disabled" : ""}>
+        Обменять ⭐
+      </button>
+    </article>
+  `).join("");
 }
 
-update();
+async function buyGift(index) {
+  const gift = gifts[index];
+
+  if (stars < gift.price) {
+    alert("Пока недостаточно звёзд 💜");
+    return;
+  }
+
+  if (!confirm(
+    `Обменять ${gift.price} ⭐ на подарок «${gift.name}»?`
+  )) return;
+
+  const buttons = document.querySelectorAll(".gift button");
+  buttons.forEach(button => button.disabled = true);
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/gift_choices`,
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          gift_name: gift.name,
+          price: gift.price
+        })
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(errorText || "Ошибка сохранения");
+    }
+
+    stars -= gift.price;
+    saveProgress();
+    renderGifts();
+
+    alert(
+      `Ты обменяла звёзды на подарок «${gift.name}»! 💗`
+    );
+
+  } catch (error) {
+    console.error(error);
+    alert(
+      "Не получилось сохранить выбор. Звёзды не списаны. Попробуй ещё раз."
+    );
+    renderGifts();
+  }
+}
+
+function changeMusic() {
+  const choice = document.getElementById("musicChoice").value;
+  const frame = document.getElementById("musicFrame");
+
+  if (choice === "phonk") {
+    frame.innerHTML = `
+      <iframe
+        src="https://rutube.ru/play/embed/c5b36801e92173982942296d4e37987d/"
+        allow="autoplay; clipboard-write"
+        allowfullscreen>
+      </iframe>`;
+  } else {
+    frame.innerHTML = `
+      <a class="music-link"
+         href="https://music.yandex.ru/artist/23147165"
+         target="_blank"
+         rel="noopener">
+        Открыть Onda Andar в Яндекс Музыке 💜
+      </a>`;
+  }
+}
+
+updateBalance();
+renderGifts();
 </script>
 </body>
 </html>
