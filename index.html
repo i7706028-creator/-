@@ -1,244 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ильнур делает сайты</title>
-<meta name="claude:search" content="Сайт-визитка разработчика сайтов с примерными ценами, формой входа с проверкой email и телефона и кнопкой Telegram. Светлый дизайн с тёмно-зелёными акцентами, этапами работы и вопросами.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбери подарок 💝</title>
 <style>
-:root{--g:#0f5b46;--bg:#fff;--soft:#f1f5f3;--ink:#16201d;--mute:#5a6863;--line:#dce4e0;--b:"Golos Text",system-ui,sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--b)}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(38px,8vw,64px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(28px,5vw,36px);line-height:1.2;margin-bottom:28px}
-h3{font-size:21px}
-.w{max-width:1000px;margin:0 auto;padding:0 20px}
-section{padding:64px 0}
-.soft{background:var(--soft)}
-.btn{font:600 16px var(--b);display:inline-block;padding:13px 22px;border-radius:10px;border:1px solid var(--g);background:var(--g);color:#fff;text-decoration:none;text-align:center;cursor:pointer}
-.line{background:transparent;color:var(--g)}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
-nav{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:4}
-nav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-nav b{font-size:19px}
-nav .btn{padding:8px 14px;font-size:14px;max-width:60vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-nav .menu{display:flex;gap:22px}
-nav .menu a{color:var(--mute);text-decoration:none}
-@media(max-width:720px){nav .menu{display:none}}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
-.hero p{font-size:20px;color:var(--mute);margin:20px 0 28px;max-width:26em}
-.hero ul{list-style:none;margin:0;padding:8px 26px;background:var(--g);color:#fff;border-radius:18px}
-.hero li{padding:20px 0;border-bottom:1px solid #ffffff33}
-.hero li:last-child{border:0}
-.hero li b{display:block;font-size:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
-article p{color:var(--mute);margin:6px 0 16px}
-article strong{font-size:24px}
-article ul{padding-left:20px;margin:14px 0 22px;flex:1}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;list-style:none;padding:0;margin:0;counter-reset:n}
-.steps li{counter-increment:n;border-top:3px solid var(--g);padding-top:14px}
-.steps b{display:block;font-size:19px}
-.steps b::before{content:counter(n) ". "}
-.steps span{color:var(--mute)}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{font-weight:600;cursor:pointer}
-details p{color:var(--mute);margin-top:8px}
-.cities{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}
-.cities a{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--g);text-decoration:none}
-textarea{width:100%;min-height:130px;margin-bottom:14px;padding:16px;font:inherit;border:1px solid #b9c6c0;border-radius:12px}
-#st{margin-top:12px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:15px}
-dialog{width:min(94vw,400px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:18px;padding:0;color:var(--ink)}
-dialog::backdrop{background:#0b1f19b3;touch-action:none}
-html:has(dialog[open]),html:has(dialog[open]) body{overflow:hidden}
-.top{padding:24px 24px 0}
-.top p{font-size:14px;color:var(--mute);margin-top:6px}
-dialog form{padding:18px 24px 20px}
-dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-dialog input{display:block;width:100%;margin-top:4px;padding:13px 14px;font:16px var(--b);border:1px solid #b9c6c0;border-radius:10px}
-#err{color:#b3261e;font-size:14px;min-height:1.6em}
-.wide{width:100%;margin-top:8px}
-.x{width:100%;border:0;background:none;color:var(--mute);font:inherit;padding:10px;cursor:pointer}
-.cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0003;z-index:5}
-.cookie p{margin-bottom:12px}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body.ordering>header,body.ordering>section{display:none}
-#order{min-height:80vh}
-.form{max-width:680px}
-.form h2{margin-top:18px}
-.form label{display:block;font-weight:600;margin-bottom:6px}
-.chosen{background:#fff;border:2px solid var(--g);border-radius:16px;padding:20px 24px;margin-bottom:24px}
-.chosen .lbl{color:var(--g);font-weight:700}
-.chosen strong{font-size:24px}
-.chosen ul{padding-left:20px;margin:10px 0}
-.chosen a{color:var(--g)}
-#oerr{color:#b3261e;min-height:1.6em}
-#ost{margin:14px 0;color:var(--mute)}
+:root{--bg:#fff0f6;--panel:#fffafd;--panel2:#fff1f7;--text:#61364c;--muted:#a4778d;--blue:#ec78ad;--pink:#ff78ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#fff 0,#ffe3ef 48%,#ffd1e5 100%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;justify-content:center;padding:24px 14px}
+main{width:min(100%,520px)}.top{display:flex;align-items:center;gap:12px;padding:8px 4px 20px}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff9ac2,#f4a6d0);font-size:25px}.top small{display:block;color:var(--muted);font-size:13px}.top strong{font-size:17px}
+.card{background:rgba(255,250,253,.94);border:1px solid #f5c5da;border-radius:25px;padding:25px 20px;box-shadow:0 20px 60px #d76b9b22}.eyebrow{text-align:center;color:#d65c96;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero{text-align:center;margin:10px 0 22px}.hero .big{font-size:62px;filter:drop-shadow(0 8px 18px #ff78ad44)}h1{font-size:29px;line-height:1.15;margin:6px 0 8px}.hero p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}.gift{border:1px solid #f1bfd5;background:var(--panel2);border-radius:18px;padding:16px 10px 14px;color:var(--text);cursor:pointer;transition:.18s;min-height:145px;font:inherit;box-shadow:0 5px 15px #e58ab51a}.gift:hover{transform:translateY(-3px);border-color:#e879aa;background:#ffe0ed}.gift:focus-visible,.choose:focus-visible{outline:3px solid #8bc7ff;outline-offset:3px}.gift .emoji{font-size:42px;display:block;margin-bottom:8px}.gift b{display:block;font-size:15px}.gift span:last-child{font-size:12px;color:var(--muted)}.choose{width:100%;border:0;border-radius:15px;background:linear-gradient(100deg,#f17eae,#d96ba5);color:white;padding:15px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #d96ba544}.choose:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:var(--muted);font-size:12px;margin:13px 0 0}.result{display:none;text-align:center;padding:22px 8px 4px}.result.show{display:block}.result .emoji{font-size:76px;animation:pop .5s ease}.result h2{font-size:25px;margin:8px 0}.result p{color:var(--muted)}.again{margin-top:8px;background:transparent;border:1px solid #58718a;color:#dcecff;border-radius:12px;padding:11px 18px;cursor:pointer}.footer{text-align:center;color:#71869a;font-size:11px;margin:16px}@keyframes pop{0%{transform:scale(.3);opacity:0}80%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}.spark{position:fixed;top:-20px;pointer-events:none;animation:fall 2.4s linear forwards;font-size:20px}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
 </head>
 <body>
-<nav><div class="w"><b>Ильнур</b><div class="menu"><a href="#services">Услуги</a><a href="#how">Как работаю</a><a href="#faq">Вопросы</a><a href="#msg">Контакты</a></div><button type="button" class="btn line" id="auth">Войти / Регистрация</button></div></nav>
-<header class="w hero"><div><h1>Делаю сайты для малого бизнеса</h1><p>Чтобы клиент с телефона сразу понял, что вы предлагаете, и смог вам написать.</p><div class="links"><a class="btn write" href="#msg">Написать мне</a><a class="btn line" href="#services">Посмотреть цены</a></div></div>
-<ul><li><b>Сразу под телефон</b>Проверяю каждую страницу на маленьком экране.</li><li><b>Понятная цена</b>Называю сумму до начала работы.</li><li><b>Связь напрямую</b>Пишете мне, без менеджеров.</li></ul></header>
-<section class="soft" id="services"><div class="w"><h2>Услуги и цены</h2><div class="cards">
-<article><h3>Визитка</h3><p>Одна страница о вас или вашем деле.</p><strong>от 2 000 ₽</strong><ul><li>Адаптация под телефон</li><li>Кнопки связи</li><li>Ссылки на карты</li></ul><button type="button" class="btn line order" data-s="Визитка">Заказать</button></article>
-<article><h3>Лендинг</h3><p>Страница под услугу или товар.</p><strong>от 5 000 ₽</strong><ul><li>Структура и тексты</li><li>Форма заявки</li><li>Подключение аналитики</li></ul><button type="button" class="btn line order" data-s="Лендинг">Заказать</button></article>
-<article><h3>Магазин</h3><p>Каталог с корзиной и заказами.</p><strong>от 12 000 ₽</strong><ul><li>Карточки товаров</li><li>Корзина</li><li>Оплата онлайн</li></ul><button type="button" class="btn line order" data-s="Магазин">Заказать</button></article>
-<article><h3>Поддержка</h3><p>Когда сайт уже есть.</p><strong>от 1 000 ₽ в месяц</strong><ul><li>Правки текстов и фото</li><li>Обновления</li><li>Помощь с ошибками</li></ul><button type="button" class="btn line order" data-s="Поддержка">Заказать</button></article>
-</div></div></section>
-<section id="how"><div class="w"><h2>Как идёт работа</h2><ol class="steps"><li><b>Ваш дизайн</b><span>Вы сами говорите, каким должен быть сайт: цвета, стиль, примеры.</span></li><li><b>Сборка</b><span>Делаю сайт по вашему описанию.</span></li><li><b>Оплата</b><span>Вы платите мне за готовую работу.</span></li><li><b>Домен</b><span>Домен вы подключаете сами.</span></li></ol></div></section>
-<section class="soft"><div class="w"><h2>Где мы работаем</h2><p>Встречаемся в этих городах или делаем всё онлайн.</p><ul class="cities"><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0">Самара</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A2%D0%BE%D0%BB%D1%8C%D1%8F%D1%82%D1%82%D0%B8">Тольятти</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A1%D1%8B%D0%B7%D1%80%D0%B0%D0%BD%D1%8C">Сызрань</a></li><li><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D0%BA%D1%83%D0%B9%D0%B1%D1%8B%D1%88%D0%B5%D0%B2%D1%81%D0%BA">Новокуйбышевск</a></li></ul></div></section>
-<section id="faq"><div class="w"><h2>Частые вопросы</h2><details><summary>Сколько времени занимает сайт?</summary><p>Визитка обычно 2–4 дня, лендинг около недели, магазин от трёх недель.</p></details><details><summary>Что нужно от меня?</summary><p>Описание дизайна, название, контакты и фото.</p></details><details><summary>Можно потом что-то поменять?</summary><p>Да. Мелкие правки после запуска обсудим, для регулярных есть поддержка.</p></details><details><summary>Как проходит оплата?</summary><p>Вы платите мне за работу. Домен подключаете сами.</p></details></div></section>
-<section class="soft" id="msg"><div class="w"><h2>Напишите мне</h2><textarea id="text" aria-label="Ваше сообщение">Здравствуйте! Хочу заказать сайт.</textarea>
-<div class="links"><a class="btn" id="tg" target="_blank" rel="noopener" href="https://t.me/PAVEL_DuROv014">Написать в Telegram</a><button type="button" class="btn line" id="cp">Скопировать текст</button></div><p id="st" role="status">Telegram: @PAVEL_DuROv014</p></div></section>
-<main id="order" class="soft" hidden><section><div class="w form">
-<a href="#services">← Назад к услугам</a>
-<h2>Ваш заказ</h2>
-<div class="chosen"><p class="lbl">✓ Вы выбрали</p><h3 id="osrv"></h3><strong id="oprice"></strong><ul id="oinc"></ul><a href="#services">Выбрать другое</a></div>
-<label for="idea">Идея сайта</label><textarea id="idea" placeholder="Чем вы занимаетесь и что должно быть на сайте"></textarea>
-<label for="design">Дизайн</label><textarea id="design" placeholder="Цвета, стиль, ссылки на сайты, которые нравятся"></textarea>
-<p id="oerr" role="alert"></p>
-<div class="links"><button type="button" class="btn" id="osend">Отправить в Telegram</button><button type="button" class="btn line" id="ocopy">Скопировать</button></div>
-<p id="ost" role="status">Откроется Telegram с готовым текстом, останется нажать «Отправить».</p>
-<a id="olink" class="btn" target="_blank" rel="noopener" hidden>Открыть Telegram</a>
-</div></section></main>
-<footer><div class="w">Ильнур, разработка сайтов. Самара</div></footer>
-<div class="cookie" id="ck" role="region" aria-label="Согласие на cookie" hidden>
-<p>Запомнить вас на этом устройстве?</p>
-<div class="links"><button type="button" class="btn" id="yes">Разрешить</button><button type="button" class="btn ghost" id="no">Отклонить</button></div>
-</div>
-<dialog id="dlg" aria-labelledby="dh"><div class="top"><h2 id="dh">Регистрация</h2><p>Аккаунт защищён Firebase. Email и телефон подтверждаются отдельно.</p></div>
-<form id="af" novalidate>
-<div id="reg">
-<label>Ваше имя<input id="name" autocomplete="name"></label>
-<label>Email<input id="mail" type="email" autocomplete="email" placeholder="name@mail.ru"></label>
-<label>Телефон<input id="tel" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
-<button type="button" class="btn line wide" id="sendSms">Отправить SMS-код</button>
-<label id="codeWrap" hidden>Код из SMS<input id="smsCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 цифр"></label>
-<button type="button" class="btn line wide" id="confirmSms" hidden>Подтвердить телефон</button>
-<div id="recaptcha-container"></div>
-<label>Пароль<input id="pass" type="password" autocomplete="new-password" placeholder="Минимум 8 символов"></label>
-</div>
-<div id="log" hidden><label>Email<input id="login" type="email" autocomplete="username"></label><label>Пароль<input id="lpass" type="password" autocomplete="current-password"></label></div>
-<p id="err" role="alert"></p>
-<button class="btn wide" id="go">Зарегистрироваться</button>
-<button type="button" class="btn ghost wide" id="sw">Войти</button>
-<button type="button" class="x" id="close">Закрыть</button>
-</form></dialog>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword, sendEmailVerification,
-  signInWithEmailAndPassword, signOut, onAuthStateChanged,
-  updateProfile, RecaptchaVerifier, linkWithPhoneNumber
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+<main>
+ <div class="top"><div class="avatar">💗</div><div><strong>Выбери подарок</strong><small>личный сюрприз · только для тебя</small></div></div>
+ <section class="card">
+  <div id="picker">
+   <div class="hero"><div class="eyebrow">маленький сюрприз</div><div class="big">🎁</div><h1>Элина, выбери подарок!</h1><p>Для тебя приготовили кое-что особенное ✨ Выбирай сердцем!</p></div>
+   <div class="grid">
+    <button class="gift" data-name="Милый плюшевый мишка" data-emoji="🧸"><span class="emoji">🧸</span><b>Мишка</b><span>для тёплых обнимашек</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 15 звёзд</strong></button>
+    <button class="gift" data-name="Букет нежных цветов" data-emoji="💐"><span class="emoji">💐</span><b>Букет</b><span>чтобы улыбнулась</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 25 звёзд</strong></button>
+    <button class="gift" data-name="Коробка вкусняшек" data-emoji="🍫"><span class="emoji">🍫</span><b>Сладости</b><span>самое вкусное</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 40 звёзд</strong></button>
+    <button class="gift" data-name="Милое украшение" data-emoji="💎"><span class="emoji">💎</span><b>Украшение</b><span>маленький блеск</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 75 звёзд</strong></button>
+    <button class="gift" data-name="Сюрприз-свидание" data-emoji="🌷"><span class="emoji">🌷</span><b>Свидание</b><span>время вдвоём</span></button>
+    <button class="gift" data-name="Секретный подарок" data-emoji="💝"><span class="emoji">💝</span><b>Секрет</b><span>выбери наугад</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 50 звёзд</strong></button>
+    <button class="gift" data-name="Большой плюшевый мишка" data-emoji="🧸"><span class="emoji">🧸</span><b>Большой мишка</b><span>самый мягкий и милый</span><strong style="display:block;color:#d65c96;margin-top:7px">⭐ 100 звёзд</strong></button>
+    
+   </div>
+   <button class="choose" id="confirm" disabled>Выбрать подарок 💗</button>
+   <p class="hint">Можно выбрать только один — выбирай сердцем 💗</p>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBrpRU_LfEx3taykEeuWcqDU5fUEt6iCx8",
-  authDomain: "vizitka-com.firebaseapp.com",
-  projectId: "vizitka-com",
-  storageBucket: "vizitka-com.firebasestorage.app",
-  messagingSenderId: "734010995917",
-  appId: "1:734010995917:web:7565c4e4afec76878ce584",
-  measurementId: "G-8YL193DYQ7"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(app);
-const $=id=>document.getElementById(id), t=$('text');
-function upd(){ $('tg').href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(t.value); }
-t.addEventListener('input',upd); upd();
-$('.write').onclick=e=>{e.preventDefault();$('msg').scrollIntoView();t.focus({preventScroll:true});};
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);$('st').textContent='Текст скопирован';}catch(e){t.select();$('st').textContent='Скопируйте выделенный текст вручную';}};
-const val=id=>$(id).value.trim(), digits=v=>v.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7');
-const ab=$('auth'),dlg=$('dlg'),err=$('err');
-let user='',acc=null,login=false,want='',confirmation=null,recaptcha=null;
-function show(){ab.textContent=user?'Выйти ('+user+')':'Войти / Регистрация';}
-function mode(l){login=l;$('reg').hidden=l;$('log').hidden=!l;$('sendSms').hidden=l||!auth.currentUser;err.textContent='';$('dh').textContent=l?'Вход':'Регистрация';$('go').textContent=l?'Войти':'Зарегистрироваться';$('sw').textContent=l?'Создать аккаунт':'Войти';$('sendSms').hidden=l;$('codeWrap').hidden=true;$('confirmSms').hidden=true;}
-function open_(){$('af').reset();confirmation=null;mode(false);dlg.showModal();}
-ab.onclick=async()=>{want='';if(user){await signOut(auth);return;}open_();};
-$('sw').onclick=()=>mode(!login);$('close').onclick=()=>dlg.close();
-function ensureRecaptcha(){
-  if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
-  return recaptcha;
-}
-$('sendSms').onclick=async()=>{
-  err.textContent='';
-  try{
-    const phone=val('tel');
-    if(!/^\+[1-9]\d{7,14}$/.test(phone)){err.textContent='Укажите телефон в международном формате, например +79990000000';return;}
-    if(!auth.currentUser){err.textContent='Сначала создайте аккаунт по email и паролю.';return;}
-    confirmation=await linkWithPhoneNumber(auth.currentUser,phone,ensureRecaptcha());
-    $('codeWrap').hidden=false;$('confirmSms').hidden=false;
-    err.style.color='';err.textContent='SMS отправлено. Введите код из сообщения.';
-  }catch(e){err.textContent=authError(e);if(recaptcha){try{recaptcha.clear();}catch(_){}recaptcha=null;}}
-};
-$('confirmSms').onclick=async()=>{
-  try{
-    if(!confirmation){err.textContent='Сначала запросите SMS-код.';return;}
-    await confirmation.confirm(val('smsCode'));
-    err.textContent='Телефон подтверждён.';
-    err.style.color='#147344';
-    const u=auth.currentUser; if(u){acc={n:u.displayName||val('name'),m:u.email||'',p:val('tel')};setUser(acc.n);dlg.close();if(want)order();}
-  }catch(e){err.style.color='#b3261e';err.textContent=authError(e);}
-};
-function authError(e){const map={
- 'auth/email-already-in-use':'Этот email уже зарегистрирован.',
- 'auth/invalid-email':'Неверный формат email.',
- 'auth/weak-password':'Пароль должен содержать не менее 6 символов.',
- 'auth/invalid-credential':'Неверный email или пароль.',
- 'auth/user-not-found':'Аккаунт не найден.',
- 'auth/wrong-password':'Неверный пароль.',
- 'auth/too-many-requests':'Слишком много попыток. Попробуйте позже.',
- 'auth/operation-not-allowed':'В Firebase не включён этот способ входа.',
- 'auth/unauthorized-domain':'Добавьте адрес сайта в Firebase → Authentication → Settings → Authorized domains.',
- 'auth/invalid-phone-number':'Проверьте номер телефона в международном формате.',
- 'auth/quota-exceeded':'Лимит SMS Firebase исчерпан. Попробуйте позже.',
- 'auth/invalid-verification-code':'Неверный SMS-код.',
- 'auth/provider-already-linked':'Этот телефон уже привязан к аккаунту.'
-};return map[e.code]||('Ошибка Firebase: '+(e.code||e.message||'неизвестная ошибка'));}
-function setUser(v){user=v||'';show();}
-$('af').onsubmit=async e=>{
-  e.preventDefault();err.style.color='#b3261e';err.textContent='';
-  try{
-    if(login){
-      const credential=await signInWithEmailAndPassword(auth,val('login'),$('lpass').value);
-      if(!credential.user.emailVerified){await sendEmailVerification(credential.user);await signOut(auth);err.textContent='Email ещё не подтверждён. Мы отправили письмо для подтверждения.';return;}
-      acc={n:credential.user.displayName||credential.user.email.split('@')[0],m:credential.user.email,p:''};setUser(acc.n);dlg.close();if(want)order();
-    }else{
-      const n=val('name'),m=val('mail'),p=val('tel'),pw=$('pass').value;
-      if(n.length<2)throw new Error('Введите имя, хотя бы 2 буквы.');
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))throw new Error('Проверьте email.');
-      if(!/^\+[1-9]\d{7,14}$/.test(p))throw new Error('Телефон укажите в международном формате, например +79990000000.');
-      if(pw.length<6)throw new Error('Пароль должен содержать не менее 6 символов.');
-      const credential=await createUserWithEmailAndPassword(auth,m,pw);
-      await updateProfile(credential.user,{displayName:n});
-      await sendEmailVerification(credential.user);
-      acc={n,m,p};
-      err.style.color='#147344';
-      err.textContent='Аккаунт создан. Подтвердите email по ссылке из письма, затем нажмите «Отправить SMS-код», чтобы подтвердить телефон.';
-      $('sendSms').hidden=false;
-    }
-  }catch(e){err.style.color='#b3261e';err.textContent=e.message&& !e.code?e.message:authError(e);}
-};
-onAuthStateChanged(auth,u=>{
-  if(u&&u.emailVerified){acc={n:u.displayName||u.email.split('@')[0],m:u.email,p:''};setUser(acc.n);}
-  else if(!u){acc=null;setUser('');}
+  </div>
+  <div class="result" id="result"><div class="eyebrow">твой выбор принят</div><div class="emoji" id="resultEmoji">💝</div><h2>Элина, ты выбрала:</h2><p id="resultName"></p><p>А теперь жди свой сюрприз 😉</p>
+  <button class="choose" id="sendTelegram" style="margin-top:12px">Отправить выбор в Telegram ✈️</button>
+  <p class="hint">В Telegram выбери чат с @PAVEL_DuROv014 и отправь сообщение.</p>
+  <button class="again" id="again">Выбрать другой подарок</button></div>
+ </section>
+ <div class="footer">сделано с любовью специально для Элины 💌</div>
+</main>
+<script>
+let selected=null;
+const gifts=[...document.querySelectorAll('.gift')], confirmBtn=document.getElementById('confirm');
+gifts.forEach(btn=>btn.addEventListener('click',()=>{
+ gifts.forEach(g=>{g.style.borderColor='#f1bfd5';g.style.background='var(--panel2)'});
+ selected=btn;btn.style.borderColor='#e879aa';btn.style.background='#ffe0ed';confirmBtn.disabled=false;
+}));
+confirmBtn.addEventListener('click',()=>{
+ if(!selected)return;
+ document.getElementById('picker').style.display='none';
+ document.getElementById('result').classList.add('show');
+ document.getElementById('resultEmoji').textContent=selected.dataset.emoji;
+ document.getElementById('resultName').textContent=selected.dataset.name;
+ for(let i=0;i<24;i++){let s=document.createElement('span');s.className='spark';s.textContent=['💗','✨','🎉','💖'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}
 });
-function order(){const c=document.querySelector('.order[data-s="'+want+'"]')?.closest('article');if(!c)return;$('osrv').textContent=want;$('oprice').textContent=c.querySelector('strong').textContent;$('oinc').innerHTML=c.querySelector('ul').innerHTML;want='';location.hash==='#order'?route():location.hash='order';}
-document.querySelectorAll('.order').forEach(b=>b.onclick=()=>{want=b.dataset.s;user?order():open_();});
-function route(){const h=location.hash,o=h==='#order'&&!!user&&!!$('osrv').textContent;document.body.classList.toggle('ordering',o);$('order').hidden=!o;if(o)scrollTo(0,0);else if(h.length>1&&$(h.slice(1)))$(h.slice(1)).scrollIntoView();}
-addEventListener('hashchange',route);route();
-function brief(){const i=val('idea'),d=val('design');if(i.length<5){$('oerr').textContent='Опишите идею хотя бы в паре слов';return'';}$('oerr').textContent='';return 'Здравствуйте! Меня зовут '+user+'. Заказ: '+$('osrv').textContent+' ('+$('oprice').textContent+').\nИдея: '+i+'\nДизайн: '+(d||'обсудим')+(acc?'\nТелефон: '+(acc.p||'указан в аккаунте')+'\nEmail: '+acc.m:'');}
-$('osend').onclick=()=>{const x=brief();if(!x)return;const l=$('olink');l.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(x);l.hidden=false;l.click();};
-$('ocopy').onclick=async()=>{const x=brief();if(!x)return;try{await navigator.clipboard.writeText(x);$('ost').textContent='Текст скопирован';}catch(e){$('ost').textContent='Не получилось скопировать, нажмите «Отправить в Telegram»';}};
-let consent='';try{consent=localStorage.getItem('viz-cookie')||'';}catch(e){}$('ck').hidden=!!consent;
-function choose(v){consent=v;$('ck').hidden=true;try{localStorage.setItem('viz-cookie',v);}catch(e){}}
-$('yes').onclick=()=>choose('yes');$('no').onclick=()=>choose('no');
+document.getElementById('sendTelegram').addEventListener('click',()=>{
+ const message='Элина выбрала подарок: '+selected.dataset.name+' ('+selected.querySelector('strong').textContent.trim()+') 💗';
+ const shareUrl='https://t.me/share/url?url='+encodeURIComponent('Подарок для Элины')+'&text='+encodeURIComponent(message);
+ window.open(shareUrl,'_blank');
+});
+document.getElementById('again').addEventListener('click',()=>{
+ selected=null;confirmBtn.disabled=true;gifts.forEach(g=>{g.style.borderColor='#f1bfd5';g.style.background='var(--panel2)'});
+ document.getElementById('result').classList.remove('show');document.getElementById('picker').style.display='block';
+});
 </script>
-</body>
-</html>
+</body></html>
