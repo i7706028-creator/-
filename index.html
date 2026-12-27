@@ -6,14 +6,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Элины 💜</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px 14px 230px;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- background:radial-gradient(circle at 50% 0%,#63327c,transparent 45%),
- linear-gradient(145deg,#10091b,#241132,#10091b);
+ margin:0;padding:20px 14px 210px;color:white;font-family:Arial,sans-serif;
+ min-height:100vh;
+ background:radial-gradient(circle at 50% 0%,#63327c,transparent 45%),linear-gradient(145deg,#10091b,#241132,#10091b)
 }
 .container{max-width:950px;margin:auto}
 header{text-align:center;padding:20px 0}
@@ -22,17 +20,15 @@ header h1{
  background:linear-gradient(90deg,#fff,#e9aaff);
  -webkit-background-clip:text;color:transparent
 }
-header p{color:#d8bce5}
+header p,.small{color:#d8bce5}
 button{
- border:0;border-radius:13px;padding:12px 18px;
- color:white;font-weight:bold;background:linear-gradient(135deg,#873eb4,#c45ddd);
- cursor:pointer;font-size:15px
+ border:0;border-radius:13px;padding:12px 18px;color:white;font-weight:bold;
+ background:linear-gradient(135deg,#873eb4,#c45ddd);cursor:pointer;font-size:15px
 }
 button:disabled{opacity:.4;cursor:not-allowed}
 .panel{
- background:#ffffff0d;border:1px solid #ffffff20;
- border-radius:21px;padding:19px;margin:17px 0;
- backdrop-filter:blur(12px)
+ background:#ffffff0d;border:1px solid #ffffff20;border-radius:21px;
+ padding:19px;margin:17px 0;backdrop-filter:blur(12px)
 }
 .profile-button{display:block;margin:0 auto 15px}
 .balance{text-align:center}
@@ -40,17 +36,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .progress-bg{height:11px;background:#ffffff20;border-radius:20px;overflow:hidden}
 .progress{height:100%;width:0;background:linear-gradient(90deg,#a64de0,#ff9eea)}
 .tap-button{width:100%;max-width:320px;min-height:62px;font-size:19px;margin-top:12px}
-.small{font-size:13px;color:#cdb6d9;line-height:1.5}
+.small{font-size:13px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
 .gift{
- background:#ffffff0b;border:1px solid #ffffff20;
- border-radius:19px;padding:14px;text-align:center;transition:.2s
+ background:#ffffff0b;border:1px solid #ffffff20;border-radius:19px;
+ padding:14px;text-align:center;transition:.2s
 }
 .gift:hover{transform:translateY(-4px);border-color:#d18aff}
-.gift img{
- width:100%;height:155px;object-fit:contain;
- border-radius:12px;background:#ffffff08
-}
+.gift img{width:100%;height:155px;object-fit:contain;border-radius:12px;background:#ffffff08}
 .gift h3{margin:12px 0 7px}
 .price{color:#edb3ff;font-weight:bold;margin:10px}
 .gift button{width:100%}
@@ -58,64 +51,41 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
 
 /* Профиль */
 .overlay{
- display:none;position:fixed;inset:0;z-index:30;
- background:#08040dcc;backdrop-filter:blur(8px);
- align-items:center;justify-content:center;padding:16px
+ display:none;position:fixed;inset:0;z-index:30;background:#08040dcc;
+ backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px
 }
 .overlay.open{display:flex}
 .modal{
  width:100%;max-width:420px;max-height:90vh;overflow:auto;
  background:linear-gradient(145deg,#28143c,#48215e);
- border:1px solid #bd75df88;border-radius:24px;
- padding:22px;box-shadow:0 15px 60px #0009
+ border:1px solid #bd75df88;border-radius:24px;padding:22px;
+ box-shadow:0 15px 60px #0009
 }
 .close-row{display:flex;justify-content:space-between;align-items:center}
 .close{background:#ffffff18;padding:8px 13px}
 .avatar{
- width:85px;height:85px;border-radius:50%;
- display:grid;place-items:center;margin:15px auto;
- font-size:38px;background:linear-gradient(135deg,#a34bd0,#f0a2e8);
+ width:85px;height:85px;border-radius:50%;display:grid;place-items:center;
+ margin:15px auto;font-size:38px;background:linear-gradient(135deg,#a34bd0,#f0a2e8);
  border:3px solid #f3c9ff
 }
 .profile-name{text-align:center;font-size:24px;font-weight:bold}
-.profile-stat{
- background:#ffffff0d;padding:13px;border-radius:13px;margin:9px 0
-}
+.profile-stat{background:#ffffff0d;padding:13px;border-radius:13px;margin:9px 0}
 .profile-stat strong{color:#f0b5ff}
-.music-choice{
- width:100%;padding:11px;border-radius:12px;
- background:#321746;color:white;border:1px solid #b66be9
-}
 
-/* Музыка */
+/* Фоновая музыка */
 .music{
- position:fixed;z-index:20;bottom:10px;left:50%;
- transform:translateX(-50%);width:min(440px,calc(100% - 20px));
- background:linear-gradient(135deg,#251238f5,#512365f5);
- border:1px solid #bd75df88;border-radius:18px;
- padding:12px;box-shadow:0 0 28px #9b42d955;
- backdrop-filter:blur(15px)
+ position:fixed;z-index:20;bottom:10px;left:50%;transform:translateX(-50%);
+ width:min(440px,calc(100% - 20px));background:linear-gradient(135deg,#251238f5,#512365f5);
+ border:1px solid #bd75df88;border-radius:18px;padding:12px;
+ box-shadow:0 0 28px #9b42d955;backdrop-filter:blur(15px)
 }
-.music-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.music-label{font-weight:bold;font-size:14px}
-.music select{
- max-width:210px;background:#321746;color:white;
- border:1px solid #b66be9;border-radius:10px;padding:8px
-}
-.music-frame{margin-top:9px}
-.music-frame iframe{width:100%;height:150px;border:0;border-radius:12px}
-.music-frame a{
- display:block;text-align:center;padding:14px;
- background:#ffffff12;border-radius:12px;color:#f2caff;
- text-decoration:none
-}
-.music-hint{font-size:11px;color:#cbb5d6;margin:7px 2px 0}
+.music-title{text-align:center;font-weight:bold;font-size:14px;margin-bottom:8px}
+.music iframe{display:block;width:100%;height:150px;border:0;border-radius:12px}
+.music-hint{text-align:center;font-size:11px;color:#cbb5d6;margin-top:6px}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
  <h1>Подарок для Элины 💜</h1>
  <p>Маленькое новогоднее чудо, сделанное с любовью ✨</p>
@@ -148,39 +118,25 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
    <strong>👤 Твой профиль</strong>
    <button class="close" onclick="closeProfile()">✕</button>
   </div>
-
   <div class="avatar">💜</div>
   <div class="profile-name">Элина</div>
   <p class="small" style="text-align:center">Твой маленький уголок ✨</p>
-
   <div class="profile-stat">⭐ Баланс: <strong id="profileStars">0</strong></div>
   <div class="profile-stat">👆 Тапов до следующей звезды: <strong id="profileTaps">0 / 1000</strong></div>
   <div class="profile-stat">🎁 Максимум звёзд: <strong>100</strong></div>
-
-  <h3>🎵 Твоя музыка</h3>
-  <p class="small">Выбери, что будет играть в музыкальном блоке.</p>
-  <select class="music-choice" id="profileMusic" onchange="setMusic(this.value)">
-   <option value="apple">🔥 ULTIMATE PHXNK 3 — Apple Music</option>
-   <option value="phonk">🎧 Лютый фонк — RUTUBE</option>
-   <option value="onda">💜 Onda Andar — Яндекс Музыка</option>
-  </select>
-  <p class="small">Выбор музыки сохраняется в этом браузере.</p>
   <button style="width:100%;margin-top:12px" onclick="closeProfile()">Готово 💗</button>
  </div>
 </div>
 
-<!-- Музыкальный блок -->
+<!-- Музыкальный плеер -->
 <div class="music">
- <div class="music-top">
-  <div class="music-label" id="musicTitle">🎵 ULTIMATE PHXNK 3</div>
-  <select id="musicSelect" onchange="setMusic(this.value)">
-   <option value="apple">Apple Music</option>
-   <option value="phonk">RUTUBE</option>
-   <option value="onda">Onda Andar</option>
-  </select>
- </div>
- <div class="music-frame" id="musicFrame"></div>
- <div class="music-hint">Нажми Play в плеере, чтобы включить музыку 💜</div>
+ <div class="music-title">🎵 ULTIMATE PHXNK 3 — CRAZY TRASHER</div>
+ <iframe
+  src="https://embed.music.apple.com/us/album/ultimate-phxnk-3/1755398746?l=ru"
+  allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+  loading="lazy">
+ </iframe>
+ <div class="music-hint">Нажми Play, чтобы включить музыку 💜</div>
 </div>
 
 <script>
@@ -201,7 +157,6 @@ const gifts=[
 
 let stars=Math.min(100,Math.max(0,Number(localStorage.getItem("elina_stars")||0)));
 let taps=Math.max(0,Number(localStorage.getItem("elina_taps")||0));
-let currentMusic=localStorage.getItem("elina_music")||"apple";
 
 function saveProgress(){
  localStorage.setItem("elina_stars",stars);
@@ -261,7 +216,6 @@ async function buyGift(index){
    },
    body:JSON.stringify({gift_name:gift.name,price:gift.price})
   });
-
   if(!response.ok)throw new Error(await response.text());
 
   stars-=gift.price;
@@ -276,7 +230,6 @@ async function buyGift(index){
 function openProfile(){
  updateBalance();
  document.getElementById("profileOverlay").classList.add("open");
- document.getElementById("profileMusic").value=currentMusic;
 }
 function closeProfile(){
  document.getElementById("profileOverlay").classList.remove("open");
@@ -285,41 +238,7 @@ function overlayClick(event){
  if(event.target.id==="profileOverlay")closeProfile();
 }
 
-const musicOptions={
- apple:{
-  title:"🔥 ULTIMATE PHXNK 3",
-  html:`<iframe
-   src="https://embed.music.apple.com/us/album/ultimate-phxnk-3/1755398746?l=ru"
-   allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-   height="150"></iframe>`
- },
- phonk:{
-  title:"🎧 Лютый фонк",
-  html:`<iframe
-   src="https://rutube.ru/play/embed/c5b36801e92173982942296d4e37987d/"
-   allow="autoplay; clipboard-write"
-   allowfullscreen></iframe>`
- },
- onda:{
-  title:"💜 Onda Andar",
-  html:`<a href="https://music.yandex.ru/artist/23147165" target="_blank" rel="noopener">
-   Открыть Onda Andar в Яндекс Музыке 💜
-  </a>`
- }
-};
-
-function setMusic(value){
- if(!musicOptions[value])return;
- currentMusic=value;
- localStorage.setItem("elina_music",value);
- document.getElementById("musicTitle").textContent=musicOptions[value].title;
- document.getElementById("musicFrame").innerHTML=musicOptions[value].html;
- document.getElementById("musicSelect").value=value;
- document.getElementById("profileMusic").value=value;
-}
-
 updateBalance();
-setMusic(currentMusic);
 </script>
 </body>
 </html>
