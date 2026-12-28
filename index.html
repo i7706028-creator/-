@@ -48,6 +48,33 @@ input{padding:12px;border-radius:10px;border:0;width:100%;max-width:220px;margin
 .object.found{opacity:.25;pointer-events:none}
 #objectTargets{font-size:24px;line-height:2}
 @media(max-width:500px){.stats{grid-template-columns:repeat(3,1fr)}.stat{font-size:12px;padding:10px 4px}.stat b{font-size:19px}.container{padding:10px}.panel{padding:14px}h1{font-size:25px}}
+
+/* Обновлённые мини-игры */
+#matchBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:460px;margin:16px auto;padding:9px;background:#180e2b;border:2px solid #7952a2;border-radius:17px}
+.candy{aspect-ratio:1;padding:0;min-width:0;font-size:clamp(18px,5vw,30px);background:linear-gradient(145deg,#70469b,#39234f);border:1px solid #ffffff25;border-radius:10px;transition:transform .18s,filter .18s;animation:candyAppear .2s ease}
+.candy:active{transform:scale(.84)}
+.candy.selected{background:#c17bff;outline:3px solid #ffe1ff;transform:scale(1.08)}
+.candy.matched{animation:candyPop .28s ease forwards}
+@keyframes candyAppear{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes candyPop{50%{transform:scale(1.3);filter:brightness(2)}100%{transform:scale(.1);opacity:0}}
+.match-info{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.match-info span{background:#ffffff15;padding:8px 12px;border-radius:12px}
+.search-room{max-width:570px;margin:14px auto;padding:14px;border:3px solid #b98be2;border-radius:20px;background:linear-gradient(#8d6799,#63476e 52%,#48364f 53%,#30223e);box-shadow:inset 0 0 35px #160d29}
+.search-room-title{font-size:13px;color:#f0d7ff;margin-bottom:12px;letter-spacing:1px}
+.search-scene{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px;border-radius:15px;background:linear-gradient(180deg,#bd9ac1 0%,#8d6c91 54%,#735665 55%,#55404f 100%)}
+.search-object{position:relative;min-width:0;min-height:75px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:12px;background:#ffffff20;border:1px solid #ffffff28;font-size:clamp(25px,6vw,40px);cursor:pointer;transition:background .2s,transform .2s;overflow:hidden}
+.search-object small{font-size:9px;color:#fff0ff}
+.search-object:hover{background:#ffffff38;transform:scale(1.04)}
+.search-object.wrong{animation:wrongShake .28s ease}
+.search-object.found{animation:foundSpark .6s ease forwards;pointer-events:none}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes foundSpark{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(.55);opacity:.2}}
+.search-target{display:inline-flex;align-items:center;gap:5px;margin:4px;padding:7px 10px;border-radius:10px;background:#ffffff18;font-size:17px;transition:.25s}
+.search-target.done{opacity:.38;text-decoration:line-through;background:#6bba8a35;transform:scale(.94)}
+.game-progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}
+.game-progress>div{height:100%;width:0;background:linear-gradient(90deg,#d9a1ff,#ffdcfa);transition:width .3s}
+@media(max-width:420px){#matchBoard{gap:3px;padding:5px}.candy{border-radius:7px}.search-scene{gap:5px;padding:6px}.search-object{min-height:65px}}
+
 </style>
 </head>
 <body>
@@ -280,109 +307,159 @@ box.appendChild(b);
 });
 }
 
-// ИГРА 3: ТРИ В РЯД
-const candyTypes=["🍬","🍭","🍓","🍇","🍒","🍋"];
-let matchBoard=[],matchSelected=null,matchMoves=0,matchScore=0,matchBusy=false;
+// ИГРА 3: ПОЛНОЦЕННАЯ ТРИ В РЯД 8×8
+const MATCH_SIZE=8;
+const candyTypes=["🍬","🍭","🍓","🍇","🍒","🍋","🍉"];
+let matchBoard=[],matchSelected=null,matchMoves=30,matchScore=0,matchBusy=false,matchFinished=false;
+const matchTarget=600;
+function randomCandy(){return Math.floor(Math.random()*candyTypes.length)}
+function createMatchBoard(){
+ matchBoard=Array.from({length:64},randomCandy);
+ while(findMatches().length) findMatches().forEach(i=>matchBoard[i]=randomCandy());
+}
 function startMatch(){
-matchBoard=Array.from({length:36},()=>Math.floor(Math.random()*6));
-matchSelected=null;matchMoves=20;matchScore=0;matchBusy=false;
-while(findMatches().length)matchBoard=Array.from({length:36},()=>Math.floor(Math.random()*6));
-drawMatch();
+ createMatchBoard();matchSelected=null;matchMoves=30;matchScore=0;matchBusy=false;matchFinished=false;
+ openGame("🍬 Три в ряд",
+ '<p>Меняй местами соседние конфеты и собирай линии из 3 и более!</p>'+
+ '<div class="match-info"><span>🎯 Цель: <b>'+matchTarget+'</b></span><span>⭐ Очки: <b id="matchScore">0</b></span><span>👣 Ходы: <b id="matchMoves">30</b></span></div>'+
+ '<div class="game-progress"><div id="matchProgress"></div></div><div id="matchBoard"></div><p id="matchHint">Выбери конфету, затем соседнюю.</p>');
+ drawMatch();
 }
 function drawMatch(){
-openGame("🍬 Три в ряд",'<p>Собери комбинации из 3 и более одинаковых конфет.</p><p>Ходы: <b id="matchMoves">20</b> | Очки: <b id="matchScore">0</b></p><div id="matchBoard"></div><p id="matchHint">Нажми на две соседние конфетки, чтобы поменять их местами.</p>');
-const board=document.getElementById("matchBoard");
-matchBoard.forEach((v,i)=>{
-let b=document.createElement("button");b.className="candy";b.textContent=candyTypes[v];
-if(matchSelected===i)b.classList.add("selected");
-b.onclick=()=>selectCandy(i);
-board.appendChild(b);
-});
-document.getElementById("matchMoves").textContent=matchMoves;
-document.getElementById("matchScore").textContent=matchScore;
+ const board=document.getElementById("matchBoard");if(!board)return;
+ board.innerHTML="";
+ matchBoard.forEach((v,i)=>{
+  const b=document.createElement("button");b.className="candy";b.textContent=candyTypes[v];
+  if(matchSelected===i)b.classList.add("selected");
+  b.setAttribute("aria-label","Конфета "+candyTypes[v]);b.onclick=()=>selectCandy(i);board.appendChild(b);
+ });
+ const score=document.getElementById("matchScore"),moves=document.getElementById("matchMoves"),progress=document.getElementById("matchProgress");
+ if(score)score.textContent=matchScore;if(moves)moves.textContent=matchMoves;
+ if(progress)progress.style.width=Math.min(100,matchScore/matchTarget*100)+"%";
 }
 function findMatches(){
-let set=new Set();
-for(let r=0;r<6;r++)for(let c=0;c<6;c++){
-let i=r*6+c;
-if(c<4&&matchBoard[i]===matchBoard[i+1]&&matchBoard[i]===matchBoard[i+2]){
-let j=c+2;while(j+1<6&&matchBoard[r*6+j+1]===matchBoard[i])j++;
-for(let k=c;k<=j;k++)set.add(r*6+k);
-}
-if(r<4&&matchBoard[i]===matchBoard[i+6]&&matchBoard[i]===matchBoard[i+12]){
-let j=r+2;while(j+1<6&&matchBoard[(j+1)*6+c]===matchBoard[i])j++;
-for(let k=r;k<=j;k++)set.add(k*6+c);
-}
-}
-return [...set];
+ const found=new Set();
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const i=r*8+c;if(matchBoard[i]===null||matchBoard[i]===undefined)continue;
+  if(c<=5&&matchBoard[i]===matchBoard[i+1]&&matchBoard[i]===matchBoard[i+2]){
+   let k=c;while(k<8&&matchBoard[r*8+k]===matchBoard[i]){found.add(r*8+k);k++;}
+  }
+  if(r<=5&&matchBoard[i]===matchBoard[i+8]&&matchBoard[i]===matchBoard[i+16]){
+   let k=r;while(k<8&&matchBoard[k*8+c]===matchBoard[i]){found.add(k*8+c);k++;}
+  }
+ }
+ return [...found];
 }
 function selectCandy(i){
-if(matchBusy||matchMoves<=0)return;
-if(matchSelected===null){matchSelected=i;drawMatch();return}
-let a=matchSelected,b=i;
-if(a===b){matchSelected=null;drawMatch();return}
-if(Math.abs(Math.floor(a/6)-Math.floor(b/6))+Math.abs(a%6-b%6)!==1){matchSelected=i;drawMatch();return}
-[matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];
-let matches=findMatches();
-if(!matches.length){
-[matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];
-matchSelected=null;drawMatch();toast("Тут нет комбинации!");return;
+ if(matchBusy||matchFinished||matchMoves<=0)return;
+ if(matchSelected===null){matchSelected=i;drawMatch();return;}
+ const a=matchSelected,b=i;matchSelected=null;
+ if(a===b){drawMatch();return;}
+ const adjacent=Math.abs(Math.floor(a/8)-Math.floor(b/8))+Math.abs(a%8-b%8)===1;
+ if(!adjacent){matchSelected=b;drawMatch();return;}
+ [matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];
+ if(!findMatches().length){
+  [matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];drawMatch();
+  const hint=document.getElementById("matchHint");if(hint)hint.textContent="Комбинация не получилась — попробуй другой ход.";
+  return;
+ }
+ matchMoves--;matchBusy=true;drawMatch();resolveMatch();
 }
-matchMoves--;matchSelected=null;matchBusy=true;
-resolveMatches();
-}
-function resolveMatches(){
-let matches=findMatches();
-if(matches.length){
-matchScore+=matches.length*10;
-matches.forEach(i=>matchBoard[i]=null);
-for(let c=0;c<6;c++){
-let vals=[];
-for(let r=5;r>=0;r--)if(matchBoard[r*6+c]!==null)vals.push(matchBoard[r*6+c]);
-while(vals.length<6)vals.push(Math.floor(Math.random()*6));
-for(let r=5;r>=0;r--)matchBoard[r*6+c]=vals[5-r];
-}
-drawMatch();
-later(resolveMatches,250);
-return;
-}
-matchBusy=false;drawMatch();
-if(matchScore>=300){
-document.getElementById("gameArea").innerHTML='<h2>🍬 Отлично!</h2><p>Ты набрала '+matchScore+' очков!</p>';
-later(()=>{awardStars(1+Math.floor(Math.random()*5));closeGame()},700);
-}else if(matchMoves<=0){
-document.getElementById("gameArea").innerHTML='<h3>Игра окончена</h3><p>Очки: '+matchScore+'. Нужно набрать 300.</p><button onclick="startMatch()">Ещё раз</button>';
-}
+function resolveMatch(){
+ const matches=findMatches();
+ if(matches.length){
+  const buttons=document.querySelectorAll("#matchBoard button");
+  matches.forEach(i=>{matchBoard[i]=null;if(buttons[i])buttons[i].classList.add("matched");});
+  matchScore+=matches.length*10;
+  const score=document.getElementById("matchScore");if(score)score.textContent=matchScore;
+  later(()=>{
+   // Гравитация: конфеты падают вниз, сверху появляются новые.
+   for(let c=0;c<8;c++){
+    const column=[];
+    for(let r=7;r>=0;r--){const v=matchBoard[r*8+c];if(v!==null)column.push(v);}
+    while(column.length<8)column.push(randomCandy());
+    for(let r=7;r>=0;r--)matchBoard[r*8+c]=column[7-r];
+   }
+   drawMatch();later(resolveMatch,180);
+  },280);
+  return;
+ }
+ matchBusy=false;drawMatch();
+ if(matchScore>=matchTarget){
+  matchFinished=true;
+  document.getElementById("gameArea").innerHTML='<div style="font-size:65px">🍬🎉💜</div><h2>Победа!</h2><p>Ты набрала '+matchScore+' очков!</p><button onclick="startMatch()">Сыграть ещё раз</button>';
+  awardStars(1+Math.floor(Math.random()*5));return;
+ }
+ if(matchMoves<=0){
+  matchFinished=true;
+  document.getElementById("gameArea").innerHTML='<div style="font-size:55px">🍭</div><h3>Ходы закончились</h3><p>Результат: '+matchScore+' из '+matchTarget+'.</p><button onclick="startMatch()">Попробовать снова</button>';return;
+ }
+ const hint=document.getElementById("matchHint");if(hint)hint.textContent="Отлично! Комбинация собрана. Продолжай!";
 }
 
-// ИГРА 4: НАЙДИ ПРЕДМЕТЫ
+// ИГРА 4: ПОИСК ПРЕДМЕТОВ В АНИМИРОВАННОЙ КОМНАТЕ
+const roomObjects=[
+ ["🧸","Мишка"],["🌹","Роза"],["💍","Кольцо"],["🎀","Бант"],["🍰","Торт"],
+ ["🎁","Подарок"],["💎","Алмаз"],["🦋","Бабочка"],["🍓","Клубника"],["⭐","Звезда"],
+ ["👑","Корона"],["💜","Сердце"],["🍒","Вишня"],["🎈","Шарик"],["🌸","Цветок"],
+ ["🐻","Игрушка"],["🕯️","Свеча"],["📚","Книга"],["🪞","Зеркало"],["🧁","Кекс"]
+];
+const roomDecor=["🪟","🛋️","🪴","🖼️","🧺","🪑","🧸","🪞","🕰️","🪄"];
+let objectFound=[],objectTargets=[],objectTime=75,objectEnded=false;
 function startObjects(){
-const all=["🎀","🧸","🌹","💍","🍰","🎁","💎","🦋","🍓","⭐","👑","💜","🍒","🎈","🌸","🐻"];
-let shuffled=[...all].sort(()=>Math.random()-.5);
-let targets=[...shuffled].slice(0,5).sort(()=>Math.random()-.5);
-let found=[];
-openGame("🔎 Найди предметы",'<p>Найди все 5 предметов:</p><div id="objectTargets"></div><div class="object-scene" id="objectScene"></div><p id="objectStatus">Найдено: 0/5</p>');
-const targetBox=document.getElementById("objectTargets");
-targets.forEach(x=>{let s=document.createElement("span");s.textContent=x+" ";s.id="target"+x;targetBox.appendChild(s)});
-const scene=document.getElementById("objectScene");
-shuffled.forEach((x,i)=>{
-let b=document.createElement("button");b.className="object";b.textContent=x;
-b.onclick=()=>{
-if(found.includes(x))return;
-if(targets.includes(x)){
-found.push(x);b.classList.add("found");
-document.getElementById("target"+x).style.textDecoration="line-through";
-document.getElementById("objectStatus").textContent="Найдено: "+found.length+"/5";
-if(found.length===5){
-document.getElementById("gameArea").innerHTML='<div style="font-size:60px">🔎🎉</div><h3>Ты нашла всё!</h3>';
-later(()=>{awardStars(1+Math.floor(Math.random()*5));closeGame()},700);
+ objectFound=[];objectEnded=false;objectTime=75;
+ const shuffled=[...roomObjects].sort(()=>Math.random()-.5);
+ objectTargets=shuffled.slice(0,6);
+ openGame("🔎 Найди предметы",
+ '<p>Исследуй уютную комнату Элины. Найди все 6 спрятанных предметов!</p>'+
+ '<div class="match-info"><span id="objectCount">0 / 6 найдено</span><span>⏱ Осталось: <b id="objectTimer">75</b> сек.</span></div>'+
+ '<div class="game-progress"><div id="objectProgress"></div></div>'+
+ '<p>Ищи вот это:</p><div id="objectTargets"></div>'+
+ '<div class="search-room"><div class="search-room-title">🏠 УЮТНАЯ КОМНАТА ЭЛИНЫ ✨</div><div class="search-scene" id="objectScene"></div></div>'+
+ '<p id="objectHint" class="small">Нажимай на предметы в комнате. Будь внимательна!</p>');
+ const targets=document.getElementById("objectTargets");
+ objectTargets.forEach(([emoji,name])=>{
+  const el=document.createElement("span");el.className="search-target";el.id="target_"+name;el.textContent=emoji+" "+name;targets.appendChild(el);
+ });
+ const scene=document.getElementById("objectScene");
+ shuffled.forEach(([emoji,name],index)=>{
+  const b=document.createElement("button");b.className="search-object";
+  const places=["на полке","у окна","на столике","в углу","на комоде","у дивана","возле цветов","на ковре","у зеркала","в корзине","на стене","рядом с книгами","на кресле","у подарков","на тумбе","возле лампы","на подоконнике","у шкафа","на пуфике","на столе"];
+  const icon=document.createElement("span");icon.textContent=emoji;
+  const label=document.createElement("small");label.textContent=places[index];
+  b.append(icon,label);
+  b.onclick=()=>{
+   if(objectEnded||b.classList.contains("found"))return;
+   const target=objectTargets.find(x=>x[1]===name);
+   if(!target){
+    b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
+    const hint=document.getElementById("objectHint");if(hint)hint.textContent="Не этот предмет. Осмотри комнату ещё!";
+    return;
+   }
+   objectFound.push(name);b.classList.add("found");
+   const targetEl=document.getElementById("target_"+name);if(targetEl)targetEl.classList.add("done");
+   document.getElementById("objectCount").textContent=objectFound.length+" / 6 найдено";
+   document.getElementById("objectProgress").style.width=(objectFound.length/6*100)+"%";
+   document.getElementById("objectHint").textContent="Нашла "+name+"! ✨ Так держать!";
+   if(objectFound.length===6)finishObjects(true);
+  };
+  scene.appendChild(b);
+ });
+ every(()=>{
+  if(objectEnded)return;
+  objectTime--;
+  const timer=document.getElementById("objectTimer");if(timer)timer.textContent=objectTime;
+  if(objectTime<=0)finishObjects(false);
+ },1000);
 }
-}else{
-b.style.opacity=".3";later(()=>b.style.opacity="1",450);
-}
-};
-scene.appendChild(b);
-});
+function finishObjects(won){
+ if(objectEnded)return;objectEnded=true;clearGameTimers();
+ if(won){
+  document.getElementById("gameArea").innerHTML='<div style="font-size:72px;animation:candyAppear .5s">🔎🎉💜</div><h2>Всё найдено!</h2><p>Ты настоящий мастер поиска!</p><button onclick="startObjects()">Играть ещё</button>';
+  awardStars(1+Math.floor(Math.random()*5));
+ }else{
+  document.getElementById("gameArea").innerHTML='<div style="font-size:65px">⏰</div><h2>Время вышло!</h2><p>Ты нашла '+objectFound.length+' из 6 предметов.</p><button onclick="startObjects()">Попробовать снова</button>';
+ }
 }
 
 // ПОКУПКА ПОДАРКОВ
