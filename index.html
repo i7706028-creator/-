@@ -51,6 +51,24 @@ button:disabled{opacity:.55;cursor:default}
 footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:480px){header{padding-top:28px}.gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px;border-radius:16px}.card img{height:115px}.card h3{font-size:15px}.card button{width:100%;padding:10px 5px;font-size:13px}.price{font-size:14px}}
+
+/* Переписка */
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:4;border-radius:50%;width:58px;height:58px;font-size:23px;box-shadow:0 8px 28px #0006}
+.chat-panel{position:fixed;right:18px;bottom:88px;width:min(370px,calc(100vw - 36px));height:min(520px,calc(100vh - 120px));z-index:7;background:#1d3040;border:1px solid #ffffff2b;border-radius:20px;box-shadow:0 18px 60px #0009;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:15px 16px;background:#263f51;display:flex;justify-content:space-between;align-items:center}
+.chat-head h3{margin:0;font-size:17px}.chat-close{padding:6px 10px;background:#425969}
+.chat-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.chat-msg{max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.4;overflow-wrap:anywhere;font-size:14px}
+.chat-msg.admin{align-self:flex-end;background:#28658a}.chat-msg.elina{align-self:flex-start;background:#344b5b}
+.chat-time{display:block;color:#c0d0da;font-size:10px;margin-top:5px}
+.chat-compose{display:flex;gap:7px;padding:12px;border-top:1px solid #ffffff20}
+.chat-compose input,.admin-login input{min-width:0;flex:1;border:1px solid #ffffff30;border-radius:10px;background:#122330;color:white;padding:11px;font-size:14px}
+.chat-compose button{padding:10px 13px}
+.chat-status{padding:0 14px 10px;color:#a9c5d8;font-size:12px}
+.admin-login{padding:15px;display:flex;flex-direction:column;gap:9px}
+.admin-login p{margin:0;color:#c5d4df;font-size:13px;line-height:1.5}
+#secretAdmin{position:fixed;left:8px;bottom:8px;width:18px;height:18px;padding:0;opacity:.035;background:#fff;z-index:6;border-radius:50%;font-size:0}
+
 </style>
 </head>
 <body>
@@ -66,6 +84,23 @@ footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
  <p class="note">Когда выберешь подарок, подтверди свой выбор — и он сохранится 💌</p>
 </main>
 <footer>С теплом и заботой 💜</footer>
+
+<button class="chat-fab" id="chatFab" aria-label="Открыть переписку">💌</button>
+<section class="chat-panel hidden" id="chatPanel" aria-label="Переписка">
+ <div class="chat-head"><h3 id="chatTitle">Сообщения 💜</h3><button class="chat-close" id="chatClose">✕</button></div>
+ <div id="adminLogin" class="admin-login hidden">
+  <p>Вход в личную панель. Используй email и пароль аккаунта Supabase Auth.</p>
+  <input id="adminEmail" type="email" placeholder="Email" autocomplete="username">
+  <input id="adminPassword" type="password" placeholder="Пароль" autocomplete="current-password">
+  <button id="adminLoginButton">Войти</button>
+  <div id="adminError" class="chat-status"></div>
+ </div>
+ <div id="chatLog" class="chat-log"></div>
+ <div class="chat-status" id="chatStatus">Загрузка сообщений...</div>
+ <form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="1000" placeholder="Напиши сообщение..." autocomplete="off" required><button type="submit">➤</button></form>
+</section>
+<button id="secretAdmin" title="Личный вход" aria-label="Личный вход"></button>
+
 
 <div class="overlay hidden" id="confirmOverlay">
  <div class="dialog">
@@ -223,6 +258,77 @@ function startAmbientHearts(){
 }
 document.addEventListener("DOMContentLoaded",startAmbientHearts);
 renderGifts();
+</script>
+<script>
+
+const CHAT_TABLE="site_messages";
+let chatAdminToken=null,chatAdminMode=false,chatPoll=null;
+const chatPanel=document.getElementById("chatPanel");
+const chatLog=document.getElementById("chatLog");
+const chatStatus=document.getElementById("chatStatus");
+const adminLogin=document.getElementById("adminLogin");
+const chatForm=document.getElementById("chatForm");
+function chatHeaders(extra={}){return {"apikey":SUPABASE_KEY,...(chatAdminToken?{"Authorization":"Bearer "+chatAdminToken}:{}),...extra};}
+function openChat(admin=false){
+ chatAdminMode=admin;
+ document.getElementById("chatTitle").textContent=admin?"Личная панель 💜":"Сообщения 💜";
+ chatPanel.classList.remove("hidden");
+ adminLogin.classList.toggle("hidden",!admin||!!chatAdminToken);
+ chatLog.classList.toggle("hidden",admin&&!chatAdminToken);
+ chatForm.classList.toggle("hidden",admin&&!chatAdminToken);
+ chatStatus.classList.toggle("hidden",admin&&!chatAdminToken);
+ if(!admin||chatAdminToken)loadChat();
+}
+function closeChat(){chatPanel.classList.add("hidden");if(chatPoll){clearInterval(chatPoll);chatPoll=null;}}
+async function loadChat(){
+ try{
+  const url=SUPABASE_URL+"/rest/v1/"+CHAT_TABLE+"?select=id,sender,body,created_at&order=created_at.asc&limit=100";
+  const res=await fetch(url,{headers:chatHeaders()});
+  if(!res.ok)throw new Error("Не удалось загрузить сообщения ("+res.status+").");
+  const rows=await res.json();chatLog.innerHTML="";
+  rows.forEach(m=>{
+   const el=document.createElement("div");el.className="chat-msg "+(m.sender==="admin"?"admin":"elina");
+   el.textContent=m.body;
+   const time=document.createElement("span");time.className="chat-time";
+   time.textContent=(m.sender==="admin"?"Ты":"Элина")+" · "+new Date(m.created_at).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"});
+   el.appendChild(time);chatLog.appendChild(el);
+  });
+  chatLog.scrollTop=chatLog.scrollHeight;
+  chatStatus.textContent=rows.length?"Сообщения обновляются автоматически":"Пока сообщений нет — напиши первым 💜";
+ }catch(e){chatStatus.textContent=e.message+" Если таблица ещё не создана, выполни SQL из инструкции.";}
+ if(!chatPoll)chatPoll=setInterval(loadChat,5000);
+}
+document.getElementById("chatFab").addEventListener("click",()=>openChat(false));
+document.getElementById("chatClose").addEventListener("click",closeChat);
+let secretClicks=0,secretTimer;
+document.getElementById("secretAdmin").addEventListener("click",()=>{
+ secretClicks++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretClicks=0,1800);
+ if(secretClicks>=5){secretClicks=0;openChat(true);}
+});
+document.getElementById("adminLoginButton").addEventListener("click",async()=>{
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const error=document.getElementById("adminError");error.textContent="Входим...";
+ try{
+  const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({email,password})});
+  const data=await res.json();if(!res.ok)throw new Error(data.msg||data.message||"Неверный email или пароль.");
+  chatAdminToken=data.access_token;adminLogin.classList.add("hidden");
+  chatLog.classList.remove("hidden");chatForm.classList.remove("hidden");chatStatus.classList.remove("hidden");
+  loadChat();
+ }catch(e){error.textContent=e.message;}
+});
+chatForm.addEventListener("submit",async e=>{
+ e.preventDefault();const input=document.getElementById("chatInput"),body=input.value.trim();if(!body)return;
+ const sender=chatAdminMode?"admin":"elina";
+ const submit=chatForm.querySelector("button");submit.disabled=true;
+ try{
+  const res=await fetch(SUPABASE_URL+"/rest/v1/"+CHAT_TABLE,{method:"POST",headers:chatHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({sender,body})});
+  if(!res.ok){let detail="";try{const d=await res.json();detail=d.message||d.details||"";}catch(_){}throw new Error("Сообщение не отправлено ("+res.status+"). "+detail);}
+  input.value="";await loadChat();
+ }catch(err){chatStatus.textContent=err.message;}
+ finally{submit.disabled=false;}
+});
+
 </script>
 </body>
 </html>
