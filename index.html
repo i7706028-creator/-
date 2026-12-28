@@ -7,7 +7,11 @@
 <title>Элина, это для тебя ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#f5f7fa;background:radial-gradient(circle at top,#263b4c 0,#17212b 48%,#101820 100%);overflow-x:hidden}\n#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}\n.ambient-heart{position:absolute;bottom:-40px;color:#ff8eb5;opacity:0;animation:rise linear forwards;text-shadow:0 0 14px #ff8eb566}\nheader,main,footer{position:relative;z-index:1}\n@keyframes rise{0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg) scale(1.25);opacity:0}}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#f5f7fa;background:radial-gradient(circle at top,#263b4c 0,#17212b 48%,#101820 100%);overflow-x:hidden}
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.ambient-heart{position:absolute;bottom:-40px;color:#ff8eb5;opacity:0;animation:rise linear forwards;text-shadow:0 0 14px #ff8eb566}
+header,main,footer{position:relative;z-index:1}
+@keyframes rise{0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg) scale(1.25);opacity:0}}
 header{text-align:center;padding:42px 16px 24px}
 .heart{font-size:48px;animation:float 3s ease-in-out infinite}
 h1{font-size:clamp(25px,5vw,36px);margin:10px 0}
@@ -31,13 +35,25 @@ button:disabled{opacity:.55;cursor:default}
 .dialog p{color:#c5d4df;line-height:1.5}
 .actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .secondary{background:#425969}
-.success-icon{font-size:52px}\n#openingOverlay{z-index:8;background:#07111bf2}\n.opening-title{font-size:22px;margin:0 0 28px}\n.gift-box{position:relative;width:126px;height:104px;margin:48px auto 28px;background:linear-gradient(135deg,#e85d91,#b83268);border-radius:8px 8px 13px 13px;box-shadow:0 15px 35px #0005}\n.gift-box:before{content:"";position:absolute;left:48px;top:0;width:30px;height:100%;background:#ffe0a6}\n.gift-lid{position:absolute;z-index:2;left:-9px;top:-20px;width:144px;height:27px;border-radius:8px;background:linear-gradient(135deg,#ff8bb4,#d8427d);transform-origin:12px 24px;animation:lidOpen 1s .35s ease-out forwards}\n.gift-lid:before{content:"";position:absolute;left:57px;top:-18px;width:30px;height:22px;border:8px solid #ffe0a6;border-radius:50% 50% 0 50%;transform:rotate(15deg)}\n.gift-box:after{content:"";position:absolute;left:48px;top:-20px;width:30px;height:27px;background:#ffe0a6;border-radius:5px}\n.spark{position:absolute;font-size:23px;animation:pop .9s ease-out both}\n.spark:nth-child(1){left:12%;top:32%}.spark:nth-child(2){right:12%;top:35%;animation-delay:.2s}.spark:nth-child(3){left:20%;bottom:25%;animation-delay:.35s}.spark:nth-child(4){right:20%;bottom:23%;animation-delay:.45s}\n@keyframes lidOpen{to{transform:translate(-15px,-37px) rotate(-35deg)}}\n@keyframes pop{0%{opacity:0;transform:scale(.2) translateY(20px)}45%{opacity:1;transform:scale(1.3) translateY(-12px)}100%{opacity:0;transform:scale(.8) translateY(-55px)}}
+.success-icon{font-size:52px}
+#openingOverlay{z-index:8;background:#07111bf2}
+.opening-title{font-size:22px;margin:0 0 28px}
+.gift-box{position:relative;width:126px;height:104px;margin:48px auto 28px;background:linear-gradient(135deg,#e85d91,#b83268);border-radius:8px 8px 13px 13px;box-shadow:0 15px 35px #0005}
+.gift-box:before{content:"";position:absolute;left:48px;top:0;width:30px;height:100%;background:#ffe0a6}
+.gift-lid{position:absolute;z-index:2;left:-9px;top:-20px;width:144px;height:27px;border-radius:8px;background:linear-gradient(135deg,#ff8bb4,#d8427d);transform-origin:12px 24px;animation:lidOpen 1s .35s ease-out forwards}
+.gift-lid:before{content:"";position:absolute;left:57px;top:-18px;width:30px;height:22px;border:8px solid #ffe0a6;border-radius:50% 50% 0 50%;transform:rotate(15deg)}
+.gift-box:after{content:"";position:absolute;left:48px;top:-20px;width:30px;height:27px;background:#ffe0a6;border-radius:5px}
+.spark{position:absolute;font-size:23px;animation:pop .9s ease-out both}
+.spark:nth-child(1){left:12%;top:32%}.spark:nth-child(2){right:12%;top:35%;animation-delay:.2s}.spark:nth-child(3){left:20%;bottom:25%;animation-delay:.35s}.spark:nth-child(4){right:20%;bottom:23%;animation-delay:.45s}
+@keyframes lidOpen{to{transform:translate(-15px,-37px) rotate(-35deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.2) translateY(20px)}45%{opacity:1;transform:scale(1.3) translateY(-12px)}100%{opacity:0;transform:scale(.8) translateY(-55px)}}
 footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:480px){header{padding-top:28px}.gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px;border-radius:16px}.card img{height:115px}.card h3{font-size:15px}.card button{width:100%;padding:10px 5px;font-size:13px}.price{font-size:14px}}
 </style>
 </head>
-<body>\n<div id="ambient" aria-hidden="true"></div>
+<body>
+<div id="ambient" aria-hidden="true"></div>
 <header>
  <div class="heart">❤️</div>
  <h1>Элина, это для тебя</h1>
@@ -64,7 +80,16 @@ footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
  </div>
 </div>
 
-<div class="overlay hidden" id="openingOverlay">\n <div class="dialog" style="position:relative;overflow:hidden">\n  <span class="spark">✨</span><span class="spark">💖</span><span class="spark">⭐</span><span class="spark">🎉</span>\n  <h2 class="opening-title">Открываем твой подарок...</h2>\n  <div class="gift-box"><div class="gift-lid"></div></div>\n  <p>Маленькое чудо уже летит к тебе 💜</p>\n </div>\n</div>\n\n<div class="overlay hidden" id="successOverlay">
+<div class="overlay hidden" id="openingOverlay">
+ <div class="dialog" style="position:relative;overflow:hidden">
+  <span class="spark">✨</span><span class="spark">💖</span><span class="spark">⭐</span><span class="spark">🎉</span>
+  <h2 class="opening-title">Открываем твой подарок...</h2>
+  <div class="gift-box"><div class="gift-lid"></div></div>
+  <p>Маленькое чудо уже летит к тебе 💜</p>
+ </div>
+</div>
+
+<div class="overlay hidden" id="successOverlay">
  <div class="dialog">
   <div class="success-icon">💜✨</div>
   <h2>Твой выбор сохранён!</h2>
@@ -146,7 +171,9 @@ async function confirmChoice(){
  }
 }
 function choiceText(){
- return "🎁 Выбор Элины\nПодарок: "+savedGift.name+"\nСтоимость: "+savedGift.price+" ⭐";
+ return "🎁 Выбор Элины
+Подарок: "+savedGift.name+"
+Стоимость: "+savedGift.price+" ⭐";
 }
 function copyChoice(){
  if(!savedGift)return;
@@ -163,7 +190,20 @@ function sendTelegram(){
  if(!savedGift)return;
  window.open("https://t.me/PAVEL_DuROv014?text="+encodeURIComponent(choiceText()),"_blank");
 }
-function startAmbientHearts(){\n const layer=document.getElementById("ambient");\n const symbols=["♥","♡","✦","💗"];\n function spawn(){\n  const item=document.createElement("span");item.className="ambient-heart";item.textContent=symbols[Math.floor(Math.random()*symbols.length)];\n  item.style.left=(Math.random()*100)+"%";item.style.fontSize=(12+Math.random()*18)+"px";\n  const duration=9+Math.random()*9;item.style.animationDuration=duration+"s";layer.appendChild(item);\n  setTimeout(()=>item.remove(),duration*1000);\n }\n for(let i=0;i<12;i++)setTimeout(spawn,i*650);\n setInterval(spawn,850);\n}\ndocument.addEventListener("DOMContentLoaded",startAmbientHearts);\nrenderGifts();
+function startAmbientHearts(){
+ const layer=document.getElementById("ambient");
+ const symbols=["♥","♡","✦","💗"];
+ function spawn(){
+  const item=document.createElement("span");item.className="ambient-heart";item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.left=(Math.random()*100)+"%";item.style.fontSize=(12+Math.random()*18)+"px";
+  const duration=9+Math.random()*9;item.style.animationDuration=duration+"s";layer.appendChild(item);
+  setTimeout(()=>item.remove(),duration*1000);
+ }
+ for(let i=0;i<12;i++)setTimeout(spawn,i*650);
+ setInterval(spawn,850);
+}
+document.addEventListener("DOMContentLoaded",startAmbientHearts);
+renderGifts();
 </script>
 </body>
 </html>
