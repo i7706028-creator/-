@@ -214,7 +214,7 @@ const content=document.getElementById("newYearMessageContent");
 content.innerHTML=`
 <div class="ny-top">
 <div class="confetti">✨ 🎄 ✨</div>
-<h2>С Новым годом, Элина!</h2>
+<h2>Скоро новый год, Элина!</h2>
 <p>Пусть сбываются самые красивые желания 💜</p>
 </div>
 <div class="chosen-gift">
@@ -241,7 +241,7 @@ function newYearOverlayClick(e){if(e.target.id==="newYearOverlay")closeNewYearMe
 function awardStars(amount){
 const gained=Math.min(amount,100-stars);
 stars+=gained;wins++;saveProgress();
-document.getElementById("gameStatus").textContent=gained?`Победа! +${gained} ⭐`:"Победа! Но уже достигнут максимум 100 ⭐";
+document.getElementById("gameStatus").textContent=gained?`Победа! ++${gained} ⭐`:"Победа! максимум 100 ⭐";
 document.getElementById("gameContent").innerHTML=`
 <div class="win-screen">
 <span class="win-icon">🎉</span><h2>Победа!</h2>
@@ -309,7 +309,7 @@ document.getElementById("giftGrid").innerHTML=gifts.map((g,i)=>`
 async function buyGift(index){
 const gift=gifts[index];
 if(stars<gift.price){alert("Недостаточно звёзд 💜");return}
-if(!confirm(`Обменять ${gift.price} ⭐ на «${gift.name}»?`))return;
+if(!confirm(`Обменять ${gift.price} ⭐ на «${gift.name}»?`))return;    
 try{
 const response=await fetch(`${SUPABASE_URL}/rest/v1/gift_choices`,{
 method:"POST",
