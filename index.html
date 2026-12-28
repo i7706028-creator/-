@@ -267,7 +267,7 @@ function closeGame(){document.getElementById("gameOverlay").classList.remove("op
 function gameOverlayClick(e){if(e.target.id==="gameOverlay")closeGame()}
 
 function startMemory(){
-document.getElementById("gameTitle").textContent="🧠 Найди пару · +1 ⭐";
+document.getElementById("gameTitle").textContent="🧠 Найди пару · рандом ⭐";
 const icons=["💜","🎁","🌹","⭐","💜","🎁","🌹","⭐"].sort(()=>Math.random()-.5);
 memoryState={icons,open:[],matched:[],busy:false};
 document.getElementById("gameContent").innerHTML='<p class="small center">Найди все 4 пары одинаковых карточек.</p><div class="memory-grid" id="memoryGrid"></div><div class="game-message" id="memoryMessage"></div>';
@@ -280,7 +280,7 @@ if(s.open.length===2){
 const [a,b]=s.open;
 if(s.icons[a]===s.icons[b]){
 s.matched.push(a,b);s.open=[];
-if(s.matched.length===8)awardStars(1);
+if(s.matched.length===8)awardStars(awardStars(Math.floor(Math.random() * 5) + 1);
 }else{
 s.busy=true;setTimeout(()=>{document.getElementById("mc"+a).textContent="❔";document.getElementById("mc"+b).textContent="❔";s.open=[];s.busy=false},700);
 }
