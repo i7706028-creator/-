@@ -112,13 +112,15 @@ footer{text-align:center;color:#cbb3d7;margin:30px 0 10px;font-size:12px}
 <p class="small center">Играй сколько угодно раз — никаких ежедневных ограничений 💜</p>
 <div class="grid">
 <article class="game-card">
-<div class="game-icon">🧠</div><h3>Найди пару</h3>
-<p class="small">Открой одинаковые карточки · +1 ⭐</p>
+<div class="game-icon">🧠</div>
+<h3>Найди пару</h3>
+<p class="small">Открой одинаковые карточки · случайно 1–5 ⭐</p>
 <button onclick="openGame('memory')">Играть</button>
 </article>
 <article class="game-card">
-<div class="game-icon">🎁</div><h3>Угадай подарок</h3>
-<p class="small">Узнай подарок по силуэту · +1 ⭐</p>
+<div class="game-icon">🎁</div>
+<h3>Угадай подарок</h3>
+<p class="small">Узнай подарок по силуэту · случайно 1–5 ⭐</p>
 <button onclick="openGame('guess')">Играть</button>
 </article>
 </div>
@@ -196,6 +198,7 @@ localStorage.setItem("elina_bought_count",boughtCount);
 localStorage.setItem("elina_game_wins",wins);
 updateBalance();
 }
+
 function updateBalance(){
 document.getElementById("stars").textContent=stars+" ⭐";
 document.getElementById("progress").style.width=stars+"%";
@@ -209,12 +212,13 @@ document.getElementById("levelProgress").style.width=(level>=10?100:(wins%3)/3*1
 document.getElementById("levelHint").textContent=level>=10?"Максимальный уровень достигнут! 💜":`До уровня ${level+1}: ${3-(wins%3)} победы`;
 renderGifts();
 }
+
 function showNewYearMessage(gift){
 const content=document.getElementById("newYearMessageContent");
 content.innerHTML=`
 <div class="ny-top">
 <div class="confetti">✨ 🎄 ✨</div>
-<h2>Скоро новый год, Элина!</h2>
+<h2>С Новым годом, Элина!</h2>
 <p>Пусть сбываются самые красивые желания 💜</p>
 </div>
 <div class="chosen-gift">
@@ -230,21 +234,37 @@ content.innerHTML=`
 document.getElementById("newYearOverlay").classList.add("open");
 const modal=document.querySelector(".newyear-modal");
 ["✨","💜","⭐","❄️","✦","💗","✨","❄️"].forEach((symbol,i)=>{
-const el=document.createElement("span");el.className="sparkle";el.textContent=symbol;
-el.style.left=(5+i*12)+"%";el.style.top=(22+(i%3)*17)+"%";el.style.animationDelay=(i*.11)+"s";modal.appendChild(el);
+const el=document.createElement("span");
+el.className="sparkle";
+el.textContent=symbol;
+el.style.left=(5+i*12)+"%";
+el.style.top=(22+(i%3)*17)+"%";
+el.style.animationDelay=(i*.11)+"s";
+modal.appendChild(el);
 setTimeout(()=>el.remove(),2200);
 });
 }
-function closeNewYearMessage(){document.getElementById("newYearOverlay").classList.remove("open")}
-function newYearOverlayClick(e){if(e.target.id==="newYearOverlay")closeNewYearMessage()}
+
+function closeNewYearMessage(){
+document.getElementById("newYearOverlay").classList.remove("open");
+}
+function newYearOverlayClick(e){
+if(e.target.id==="newYearOverlay")closeNewYearMessage();
+}
 
 function awardStars(amount){
 const gained=Math.min(amount,100-stars);
-stars+=gained;wins++;saveProgress();
-document.getElementById("gameStatus").textContent=gained?`Победа! ++${gained} ⭐`:"Победа! максимум 100 ⭐";
+stars+=gained;
+wins++;
+saveProgress();
+
+document.getElementById("gameStatus").textContent=
+gained?`Победа! +${gained} ⭐`:"Победа! Максимум 100 ⭐";
+
 document.getElementById("gameContent").innerHTML=`
 <div class="win-screen">
-<span class="win-icon">🎉</span><h2>Победа!</h2>
+<span class="win-icon">🎉</span>
+<h2>Победа!</h2>
 <div class="small">Отлично справилась 💜</div>
 <div class="win-reward">+${gained} ⭐</div>
 <div class="small">Звёзды добавлены на баланс</div>
@@ -252,78 +272,173 @@ document.getElementById("gameContent").innerHTML=`
 <button onclick="replayGame()">Играть ещё раз</button>
 <button onclick="closeGame()" style="background:#ffffff18;box-shadow:none">Закрыть</button>
 </div>`;
+
 const screen=document.querySelector(".win-screen");
 ["✨","💜","⭐","🌸","✨","💗"].forEach((symbol,i)=>{
-const el=document.createElement("span");el.className="sparkle";el.textContent=symbol;
-el.style.left=(8+i*16)+"%";el.style.top=(15+(i%2)*35)+"%";el.style.animationDelay=(i*.09)+"s";screen.appendChild(el);
+const el=document.createElement("span");
+el.className="sparkle";
+el.textContent=symbol;
+el.style.left=(8+i*16)+"%";
+el.style.top=(15+(i%2)*35)+"%";
+el.style.animationDelay=(i*.09)+"s";
+screen.appendChild(el);
 });
 }
+
 function openGame(type){
-currentGame=type;document.getElementById("gameOverlay").classList.add("open");
-if(type==="memory")startMemory();if(type==="guess")startGuess();
+currentGame=type;
+document.getElementById("gameOverlay").classList.add("open");
+if(type==="memory")startMemory();
+if(type==="guess")startGuess();
 }
-function replayGame(){if(currentGame==="memory")startMemory();if(currentGame==="guess")startGuess()}
-function closeGame(){document.getElementById("gameOverlay").classList.remove("open")}
-function gameOverlayClick(e){if(e.target.id==="gameOverlay")closeGame()}
+
+function replayGame(){
+if(currentGame==="memory")startMemory();
+if(currentGame==="guess")startGuess();
+}
+
+function closeGame(){
+document.getElementById("gameOverlay").classList.remove("open");
+}
+function gameOverlayClick(e){
+if(e.target.id==="gameOverlay")closeGame();
+}
 
 function startMemory(){
-document.getElementById("gameTitle").textContent="🧠 Найди пару · рандом ⭐";
+document.getElementById("gameTitle").textContent="🧠 Найди пару · 1–5 ⭐";
 const icons=["💜","🎁","🌹","⭐","💜","🎁","🌹","⭐"].sort(()=>Math.random()-.5);
 memoryState={icons,open:[],matched:[],busy:false};
-document.getElementById("gameContent").innerHTML='<p class="small center">Найди все 4 пары одинаковых карточек.</p><div class="memory-grid" id="memoryGrid"></div><div class="game-message" id="memoryMessage"></div>';
-document.getElementById("memoryGrid").innerHTML=icons.map((_,i)=>`<button class="memory-card" id="mc${i}" onclick="flipMemory(${i})">❔</button>`).join("");
+
+document.getElementById("gameContent").innerHTML=
+'<p class="small center">Найди все 4 пары одинаковых карточек.</p><div class="memory-grid" id="memoryGrid"></div><div class="game-message" id="memoryMessage"></div>';
+
+document.getElementById("memoryGrid").innerHTML=icons.map((_,i)=>
+`<button class="memory-card" id="mc${i}" onclick="flipMemory(${i})">❔</button>`
+).join("");
 }
+
 function flipMemory(i){
-const s=memoryState;if(!s||s.busy||s.open.includes(i)||s.matched.includes(i))return;
-s.open.push(i);document.getElementById("mc"+i).textContent=s.icons[i];
+const s=memoryState;
+if(!s||s.busy||s.open.includes(i)||s.matched.includes(i))return;
+
+s.open.push(i);
+document.getElementById("mc"+i).textContent=s.icons[i];
+
 if(s.open.length===2){
 const [a,b]=s.open;
 if(s.icons[a]===s.icons[b]){
-s.matched.push(a,b);s.open=[];
-if(s.matched.length===8)awardStars(awardStars(Math.floor(Math.random() * 5) + 1);
+s.matched.push(a,b);
+s.open=[];
+if(s.matched.length===8){
+awardStars(Math.floor(Math.random()*5)+1);
+}
 }else{
-s.busy=true;setTimeout(()=>{document.getElementById("mc"+a).textContent="❔";document.getElementById("mc"+b).textContent="❔";s.open=[];s.busy=false},700);
+s.busy=true;
+setTimeout(()=>{
+document.getElementById("mc"+a).textContent="❔";
+document.getElementById("mc"+b).textContent="❔";
+s.open=[];
+s.busy=false;
+},700);
 }
 }
 }
+
 function startGuess(){
-document.getElementById("gameTitle").textContent="🎁 Угадай подарок · +1 ⭐";
-const choices=[{e:"🧸",n:"Мишка-ангел"},{e:"💍",n:"Колечко"},{e:"🚀",n:"Ракета"},{e:"❤️",n:"Сердце"},{e:"🎂",n:"Торт"},{e:"💐",n:"Букет"},{e:"🌹",n:"Роза"},{e:"🥂",n:"Шампанское"},{e:"🎁",n:"Подарок"}];
-const answer=choices[Math.floor(Math.random()*choices.length)];guessAnswer=answer.n;
+document.getElementById("gameTitle").textContent="🎁 Угадай подарок · 1–5 ⭐";
+
+const choices=[
+{e:"🧸",n:"Мишка-ангел"},
+{e:"💍",n:"Колечко"},
+{e:"🚀",n:"Ракета"},
+{e:"❤️",n:"Сердце"},
+{e:"🎂",n:"Торт"},
+{e:"💐",n:"Букет"},
+{e:"🌹",n:"Роза"},
+{e:"🥂",n:"Шампанское"},
+{e:"🎁",n:"Подарок"}
+];
+
+const answer=choices[Math.floor(Math.random()*choices.length)];
+guessAnswer=answer.n;
+
 const opts=[answer,...choices.filter(x=>x.n!==answer.n).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-document.getElementById("gameContent").innerHTML=`<p class="small center">Что скрывается за силуэтом?</p><div class="guess-silhouette">${answer.e}</div><div class="game-options">${opts.map(x=>`<button onclick="checkGuess('${x.n}')">${x.n}</button>`).join("")}</div><div class="game-message" id="guessMessage"></div>`;
+
+document.getElementById("gameContent").innerHTML=`
+<p class="small center">Что скрывается за силуэтом?</p>
+<div class="guess-silhouette">${answer.e}</div>
+<div class="game-options">${opts.map(x=>`<button onclick="checkGuess('${x.n}')">${x.n}</button>`).join("")}</div>
+<div class="game-message" id="guessMessage"></div>`;
 }
+
 function checkGuess(name){
-if(name===guessAnswer)awardStars(1);
-else document.getElementById("guessMessage").textContent="Не угадала 🙈 Попробуй ещё раз!";
+if(name===guessAnswer){
+awardStars(Math.floor(Math.random()*5)+1);
+}else{
+document.getElementById("guessMessage").textContent="Не угадала 🙈 Попробуй ещё раз!";
+}
 }
 
 function renderGifts(){
 document.getElementById("giftGrid").innerHTML=gifts.map((g,i)=>`
 <article class="gift">
 <img src="${g.img}" alt="${g.name}" loading="lazy" onerror="this.style.opacity='.25'">
-<h3>${g.name}</h3><div class="price">${g.price} ⭐</div>
+<h3>${g.name}</h3>
+<div class="price">${g.price} ⭐</div>
 <button onclick="buyGift(${i})" ${stars<g.price?"disabled":""}>Обменять ⭐</button>
-</article>`).join("");
+</article>
+`).join("");
 }
+
 async function buyGift(index){
 const gift=gifts[index];
-if(stars<gift.price){alert("Недостаточно звёзд 💜");return}
-if(!confirm(`Обменять ${gift.price} ⭐ на «${gift.name}»?`))return;    
+
+if(stars<gift.price){
+alert("Недостаточно звёзд 💜");
+return;
+}
+
+if(!confirm(`Обменять ${gift.price} ⭐ на «${gift.name}»?`))return;
+
 try{
 const response=await fetch(`${SUPABASE_URL}/rest/v1/gift_choices`,{
 method:"POST",
-headers:{"apikey":SUPABASE_KEY,"Authorization":`Bearer ${SUPABASE_KEY}`,"Content-Type":"application/json","Prefer":"return=minimal"},
-body:JSON.stringify({gift_name:gift.name,price:gift.price})
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":`Bearer ${SUPABASE_KEY}`,
+"Content-Type":"application/json",
+"Prefer":"return=minimal"
+},
+body:JSON.stringify({
+gift_name:gift.name,
+price:gift.price
+})
 });
+
 if(!response.ok)throw new Error(await response.text());
-stars-=gift.price;boughtCount++;saveProgress();
+
+stars-=gift.price;
+boughtCount++;
+saveProgress();
 showNewYearMessage(gift);
-}catch(error){console.error(error);alert("Не удалось сохранить выбор. Звёзды не списаны. Попробуй ещё раз.")}
+
+}catch(error){
+console.error(error);
+alert("Не удалось сохранить выбор. Звёзды не списаны. Попробуй ещё раз.");
 }
-function openProfile(){updateBalance();document.getElementById("profileOverlay").classList.add("open")}
-function closeProfile(){document.getElementById("profileOverlay").classList.remove("open")}
-function overlayClick(e){if(e.target.id==="profileOverlay")closeProfile()}
+}
+
+function openProfile(){
+updateBalance();
+document.getElementById("profileOverlay").classList.add("open");
+}
+function closeProfile(){
+document.getElementById("profileOverlay").classList.remove("open");
+}
+function overlayClick(e){
+if(e.target.id==="profileOverlay")closeProfile();
+}
+
 updateBalance();
 </script>
 </body>
