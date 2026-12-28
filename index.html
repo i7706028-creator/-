@@ -1,562 +1,169 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Подарки для Элины 💜</title>
+<meta name="theme-color" content="#17212b">
+<title>Элина, это для тебя ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:white;background:linear-gradient(145deg,#160d2c,#30134b,#160d2c);min-height:100vh}
-header{text-align:center;padding:30px 15px 15px}
-h1{font-size:30px;margin:5px}
-.subtitle{color:#cdb9e8}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px}
-button{border:0;border-radius:14px;padding:12px 17px;background:#a66bdb;color:white;font-weight:bold;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-2px);filter:brightness(1.12)}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.tab{background:#38234f}
-.tab.active{background:#a66bdb}
-.container{max-width:1000px;margin:auto;padding:15px}
-.panel{background:#ffffff12;border:1px solid #ffffff20;border-radius:22px;padding:20px;margin-bottom:18px;backdrop-filter:blur(10px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#ffffff12;border-radius:15px;padding:14px;text-align:center}
-.stat b{display:block;font-size:23px;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.gift{background:#ffffff12;border:1px solid #ffffff20;border-radius:18px;padding:12px;text-align:center}
-.gift img{width:100%;height:145px;object-fit:contain;background:#ffffff0b;border-radius:12px}
-.gift h3{margin:10px 0 5px}
-.price{color:#e2c3ff;margin:8px}
-.small{font-size:13px;color:#cdb9e8}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#f5f7fa;background:radial-gradient(circle at top,#263b4c 0,#17212b 48%,#101820 100%)}
+header{text-align:center;padding:42px 16px 24px}
+.heart{font-size:48px;animation:float 3s ease-in-out infinite}
+h1{font-size:clamp(25px,5vw,36px);margin:10px 0}
+.subtitle{color:#a9c5d8;font-size:15px;line-height:1.6}
+main{width:min(1000px,100%);margin:auto;padding:12px 18px 50px}
+.intro{text-align:center;color:#c5d4df;margin:0 auto 24px;line-height:1.6}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#243746,#1b2b38);border:1px solid #ffffff18;border-radius:20px;padding:14px;text-align:center;box-shadow:0 10px 30px #0002;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#69b9e8}
+.card img{width:100%;height:155px;object-fit:contain;background:#ffffff08;border-radius:14px}
+.card h3{margin:13px 0 7px;font-size:18px}
+.price{color:#80cfff;font-weight:bold;margin:8px 0 13px}
+button{border:0;border-radius:12px;padding:12px 17px;background:#279bd3;color:white;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{background:#38afe8;transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:default}
+.note{text-align:center;color:#91a9b9;font-size:13px;margin:25px 0 0;line-height:1.6}
+.overlay{position:fixed;inset:0;background:#07111bdc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 .hidden{display:none!important}
-#gameArea{min-height:200px;text-align:center}
-.game-card{background:#ffffff12;padding:18px;border-radius:18px;text-align:center}
-.game-card .emoji{font-size:45px}
-.game-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:18px auto}
-.pair-card{font-size:32px;min-height:65px;background:#59357a;border-radius:12px;display:grid;place-items:center;cursor:pointer}
-.pair-card.open{background:#9c65c9}
-input{padding:12px;border-radius:10px;border:0;width:100%;max-width:220px;margin:8px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#8c55bd;padding:13px 20px;border-radius:15px;display:none;z-index:10}
-.modal{position:fixed;inset:0;background:#080411dd;display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}
-.modal-content{background:#2c1942;border:1px solid #ffffff30;border-radius:22px;padding:25px;max-width:440px;width:100%;text-align:center;max-height:90vh;overflow:auto}
-.modal-content img{width:160px;height:160px;object-fit:contain}
-#matchBoard{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:420px;margin:15px auto}
-.candy{font-size:27px;background:#ffffff18;border-radius:10px;padding:8px 0;cursor:pointer;min-width:0}
-.candy.selected{outline:3px solid #f5d2ff;background:#8b55b9}
-.object-scene{max-width:500px;margin:15px auto;background:linear-gradient(145deg,#62428b,#30204e);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.object{font-size:35px;background:#ffffff17;border-radius:12px;padding:12px 2px;cursor:pointer}
-.object.found{opacity:.25;pointer-events:none}
-#objectTargets{font-size:24px;line-height:2}
-@media(max-width:500px){.stats{grid-template-columns:repeat(3,1fr)}.stat{font-size:12px;padding:10px 4px}.stat b{font-size:19px}.container{padding:10px}.panel{padding:14px}h1{font-size:25px}}
-
-/* Обновлённые мини-игры */
-#matchBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-width:460px;margin:16px auto;padding:9px;background:#180e2b;border:2px solid #7952a2;border-radius:17px}
-.candy{aspect-ratio:1;padding:0;min-width:0;font-size:clamp(18px,5vw,30px);background:linear-gradient(145deg,#70469b,#39234f);border:1px solid #ffffff25;border-radius:10px;transition:transform .18s,filter .18s;animation:candyAppear .2s ease}
-.candy:active{transform:scale(.84)}
-.candy.selected{background:#c17bff;outline:3px solid #ffe1ff;transform:scale(1.08)}
-.candy.matched{animation:candyPop .28s ease forwards}
-@keyframes candyAppear{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes candyPop{50%{transform:scale(1.3);filter:brightness(2)}100%{transform:scale(.1);opacity:0}}
-.match-info{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
-.match-info span{background:#ffffff15;padding:8px 12px;border-radius:12px}
-.search-room{max-width:570px;margin:14px auto;padding:14px;border:3px solid #b98be2;border-radius:20px;background:linear-gradient(#8d6799,#63476e 52%,#48364f 53%,#30223e);box-shadow:inset 0 0 35px #160d29}
-.search-room-title{font-size:13px;color:#f0d7ff;margin-bottom:12px;letter-spacing:1px}
-.search-scene{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:10px;border-radius:15px;background:linear-gradient(180deg,#bd9ac1 0%,#8d6c91 54%,#735665 55%,#55404f 100%)}
-.search-object{position:relative;min-width:0;min-height:75px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:12px;background:#ffffff20;border:1px solid #ffffff28;font-size:clamp(25px,6vw,40px);cursor:pointer;transition:background .2s,transform .2s;overflow:hidden}
-.search-object small{font-size:9px;color:#fff0ff}
-.search-object:hover{background:#ffffff38;transform:scale(1.04)}
-.search-object.wrong{animation:wrongShake .28s ease}
-.search-object.found{animation:foundSpark .6s ease forwards;pointer-events:none}
-@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@keyframes foundSpark{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.25);filter:brightness(2)}100%{transform:scale(.55);opacity:.2}}
-.search-target{display:inline-flex;align-items:center;gap:5px;margin:4px;padding:7px 10px;border-radius:10px;background:#ffffff18;font-size:17px;transition:.25s}
-.search-target.done{opacity:.38;text-decoration:line-through;background:#6bba8a35;transform:scale(.94)}
-.game-progress{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}
-.game-progress>div{height:100%;width:0;background:linear-gradient(90deg,#d9a1ff,#ffdcfa);transition:width .3s}
-@media(max-width:420px){#matchBoard{gap:3px;padding:5px}.candy{border-radius:7px}.search-scene{gap:5px;padding:6px}.search-object{min-height:65px}}
-
+.dialog{width:min(430px,100%);background:#203442;border:1px solid #ffffff25;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 70px #0008;max-height:90vh;overflow:auto}
+.dialog img{width:155px;height:155px;object-fit:contain}
+.dialog p{color:#c5d4df;line-height:1.5}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.secondary{background:#425969}
+.success-icon{font-size:52px}
+footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:480px){header{padding-top:28px}.gifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px;border-radius:16px}.card img{height:115px}.card h3{font-size:15px}.card button{width:100%;padding:10px 5px;font-size:13px}.price{font-size:14px}}
 </style>
 </head>
 <body>
-
 <header>
-<div style="font-size:45px">💜</div>
-<h1>Подарки для Элины</h1>
-<div class="subtitle">Маленькие радости и большие сюрпризы ✨</div>
+ <div class="heart">❤️</div>
+ <h1>Элина, это для тебя</h1>
+ <div class="subtitle">Выбери подарок, который тебе понравится ✨</div>
 </header>
-
-<nav>
-<button class="tab active" onclick="showPage('games',this)">🎮 Игры</button>
-<button class="tab" onclick="showPage('gifts',this)">🎁 Подарки</button>
-<button class="tab" onclick="showPage('profile',this)">👤 Профиль</button>
-</nav>
-
-<main class="container">
-<section id="gamesPage">
-<div class="panel">
-<h2>⭐ Твой баланс</h2>
-<div class="stats">
-<div class="stat">Звёзды<b id="starsView">0 ⭐</b></div>
-<div class="stat">Победы<b id="winsView">0</b></div>
-<div class="stat">Обмены<b id="buysView">0</b></div>
-</div>
-</div>
-<div class="panel">
-<h2>🎮 Мини-игры</h2>
-<p class="small">Играй сколько хочешь и получай звёзды за победы!</p>
-<div class="grid">
-<div class="game-card">
-<div class="emoji">🧠</div>
-<h3>Найди пару</h3>
-<p class="small">Найди одинаковые картинки.</p>
-<button onclick="startPairs()">Играть</button>
-</div>
-<div class="game-card">
-<div class="emoji">🎁</div>
-<h3>Угадай подарок</h3>
-<p class="small">Угадай спрятанный подарок.</p>
-<button onclick="startGuessGift()">Играть</button>
-</div>
-<div class="game-card">
-<div class="emoji">🍬</div>
-<h3>Три в ряд</h3>
-<p class="small">Собирай одинаковые конфетки.</p>
-<button onclick="startMatch()">Играть</button>
-</div>
-<div class="game-card">
-<div class="emoji">🔎</div>
-<h3>Найди предметы</h3>
-<p class="small">Найди все спрятанные вещи.</p>
-<button onclick="startObjects()">Играть</button>
-</div>
-</div>
-</div>
-</section>
-
-<section id="giftsPage" class="hidden">
-<div class="panel">
-<h2>🎁 Магазин подарков</h2>
-<p>Трать заработанные звёзды на подарки.</p>
-<p>Твой баланс: <b id="giftBalance">0 ⭐</b></p>
-<div id="selectedBox" class="panel hidden">
-<h3>Твой выбранный подарок 💜</h3>
-<div id="selectedText"></div>
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-<button onclick="copyChoice()">📋 Копировать</button>
-<button onclick="sendTelegram()">✈️ Telegram</button>
-<button onclick="editChoice()">Изменить</button>
-<button onclick="refundChoice()" style="background:#8d435f">Вернуть</button>
-</div>
-<p class="small">При изменении или возврате удерживается комиссия 25%.</p>
-</div>
-<div id="giftGrid" class="grid"></div>
-</div>
-</section>
-
-<section id="profilePage" class="hidden">
-<div class="panel" style="text-align:center">
-<div style="font-size:65px">💜</div>
-<h2>Элина</h2>
-<p class="subtitle">Твой профиль</p>
-<div class="stats">
-<div class="stat">Уровень<b id="levelView">1</b></div>
-<div class="stat">Звёзды<b id="profileStars">0 ⭐</b></div>
-<div class="stat">Победы<b id="profileWins">0</b></div>
-</div>
-<h3 style="margin-top:22px">🎁 Обмены</h3>
-<b id="profileBuys">0</b>
-</div>
-</section>
+<main>
+ <p class="intro">Здесь собраны маленькие сюрпризы специально для тебя.<br>Посмотри и выбери один 💜</p>
+ <section class="gifts" id="giftGrid"></section>
+ <p class="note">Когда выберешь подарок, подтверди свой выбор — и он сохранится 💌</p>
 </main>
+<footer>С теплом и заботой 💜</footer>
 
-<div id="gameModal" class="modal hidden">
-<div class="modal-content">
-<button style="float:right" onclick="closeGame()">✕</button>
-<div style="clear:both"></div>
-<h2 id="gameTitle">Игра</h2>
-<div id="gameArea"></div>
-</div>
+<div class="overlay hidden" id="confirmOverlay">
+ <div class="dialog">
+  <h2>Этот подарок? 🎁</h2>
+  <img id="confirmImg" src="" alt="">
+  <h3 id="confirmName"></h3>
+  <div class="price" id="confirmPrice"></div>
+  <p>Подтверди, если хочешь выбрать именно его.</p>
+  <div class="actions">
+   <button id="confirmButton" onclick="confirmChoice()">Да, выбираю 💜</button>
+   <button class="secondary" onclick="closeConfirm()">Назад</button>
+  </div>
+ </div>
 </div>
 
-<div id="newYearModal" class="modal hidden">
-<div class="modal-content">
-<div style="font-size:45px">🎄✨💜</div>
-<h2>С Новым годом, Элина!</h2>
-<img id="newYearImg" src="" alt="Подарок">
-<h3 id="newYearGift"></h3>
-<p>Пусть этот год принесёт тебе много радости, тёплых моментов и исполнения самых заветных желаний. Пусть рядом всегда будут люди, которые ценят и любят тебя. 💜 Этот маленький сюрприз — с большой теплотой для тебя!</p>
-<button onclick="document.getElementById('newYearModal').classList.add('hidden')">Спасибо 💜</button>
+<div class="overlay hidden" id="successOverlay">
+ <div class="dialog">
+  <div class="success-icon">💜✨</div>
+  <h2>Твой выбор сохранён!</h2>
+  <img id="successImg" src="" alt="">
+  <h3 id="successName"></h3>
+  <div class="price" id="successPrice"></div>
+  <p>Спасибо за выбор! Я уже увижу, какой подарок тебе понравился. С Новым годом! 🎄</p>
+  <div class="actions">
+   <button onclick="copyChoice()">📋 Скопировать выбор</button>
+   <button class="secondary" onclick="sendTelegram()">✈️ Отправить в Telegram</button>
+   <button class="secondary" onclick="document.getElementById('successOverlay').classList.add('hidden')">Закрыть</button>
+  </div>
+ </div>
 </div>
-</div>
-<div id="toast"></div>
 
 <script>
 const SUPABASE_URL="https://azxuofunhrncagnfmarc.supabase.co";
 const SUPABASE_KEY="sb_publishable_NPC90YaytN5riiuPWey0mw_9bZbyjdI";
 const gifts=[
-{name:"Мишка-ангел",price:50,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"},
-{name:"Колечко",price:15,img:"https://img.ggsel.net/5427874/original/250x250/9224675_imgwebp.webp"},
-{name:"Ракета",price:25,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258840&dc=645926400&w=576"},
-{name:"Сердце",price:25,img:"https://img.ggsel.net/5427641/original/250x250/9223892_imgwebp.webp"},
-{name:"Торт",price:50,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"},
-{name:"Букет",price:50,img:"https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"},
-{name:"Роза",price:50,img:"https://img.ggsel.net/5427760/original/250x250/9224881_imgwebp.webp"},
-{name:"Шампанское",price:100,img:"https://img.ggsel.net/5427851/original/250x250/517018-243016-1b40488059a0d93d7128d0a4dc7bb34a.webp"},
-{name:"Подарок",price:50,img:"https://img.ggsel.net/5427705/original/250x250/9224234_imgwebp.webp"}
+ {name:"Мишка-ангел",price:50,img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9-i2Y6bg5qJ-39ba6uh3PgH8POrmw0u79tI4iDEI9Ig&s"},
+ {name:"Колечко",price:15,img:"https://img.ggsel.net/5427874/original/250x250/9224675_imgwebp.webp"},
+ {name:"Ракета",price:25,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258840&dc=645926400&w=576"},
+ {name:"Сердце",price:25,img:"https://img.ggsel.net/5427641/original/250x250/9223892_imgwebp.webp"},
+ {name:"Торт",price:50,img:"https://digiseller2.mycdn.ink/imgwebp.ashx?idp=8258838&dc=645926400&w=576"},
+ {name:"Букет",price:50,img:"https://img.ggsel.net/5037984/original/250x250/ed3506d347533851515d7427c004893d.webp"},
+ {name:"Роза",price:50,img:"https://img.ggsel.net/5427760/original/250x250/9224881_imgwebp.webp"},
+ {name:"Шампанское",price:100,img:"https://img.ggsel.net/5427851/original/250x250/517018-243016-1b40488059a0d93d7128d0a4dc7bb34a.webp"},
+ {name:"Подарок",price:50,img:"https://img.ggsel.net/5427705/original/250x250/9224234_imgwebp.webp"}
 ];
-
-let stars=Number(localStorage.getItem("elina_stars"))||0;
-let wins=Number(localStorage.getItem("elina_game_wins"))||0;
-let boughtCount=Number(localStorage.getItem("elina_bought_count"))||0;
-let currentSelection=null;
-try{currentSelection=JSON.parse(localStorage.getItem("elina_current_selection"))}catch(e){}
-
-function saveProgress(){
-localStorage.setItem("elina_stars",stars);
-localStorage.setItem("elina_game_wins",wins);
-localStorage.setItem("elina_bought_count",boughtCount);
-updateUI();
-}
-function updateUI(){
-document.getElementById("starsView").textContent=stars+" ⭐";
-document.getElementById("giftBalance").textContent=stars+" ⭐";
-document.getElementById("winsView").textContent=wins;
-document.getElementById("buysView").textContent=boughtCount;
-document.getElementById("profileStars").textContent=stars+" ⭐";
-document.getElementById("profileWins").textContent=wins;
-document.getElementById("profileBuys").textContent=boughtCount;
-document.getElementById("levelView").textContent=Math.floor(wins/5)+1;
-renderSelection();
-renderGifts();
-}
-function toast(msg){
-const el=document.getElementById("toast");
-el.textContent=msg;el.style.display="block";
-setTimeout(()=>el.style.display="none",2500);
-}
-function showPage(page,btn){
-["games","gifts","profile"].forEach(x=>document.getElementById(x+"Page").classList.toggle("hidden",x!==page));
-document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-if(btn)btn.classList.add("active");
-}
-function awardStars(amount){
-const gained=Math.min(amount,100-stars);
-if(gained<=0){toast("У тебя уже максимум 100 ⭐");return}
-stars+=gained;wins++;saveProgress();
-toast("Победа! Ты получила "+gained+" ⭐");
-}
-function openGame(title,html){
-clearGameTimers();
-document.getElementById("gameTitle").textContent=title;
-document.getElementById("gameArea").innerHTML=html;
-document.getElementById("gameModal").classList.remove("hidden");
-}
-let gameTimers=[];
-function later(fn,ms){let t=setTimeout(fn,ms);gameTimers.push(t);return t}
-function every(fn,ms){let t=setInterval(fn,ms);gameTimers.push(t);return t}
-function clearGameTimers(){gameTimers.forEach(t=>{clearTimeout(t);clearInterval(t)});gameTimers=[]}
-function closeGame(){
-clearGameTimers();
-document.getElementById("gameModal").classList.add("hidden");
-}
-
-// ИГРА 1: НАЙДИ ПАРУ
-function startPairs(){
-let icons=["🐻","💜","🎁","🌹","🍰","💍"];
-let deck=[...icons,...icons].sort(()=>Math.random()-.5);
-let first=null,lock=false,found=0;
-openGame("🧠 Найди пару",'<p>Найди все 6 пар!</p><div class="game-board" id="pairBoard"></div><p id="pairStatus">Найдено: 0/6</p>');
-const board=document.getElementById("pairBoard");
-deck.forEach((v,i)=>{
-let b=document.createElement("button");b.className="pair-card";b.textContent="❔";
-b.onclick=()=>{
-if(lock||b.classList.contains("open")||b.dataset.done)return;
-b.textContent=v;b.classList.add("open");
-if(first===null){first={v,b};return}
-lock=true;
-if(first.v===v){
-b.dataset.done="1";first.b.dataset.done="1";found++;
-document.getElementById("pairStatus").textContent="Найдено: "+found+"/6";
-first=null;lock=false;
-if(found===6){later(()=>{awardStars(1+Math.floor(Math.random()*5));closeGame()},500)}
-}else{
-let old=first.b;first=null;
-later(()=>{b.textContent="❔";old.textContent="❔";b.classList.remove("open");old.classList.remove("open");lock=false},700);
-}
-};
-board.appendChild(b);
-});
-}
-
-// ИГРА 2: УГАДАЙ ПОДАРОК
-function startGuessGift(){
-const options=[["🐻","Мишка-ангел"],["💍","Колечко"],["🚀","Ракета"],["❤️","Сердце"],["🎂","Торт"],["💐","Букет"],["🌹","Роза"],["🥂","Шампанское"],["🎁","Подарок"]];
-let answer=options[Math.floor(Math.random()*options.length)];
-let choices=[...options].sort(()=>Math.random()-.5);
-openGame("🎁 Угадай подарок",'<p>Что спрятано под вопросом?</p><div style="font-size:85px;margin:20px">❔</div><div id="guessChoices" class="grid"></div>');
-const box=document.getElementById("guessChoices");
-choices.forEach(item=>{
-let b=document.createElement("button");b.textContent=item[0]+" "+item[1];
-b.onclick=()=>{
-if(item[1]===answer[1]){
-document.getElementById("gameArea").innerHTML='<div style="font-size:70px">'+answer[0]+'</div><h3>Правильно! 🎉</h3>';
-later(()=>{awardStars(1+Math.floor(Math.random()*5));closeGame()},900);
-}else{b.disabled=true;b.textContent="❌ "+item[1]}
-};
-box.appendChild(b);
-});
-}
-
-// ИГРА 3: ПОЛНОЦЕННАЯ ТРИ В РЯД 8×8
-const MATCH_SIZE=8;
-const candyTypes=["🍬","🍭","🍓","🍇","🍒","🍋","🍉"];
-let matchBoard=[],matchSelected=null,matchMoves=30,matchScore=0,matchBusy=false,matchFinished=false;
-const matchTarget=600;
-function randomCandy(){return Math.floor(Math.random()*candyTypes.length)}
-function createMatchBoard(){
- matchBoard=Array.from({length:64},randomCandy);
- while(findMatches().length) findMatches().forEach(i=>matchBoard[i]=randomCandy());
-}
-function startMatch(){
- createMatchBoard();matchSelected=null;matchMoves=30;matchScore=0;matchBusy=false;matchFinished=false;
- openGame("🍬 Три в ряд",
- '<p>Меняй местами соседние конфеты и собирай линии из 3 и более!</p>'+
- '<div class="match-info"><span>🎯 Цель: <b>'+matchTarget+'</b></span><span>⭐ Очки: <b id="matchScore">0</b></span><span>👣 Ходы: <b id="matchMoves">30</b></span></div>'+
- '<div class="game-progress"><div id="matchProgress"></div></div><div id="matchBoard"></div><p id="matchHint">Выбери конфету, затем соседнюю.</p>');
- drawMatch();
-}
-function drawMatch(){
- const board=document.getElementById("matchBoard");if(!board)return;
- board.innerHTML="";
- matchBoard.forEach((v,i)=>{
-  const b=document.createElement("button");b.className="candy";b.textContent=candyTypes[v];
-  if(matchSelected===i)b.classList.add("selected");
-  b.setAttribute("aria-label","Конфета "+candyTypes[v]);b.onclick=()=>selectCandy(i);board.appendChild(b);
- });
- const score=document.getElementById("matchScore"),moves=document.getElementById("matchMoves"),progress=document.getElementById("matchProgress");
- if(score)score.textContent=matchScore;if(moves)moves.textContent=matchMoves;
- if(progress)progress.style.width=Math.min(100,matchScore/matchTarget*100)+"%";
-}
-function findMatches(){
- const found=new Set();
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const i=r*8+c;if(matchBoard[i]===null||matchBoard[i]===undefined)continue;
-  if(c<=5&&matchBoard[i]===matchBoard[i+1]&&matchBoard[i]===matchBoard[i+2]){
-   let k=c;while(k<8&&matchBoard[r*8+k]===matchBoard[i]){found.add(r*8+k);k++;}
-  }
-  if(r<=5&&matchBoard[i]===matchBoard[i+8]&&matchBoard[i]===matchBoard[i+16]){
-   let k=r;while(k<8&&matchBoard[k*8+c]===matchBoard[i]){found.add(k*8+c);k++;}
-  }
- }
- return [...found];
-}
-function selectCandy(i){
- if(matchBusy||matchFinished||matchMoves<=0)return;
- if(matchSelected===null){matchSelected=i;drawMatch();return;}
- const a=matchSelected,b=i;matchSelected=null;
- if(a===b){drawMatch();return;}
- const adjacent=Math.abs(Math.floor(a/8)-Math.floor(b/8))+Math.abs(a%8-b%8)===1;
- if(!adjacent){matchSelected=b;drawMatch();return;}
- [matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];
- if(!findMatches().length){
-  [matchBoard[a],matchBoard[b]]=[matchBoard[b],matchBoard[a]];drawMatch();
-  const hint=document.getElementById("matchHint");if(hint)hint.textContent="Комбинация не получилась — попробуй другой ход.";
-  return;
- }
- matchMoves--;matchBusy=true;drawMatch();resolveMatch();
-}
-function resolveMatch(){
- const matches=findMatches();
- if(matches.length){
-  const buttons=document.querySelectorAll("#matchBoard button");
-  matches.forEach(i=>{matchBoard[i]=null;if(buttons[i])buttons[i].classList.add("matched");});
-  matchScore+=matches.length*10;
-  const score=document.getElementById("matchScore");if(score)score.textContent=matchScore;
-  later(()=>{
-   // Гравитация: конфеты падают вниз, сверху появляются новые.
-   for(let c=0;c<8;c++){
-    const column=[];
-    for(let r=7;r>=0;r--){const v=matchBoard[r*8+c];if(v!==null)column.push(v);}
-    while(column.length<8)column.push(randomCandy());
-    for(let r=7;r>=0;r--)matchBoard[r*8+c]=column[7-r];
-   }
-   drawMatch();later(resolveMatch,180);
-  },280);
-  return;
- }
- matchBusy=false;drawMatch();
- if(matchScore>=matchTarget){
-  matchFinished=true;
-  document.getElementById("gameArea").innerHTML='<div style="font-size:65px">🍬🎉💜</div><h2>Победа!</h2><p>Ты набрала '+matchScore+' очков!</p><button onclick="startMatch()">Сыграть ещё раз</button>';
-  awardStars(1+Math.floor(Math.random()*5));return;
- }
- if(matchMoves<=0){
-  matchFinished=true;
-  document.getElementById("gameArea").innerHTML='<div style="font-size:55px">🍭</div><h3>Ходы закончились</h3><p>Результат: '+matchScore+' из '+matchTarget+'.</p><button onclick="startMatch()">Попробовать снова</button>';return;
- }
- const hint=document.getElementById("matchHint");if(hint)hint.textContent="Отлично! Комбинация собрана. Продолжай!";
-}
-
-// ИГРА 4: ПОИСК ПРЕДМЕТОВ В АНИМИРОВАННОЙ КОМНАТЕ
-const roomObjects=[
- ["🧸","Мишка"],["🌹","Роза"],["💍","Кольцо"],["🎀","Бант"],["🍰","Торт"],
- ["🎁","Подарок"],["💎","Алмаз"],["🦋","Бабочка"],["🍓","Клубника"],["⭐","Звезда"],
- ["👑","Корона"],["💜","Сердце"],["🍒","Вишня"],["🎈","Шарик"],["🌸","Цветок"],
- ["🐻","Игрушка"],["🕯️","Свеча"],["📚","Книга"],["🪞","Зеркало"],["🧁","Кекс"]
-];
-const roomDecor=["🪟","🛋️","🪴","🖼️","🧺","🪑","🧸","🪞","🕰️","🪄"];
-let objectFound=[],objectTargets=[],objectTime=75,objectEnded=false;
-function startObjects(){
- objectFound=[];objectEnded=false;objectTime=75;
- const shuffled=[...roomObjects].sort(()=>Math.random()-.5);
- objectTargets=shuffled.slice(0,6);
- openGame("🔎 Найди предметы",
- '<p>Исследуй уютную комнату Элины. Найди все 6 спрятанных предметов!</p>'+
- '<div class="match-info"><span id="objectCount">0 / 6 найдено</span><span>⏱ Осталось: <b id="objectTimer">75</b> сек.</span></div>'+
- '<div class="game-progress"><div id="objectProgress"></div></div>'+
- '<p>Ищи вот это:</p><div id="objectTargets"></div>'+
- '<div class="search-room"><div class="search-room-title">🏠 УЮТНАЯ КОМНАТА ЭЛИНЫ ✨</div><div class="search-scene" id="objectScene"></div></div>'+
- '<p id="objectHint" class="small">Нажимай на предметы в комнате. Будь внимательна!</p>');
- const targets=document.getElementById("objectTargets");
- objectTargets.forEach(([emoji,name])=>{
-  const el=document.createElement("span");el.className="search-target";el.id="target_"+name;el.textContent=emoji+" "+name;targets.appendChild(el);
- });
- const scene=document.getElementById("objectScene");
- shuffled.forEach(([emoji,name],index)=>{
-  const b=document.createElement("button");b.className="search-object";
-  const places=["на полке","у окна","на столике","в углу","на комоде","у дивана","возле цветов","на ковре","у зеркала","в корзине","на стене","рядом с книгами","на кресле","у подарков","на тумбе","возле лампы","на подоконнике","у шкафа","на пуфике","на столе"];
-  const icon=document.createElement("span");icon.textContent=emoji;
-  const label=document.createElement("small");label.textContent=places[index];
-  b.append(icon,label);
-  b.onclick=()=>{
-   if(objectEnded||b.classList.contains("found"))return;
-   const target=objectTargets.find(x=>x[1]===name);
-   if(!target){
-    b.classList.remove("wrong");void b.offsetWidth;b.classList.add("wrong");
-    const hint=document.getElementById("objectHint");if(hint)hint.textContent="Не этот предмет. Осмотри комнату ещё!";
-    return;
-   }
-   objectFound.push(name);b.classList.add("found");
-   const targetEl=document.getElementById("target_"+name);if(targetEl)targetEl.classList.add("done");
-   document.getElementById("objectCount").textContent=objectFound.length+" / 6 найдено";
-   document.getElementById("objectProgress").style.width=(objectFound.length/6*100)+"%";
-   document.getElementById("objectHint").textContent="Нашла "+name+"! ✨ Так держать!";
-   if(objectFound.length===6)finishObjects(true);
-  };
-  scene.appendChild(b);
- });
- every(()=>{
-  if(objectEnded)return;
-  objectTime--;
-  const timer=document.getElementById("objectTimer");if(timer)timer.textContent=objectTime;
-  if(objectTime<=0)finishObjects(false);
- },1000);
-}
-function finishObjects(won){
- if(objectEnded)return;objectEnded=true;clearGameTimers();
- if(won){
-  document.getElementById("gameArea").innerHTML='<div style="font-size:72px;animation:candyAppear .5s">🔎🎉💜</div><h2>Всё найдено!</h2><p>Ты настоящий мастер поиска!</p><button onclick="startObjects()">Играть ещё</button>';
-  awardStars(1+Math.floor(Math.random()*5));
- }else{
-  document.getElementById("gameArea").innerHTML='<div style="font-size:65px">⏰</div><h2>Время вышло!</h2><p>Ты нашла '+objectFound.length+' из 6 предметов.</p><button onclick="startObjects()">Попробовать снова</button>';
- }
-}
-
-// ПОКУПКА ПОДАРКОВ
+let selectedGift=null;
+let savedGift=null;
 function renderGifts(){
-const grid=document.getElementById("giftGrid");
-if(!grid)return;
-grid.innerHTML="";
-gifts.forEach(g=>{
-let card=document.createElement("div");card.className="gift";
-let img=document.createElement("img");img.src=g.img;img.alt=g.name;
-let h=document.createElement("h3");h.textContent=g.name;
-let price=document.createElement("div");price.className="price";price.textContent=g.price+" ⭐";
-let btn=document.createElement("button");btn.textContent=currentSelection?"Уже выбран подарок":"Обменять";
-btn.disabled=!!currentSelection||stars<g.price;
-btn.onclick=()=>buyGift(g);
-card.append(img,h,price,btn);grid.appendChild(card);
-});
+ const grid=document.getElementById("giftGrid");
+ gifts.forEach(g=>{
+  const card=document.createElement("article");card.className="card";
+  const img=document.createElement("img");img.src=g.img;img.alt=g.name;img.loading="lazy";
+  const title=document.createElement("h3");title.textContent=g.name;
+  const price=document.createElement("div");price.className="price";price.textContent=g.price+" ⭐";
+  const btn=document.createElement("button");btn.textContent="Выбрать";
+  btn.onclick=()=>openConfirm(g);
+  card.append(img,title,price,btn);grid.appendChild(card);
+ });
 }
-function renderSelection(){
-const box=document.getElementById("selectedBox");
-if(!box)return;
-if(!currentSelection){box.classList.add("hidden");document.getElementById("selectedText").textContent="";return}
-box.classList.remove("hidden");
-document.getElementById("selectedText").innerHTML="";
-let img=document.createElement("img");img.src=currentSelection.img;img.style.cssText="width:100px;height:100px;object-fit:contain";
-let p=document.createElement("p");p.textContent=currentSelection.name+" — "+currentSelection.price+" ⭐";
-document.getElementById("selectedText").append(img,p);
+function openConfirm(g){
+ selectedGift=g;
+ document.getElementById("confirmImg").src=g.img;
+ document.getElementById("confirmImg").alt=g.name;
+ document.getElementById("confirmName").textContent=g.name;
+ document.getElementById("confirmPrice").textContent=g.price+" ⭐";
+ document.getElementById("confirmOverlay").classList.remove("hidden");
 }
-async function saveToSupabase(name,price){
-const response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
-method:"POST",
-headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Prefer":"return=minimal"},
-body:JSON.stringify({gift_name:name,price:price})
-});
-if(!response.ok)throw new Error(await response.text());
+function closeConfirm(){
+ document.getElementById("confirmOverlay").classList.add("hidden");
+ selectedGift=null;
 }
-async function buyGift(g){
-if(currentSelection)return toast("Сначала верни или измени текущий выбор.");
-if(stars<g.price)return toast("Не хватает звёзд!");
-if(!confirm("Обменять "+g.price+" ⭐ на подарок «"+g.name+"»?"))return;
-try{
-await saveToSupabase(g.name,g.price);
-stars-=g.price;boughtCount++;
-currentSelection={...g};
-localStorage.setItem("elina_current_selection",JSON.stringify(currentSelection));
-saveProgress();
-showNewYearMessage(g);
-}catch(e){alert("Не удалось сохранить выбор. Звёзды не списаны. Проверь интернет и Supabase.");console.error(e)}
+async function confirmChoice(){
+ if(!selectedGift)return;
+ const btn=document.getElementById("confirmButton");
+ btn.disabled=true;btn.textContent="Сохраняю...";
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Prefer":"return=minimal"},
+   body:JSON.stringify({gift_name:selectedGift.name,price:selectedGift.price})
+  });
+  if(!response.ok)throw new Error(await response.text());
+  savedGift={...selectedGift};
+  document.getElementById("confirmOverlay").classList.add("hidden");
+  document.getElementById("successImg").src=savedGift.img;
+  document.getElementById("successImg").alt=savedGift.name;
+  document.getElementById("successName").textContent=savedGift.name;
+  document.getElementById("successPrice").textContent=savedGift.price+" ⭐";
+  document.getElementById("successOverlay").classList.remove("hidden");
+ }catch(error){
+  alert("Не получилось сохранить выбор. Проверь интернет и попробуй ещё раз.");
+  console.error(error);
+ }finally{
+  btn.disabled=false;btn.textContent="Да, выбираю 💜";
+ }
 }
-function showNewYearMessage(g){
-document.getElementById("newYearImg").src=g.img;
-document.getElementById("newYearGift").textContent=g.name+" — "+g.price+" ⭐";
-document.getElementById("newYearModal").classList.remove("hidden");
+function choiceText(){
+ return "🎁 Выбор Элины\nПодарок: "+savedGift.name+"\nСтоимость: "+savedGift.price+" ⭐";
 }
 function copyChoice(){
-if(!currentSelection)return;
-let text="🎁 Выбор Элины\nПодарок: "+currentSelection.name+"\nСтоимость: "+currentSelection.price+" ⭐";
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(()=>toast("Скопировано!")).catch(()=>fallbackCopy(text));
-}else fallbackCopy(text);
+ if(!savedGift)return;
+ const text=choiceText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(()=>alert("Выбор скопирован!")).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
 }
 function fallbackCopy(text){
-let t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Скопировано!");
+ const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();
+ document.execCommand("copy");area.remove();alert("Выбор скопирован!");
 }
 function sendTelegram(){
-if(!currentSelection)return;
-let text="🎁 Выбор Элины\nПодарок: "+currentSelection.name+"\nСтоимость: "+currentSelection.price+" ⭐";
-window.open("https://t.me/PAVEL_DuROv014?text="+encodeURIComponent(text),"_blank");
+ if(!savedGift)return;
+ window.open("https://t.me/PAVEL_DuROv014?text="+encodeURIComponent(choiceText()),"_blank");
 }
-async function editChoice(){
-if(!currentSelection)return;
-let g=currentSelection;
-if(!confirm("Изменить подарок? Комиссия составит 25% ("+Math.ceil(g.price*.25)+" ⭐). Вернётся "+(g.price-Math.ceil(g.price*.25))+" ⭐."))return;
-let fee=Math.ceil(g.price*.25),refund=g.price-fee;
-try{
-await saveToSupabase("ИЗМЕНЕНИЕ: "+g.name,-refund);
-stars=Math.min(100,stars+refund);
-currentSelection=null;
-localStorage.removeItem("elina_current_selection");
-saveProgress();toast("Выбор отменён. Возвращено "+refund+" ⭐");
-}catch(e){alert("Не удалось записать операцию возврата. Изменения не выполнены.")}
-}
-async function refundChoice(){
-if(!currentSelection)return;
-let g=currentSelection;
-let fee=Math.ceil(g.price*.25),refund=g.price-fee;
-if(!confirm("Вернуть подарок «"+g.name+"»?\nКомиссия: "+fee+" ⭐\nВернётся: "+refund+" ⭐"))return;
-try{
-await saveToSupabase("ВОЗВРАТ: "+g.name,-refund);
-stars=Math.min(100,stars+refund);
-currentSelection=null;
-localStorage.removeItem("elina_current_selection");
-saveProgress();toast("Возвращено "+refund+" ⭐");
-}catch(e){alert("Не удалось записать возврат. Изменения не выполнены.")}
-}
-updateUI();
+renderGifts();
 </script>
 </body>
 </html>
-
