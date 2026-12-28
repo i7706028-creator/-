@@ -3,113 +3,134 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d28">
 <title>Для Элины 💜</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;padding:20px 14px 80px;color:white;font-family:Arial,sans-serif;min-height:100vh;background:radial-gradient(circle at 50% 0%,#63327c,transparent 45%),linear-gradient(145deg,#10091b,#241132,#10091b)}
-.container{max-width:950px;margin:auto}
-header{text-align:center;padding:20px 0}
-header h1{font-size:clamp(30px,6vw,48px);margin:5px;background:linear-gradient(90deg,#fff,#e9aaff);-webkit-background-clip:text;color:transparent}
-header p,.small{color:#d8bce5}
-button{border:0;border-radius:13px;padding:12px 18px;color:white;font-weight:bold;background:linear-gradient(135deg,#873eb4,#c45ddd);cursor:pointer;font-size:15px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.panel{background:#ffffff0d;border:1px solid #ffffff20;border-radius:21px;padding:19px;margin:17px 0;backdrop-filter:blur(12px)}
-.profile-button{display:block;margin:0 auto 15px}
+body{margin:0;min-height:100vh;padding:20px 15px 70px;color:#fff8ff;font-family:Manrope,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#713d8b,transparent 42%),radial-gradient(circle at 0 45%,#3b1b50,transparent 35%),linear-gradient(145deg,#10091c,#1b1028 55%,#10091c)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:45px 45px}
+.container{position:relative;max-width:980px;margin:auto}
+header{text-align:center;padding:24px 0 18px}
+.eyebrow{display:inline-block;padding:7px 13px;border:1px solid #ffffff25;border-radius:30px;background:#ffffff0d;color:#f5d6ff;font-size:12px;letter-spacing:.08em}
+header h1{font-size:clamp(34px,7vw,58px);line-height:1.08;margin:17px 0 10px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff,#f3c3ff 55%,#d4a3ff);-webkit-background-clip:text;color:transparent}
+header p{color:#e0cce9;font-size:14px}
+button{border:0;border-radius:14px;padding:12px 17px;color:white;font:700 14px Manrope,Arial;background:linear-gradient(135deg,#9555c6,#d16fc5);cursor:pointer;box-shadow:0 7px 20px #a84ac533;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.09)}
+button:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.profile-button{margin-top:10px;background:#ffffff12;border:1px solid #ffffff30;box-shadow:none}
+.panel{margin:17px 0;padding:22px;border:1px solid #ffffff20;border-radius:24px;background:linear-gradient(145deg,#ffffff10,#ffffff06);box-shadow:0 18px 55px #0002;backdrop-filter:blur(16px)}
+.section-heading{text-align:center;margin:0 0 7px;font-size:22px}
+.small{color:#d0badb;font-size:13px;line-height:1.65}
+.center{text-align:center}
 .balance{text-align:center}
-.balance-number{font-size:38px;color:#edb3ff;font-weight:bold;margin:10px}
-.progress-bg{height:11px;background:#ffffff20;border-radius:20px;overflow:hidden}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#a64de0,#ff9eea)}
-.small{font-size:13px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
-.gift{background:#ffffff0b;border:1px solid #ffffff20;border-radius:19px;padding:14px;text-align:center;transition:.2s}
-.gift:hover{transform:translateY(-4px);border-color:#d18aff;box-shadow:0 10px 28px #d18aff22}
-.gift img{width:100%;height:155px;object-fit:contain;border-radius:12px;background:#ffffff08}
-.gift h3{margin:12px 0 7px}
-.price{color:#edb3ff;font-weight:bold;margin:10px}
+.balance-number{font-size:clamp(38px,8vw,52px);font-weight:800;color:#f5c1ff;margin:8px 0}
+.progress-bg{height:10px;max-width:490px;margin:17px auto 10px;background:#ffffff17;border-radius:20px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#a66bfa,#f3a5dc);border-radius:20px;transition:width .35s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.game-card,.gift{border:1px solid #ffffff1b;border-radius:20px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);padding:17px;text-align:center;transition:.2s}
+.game-card:hover,.gift:hover{border-color:#d89bf0aa;transform:translateY(-3px)}
+.game-icon{font-size:43px}
+.game-card h3,.gift h3{margin:8px 0 4px;font-size:17px}
+.game-card .small{min-height:42px}
+.game-card button{width:100%}
+.gift{padding:13px}
+.gift img{display:block;width:100%;height:160px;object-fit:contain;border-radius:14px;background:#ffffff08}
+.gift h3{margin:12px 0 4px}
+.price{font-weight:800;color:#f2b9ff;margin:8px 0 12px}
 .gift button{width:100%}
-footer{text-align:center;color:#c9afd5;margin:30px 0}
-.overlay{display:none;position:fixed;inset:0;z-index:30;background:#08040dcc;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px}
-.overlay.open{display:flex}
-.modal{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#28143c,#48215e);border:1px solid #bd75df88;border-radius:24px;padding:22px;box-shadow:0 15px 60px #0009}
-.close-row{display:flex;justify-content:space-between;align-items:center}
-.close{background:#ffffff18;padding:8px 13px}
-.avatar{width:85px;height:85px;border-radius:50%;display:grid;place-items:center;margin:15px auto;font-size:38px;background:linear-gradient(135deg,#a34bd0,#f0a2e8);border:3px solid #f3c9ff}
-.profile-name{text-align:center;font-size:24px;font-weight:bold}
-.profile-level{background:linear-gradient(135deg,#ffffff12,#e7a5ff12);border:1px solid #ffffff20;border-radius:16px;padding:14px;margin:16px 0}
-.level-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.level-top strong{font-size:23px;color:#f0b5ff}
-.level-track{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden}
+footer{text-align:center;color:#cbb3d7;margin:30px 0 10px;font-size:12px}
+.overlay{display:none;position:fixed;inset:0;z-index:30;background:#08040dd9;backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.overlay.open{display:flex;animation:fadeIn .2s ease}
+.modal{position:relative;width:100%;max-width:450px;max-height:92vh;overflow:auto;background:linear-gradient(145deg,#2c1940,#432354 58%,#281638);border:1px solid #e6b2ff55;border-radius:27px;padding:22px;box-shadow:0 25px 90px #0009}
+.close-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.close{background:#ffffff16;border:1px solid #ffffff20;box-shadow:none;padding:8px 12px}
+.avatar{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;margin:18px auto 10px;font-size:37px;background:linear-gradient(135deg,#a34bd0,#f0a2e8);border:3px solid #f3c9ff;box-shadow:0 0 30px #d98aff55}
+.profile-name{text-align:center;font-size:24px;font-weight:800}
+.profile-level{background:#ffffff0d;border:1px solid #ffffff20;border-radius:17px;padding:14px;margin:17px 0}
+.level-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
+.level-top strong{font-size:22px;color:#f0b5ff}
+.level-track{height:8px;background:#ffffff20;border-radius:20px;overflow:hidden}
 .level-track>div{height:100%;width:0;background:linear-gradient(90deg,#a64de0,#ff9eea);border-radius:20px;transition:width .3s}
 .profile-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.profile-stat{background:#ffffff0d;padding:13px;border-radius:13px;margin:0;display:flex;flex-direction:column;gap:5px;min-height:88px}
+.profile-stat{background:#ffffff0d;border:1px solid #ffffff12;padding:13px;border-radius:15px;display:flex;flex-direction:column;gap:5px;min-height:83px}
 .profile-stat span{font-size:19px}
-.profile-stat strong{font-size:18px;color:#f0b5ff;overflow-wrap:anywhere}
+.profile-stat strong{font-size:18px;color:#f0b5ff}
 .profile-stat small{font-size:11px;color:#d8bce5}
-.profile-note{margin-top:14px;padding:12px;border-radius:13px;text-align:center;background:#ffffff0d;color:#e8c9f3;font-size:12px}
-.newyear-card{position:relative;overflow:hidden;text-align:center;padding:12px 4px 4px}
-.newyear-card .ny-icon{font-size:54px;display:block;margin:4px 0 10px;animation:winBounce .8s ease-in-out infinite alternate}
-.newyear-card h2{color:#ffd8ff;margin:8px 0}
-.newyear-card p{color:#ead5f2;line-height:1.6}
-.newyear-gift{display:inline-block;margin:8px auto;padding:10px 16px;border-radius:14px;background:#ffffff14;border:1px solid #f0b5ff55;color:#fff;font-weight:bold}
+.profile-note{margin-top:13px;padding:12px;border-radius:14px;text-align:center;background:#ffffff0d;color:#e8c9f3;font-size:12px;line-height:1.5}
 .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
-.memory-card{height:68px;font-size:25px;padding:0;background:linear-gradient(135deg,#5b2a77,#a64dcc)}
-.guess-silhouette{font-size:86px;text-align:center;filter:brightness(0);margin:15px}
-.game-options{display:grid;gap:8px}
+.memory-card{height:70px;font-size:25px;padding:0;background:linear-gradient(135deg,#633581,#a64dcc);box-shadow:none}
+.guess-silhouette{font-size:90px;text-align:center;filter:brightness(0);margin:18px}
+.game-options{display:grid;gap:9px}
 .game-options button{width:100%}
 .game-message{text-align:center;min-height:25px;color:#f4c8ff;margin:10px 0}
-.win-screen{position:relative;overflow:hidden;text-align:center;padding:18px 10px;animation:winPop .42s cubic-bezier(.2,.8,.2,1)}
-.win-icon{font-size:58px;display:block;animation:winBounce .8s ease-in-out infinite alternate}
-.win-reward{display:inline-block;margin:10px auto;padding:9px 16px;border-radius:30px;background:#ffffff17;border:1px solid #f0b5ff66;color:#ffd8ff;font-size:19px;font-weight:bold;animation:glow 1.5s ease-in-out infinite alternate}
-.sparkle{position:absolute;pointer-events:none;animation:floatSpark 1.6s ease-out forwards;font-size:19px}
-@keyframes winPop{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes winBounce{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-8px) rotate(7deg)}}
-@keyframes glow{from{box-shadow:0 0 5px #d98aff22}to{box-shadow:0 0 22px #d98aff77}}
-@keyframes floatSpark{from{opacity:0;transform:translateY(15px) scale(.5)}25%{opacity:1}to{opacity:0;transform:translateY(-65px) scale(1.25)}}
+.win-screen{text-align:center;padding:18px 8px;animation:pop .4s ease}
+.win-icon{font-size:60px;display:block;animation:bounce .8s ease-in-out infinite alternate}
+.win-reward{display:inline-block;margin:12px auto;padding:10px 19px;border-radius:30px;background:#ffffff17;border:1px solid #f0b5ff66;color:#ffd8ff;font-size:20px;font-weight:800}
+.win-screen button{width:100%;margin-top:9px}
+.newyear-modal{max-width:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#75418b,transparent 50%),linear-gradient(145deg,#29153e,#4a245b 65%,#261638)}
+.ny-top{text-align:center;padding:12px 0 3px}
+.ny-top .confetti{font-size:35px;letter-spacing:8px}
+.ny-top h2{font-size:clamp(25px,6vw,34px);line-height:1.15;margin:10px 0 7px;background:linear-gradient(90deg,#fff,#ffd4f7);-webkit-background-clip:text;color:transparent}
+.ny-top p{color:#ead5f2;font-size:13px}
+.chosen-gift{margin:18px auto 14px;padding:16px 14px 14px;max-width:330px;border-radius:22px;border:1px solid #f5c8ff55;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:inset 0 1px #ffffff20,0 12px 35px #16091e55;text-align:center}
+.chosen-gift img{display:block;width:100%;height:205px;object-fit:contain;filter:drop-shadow(0 10px 17px #10051c66);animation:giftAppear .55s cubic-bezier(.2,.8,.2,1)}
+.chosen-label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#e8c6f5}
+.chosen-gift h3{font-size:22px;margin:8px 0 5px}
+.chosen-price{color:#f4c2ff;font-weight:800;font-size:13px}
+.ny-message{text-align:center;color:#f0dff5;font-size:13px;line-height:1.7;margin:12px 7px 17px}
+.ny-close{width:100%;padding:14px;background:linear-gradient(100deg,#b45acb,#e78acb);font-size:15px}
+.sparkle{position:absolute;pointer-events:none;animation:floatSpark 1.7s ease-out forwards;font-size:20px;z-index:3}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes bounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg)}}
+@keyframes giftAppear{from{opacity:0;transform:scale(.72) translateY(15px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes floatSpark{from{opacity:0;transform:translateY(15px) scale(.5)}25%{opacity:1}to{opacity:0;transform:translateY(-75px) scale(1.3)}}
+@media(max-width:480px){body{padding:12px 11px 55px}.panel{padding:17px;border-radius:20px}.modal{padding:18px}.gift img{height:140px}.memory-card{height:61px}}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
+<div class="eyebrow">✦ маленькое чудо ✦</div>
 <h1>Подарок для Элины 💜</h1>
 <p>Маленькое новогоднее чудо, сделанное с любовью ✨</p>
 <button class="profile-button" onclick="openProfile()">👤 Мой профиль</button>
 </header>
 
 <section class="panel balance">
-<h2>Твои звёзды ⭐</h2>
+<h2 class="section-heading">Твои звёзды ⭐</h2>
 <div class="balance-number" id="stars">0 ⭐</div>
-<p class="small">Играй в мини-игры и получай звёзды. Максимум — 100 ⭐.</p>
+<p class="small center">Играй в мини-игры и собирай звёзды. Максимум — 100 ⭐.</p>
 <div class="progress-bg"><div class="progress" id="progress"></div></div>
-<p id="balanceHint" class="small">Собирай звёзды в играх, чтобы обменивать их на подарки 💗</p>
+<p id="balanceHint" class="small center">Обменивай звёзды на подарки 💗</p>
 </section>
 
 <section class="panel">
-<h2 style="text-align:center">🎮 Мини-игры</h2>
-<p class="small" style="text-align:center">Играй сколько угодно раз и собирай звёзды! 💜</p>
+<h2 class="section-heading">🎮 Мини-игры</h2>
+<p class="small center">Играй сколько угодно раз — никаких ежедневных ограничений 💜</p>
 <div class="grid">
-<article class="gift">
-<div style="font-size:48px">🧠</div>
-<h3>Найди пару</h3>
+<article class="game-card">
+<div class="game-icon">🧠</div><h3>Найди пару</h3>
 <p class="small">Открой одинаковые карточки · +1 ⭐</p>
 <button onclick="openGame('memory')">Играть</button>
 </article>
-<article class="gift">
-<div style="font-size:48px">🎁</div>
-<h3>Угадай подарок</h3>
+<article class="game-card">
+<div class="game-icon">🎁</div><h3>Угадай подарок</h3>
 <p class="small">Узнай подарок по силуэту · +1 ⭐</p>
 <button onclick="openGame('guess')">Играть</button>
 </article>
 </div>
-<p id="gameStatus" class="small" style="text-align:center;margin-top:12px">Игры доступны без ограничений ✨</p>
+<p id="gameStatus" class="small center" style="margin-top:13px">Игры доступны без ограничений ✨</p>
 </section>
 
 <section class="panel">
-<h2 style="text-align:center">🎁 Подарки для тебя</h2>
-<p class="small" style="text-align:center">Выбирай подарок и обменивай на него звёзды 💗</p>
+<h2 class="section-heading">🎁 Подарки для тебя</h2>
+<p class="small center">Выбирай подарок и обменивай на него звёзды 💗</p>
 <div class="grid" id="giftGrid"></div>
 </section>
-<footer>С Новым годом, Элина! Пусть сбываются желания 💜</footer>
+<footer>С теплом и заботой для Элины 💜</footer>
 </div>
 
 <div class="overlay" id="profileOverlay" onclick="overlayClick(event)">
@@ -117,7 +138,7 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
 <div class="close-row"><strong>👤 Твой профиль</strong><button class="close" onclick="closeProfile()">✕</button></div>
 <div class="avatar">💜</div>
 <div class="profile-name">Элина</div>
-<p class="small" style="text-align:center">Твой маленький уголок ✨</p>
+<p class="small center">Твой маленький уголок ✨</p>
 <div class="profile-level">
 <div class="level-top"><span>✨ Уровень профиля</span><strong id="profileLevel">1</strong></div>
 <div class="level-track"><div id="levelProgress"></div></div>
@@ -141,10 +162,10 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
 </div>
 
 <div class="overlay" id="newYearOverlay" onclick="newYearOverlayClick(event)">
-<div class="modal" style="max-width:440px">
-<div class="close-row"><strong>💌 Новогоднее послание</strong><button class="close" onclick="closeNewYearMessage()">✕</button></div>
-<div id="newYearMessageContent" class="newyear-card"></div>
-<button style="width:100%;margin-top:14px" onclick="closeNewYearMessage()">Спасибо 💜</button>
+<div class="modal newyear-modal">
+<div class="close-row"><span class="small">💌 Особенный сюрприз</span><button class="close" onclick="closeNewYearMessage()">✕</button></div>
+<div id="newYearMessageContent"></div>
+<button class="ny-close" onclick="closeNewYearMessage()">Спасибо 💜</button>
 </div>
 </div>
 
@@ -167,8 +188,7 @@ const gifts=[
 let stars=Math.min(100,Math.max(0,Number(localStorage.getItem("elina_stars")||0)));
 let boughtCount=Math.max(0,Number(localStorage.getItem("elina_bought_count")||0));
 let wins=Math.max(0,Number(localStorage.getItem("elina_game_wins")||0));
-let memoryState=null;
-let guessAnswer="";
+let memoryState=null,guessAnswer="",currentGame="";
 
 function saveProgress(){
 localStorage.setItem("elina_stars",stars);
@@ -176,7 +196,6 @@ localStorage.setItem("elina_bought_count",boughtCount);
 localStorage.setItem("elina_game_wins",wins);
 updateBalance();
 }
-
 function updateBalance(){
 document.getElementById("stars").textContent=stars+" ⭐";
 document.getElementById("progress").style.width=stars+"%";
@@ -190,64 +209,60 @@ document.getElementById("levelProgress").style.width=(level>=10?100:(wins%3)/3*1
 document.getElementById("levelHint").textContent=level>=10?"Максимальный уровень достигнут! 💜":`До уровня ${level+1}: ${3-(wins%3)} победы`;
 renderGifts();
 }
-
-function showNewYearMessage(giftName){
-document.getElementById("newYearMessageContent").innerHTML=`
-<span class="ny-icon">🎁</span>
-<h2>Твой подарок выбран!</h2>
-<div class="newyear-gift">${giftName}</div>
-<p>С Новым годом, Элина! ✨ Пусть этот год принесёт тебе много радости, тёплых моментов и исполнения самых заветных желаний. Пусть рядом всегда будут люди, которые ценят и любят тебя. 💜</p>
-<p>Этот маленький сюрприз — с большой теплотой для тебя!</p>`;
+function showNewYearMessage(gift){
+const content=document.getElementById("newYearMessageContent");
+content.innerHTML=`
+<div class="ny-top">
+<div class="confetti">✨ 🎄 ✨</div>
+<h2>С Новым годом, Элина!</h2>
+<p>Пусть сбываются самые красивые желания 💜</p>
+</div>
+<div class="chosen-gift">
+<div class="chosen-label">Твой выбранный подарок</div>
+<img src="${gift.img}" alt="${gift.name}" onerror="this.style.display='none'">
+<h3>${gift.name}</h3>
+<div class="chosen-price">${gift.price} ⭐</div>
+</div>
+<div class="ny-message">
+Пусть этот год принесёт тебе много радости, тёплых моментов и исполнения самых заветных желаний. Пусть рядом всегда будут люди, которые ценят и любят тебя. 💜<br><br>
+Этот маленький сюрприз — с большой теплотой для тебя! 🎁
+</div>`;
 document.getElementById("newYearOverlay").classList.add("open");
+const modal=document.querySelector(".newyear-modal");
+["✨","💜","⭐","❄️","✦","💗","✨","❄️"].forEach((symbol,i)=>{
+const el=document.createElement("span");el.className="sparkle";el.textContent=symbol;
+el.style.left=(5+i*12)+"%";el.style.top=(22+(i%3)*17)+"%";el.style.animationDelay=(i*.11)+"s";modal.appendChild(el);
+setTimeout(()=>el.remove(),2200);
+});
 }
-
 function closeNewYearMessage(){document.getElementById("newYearOverlay").classList.remove("open")}
 function newYearOverlayClick(e){if(e.target.id==="newYearOverlay")closeNewYearMessage()}
 
 function awardStars(amount){
 const gained=Math.min(amount,100-stars);
-stars+=gained;
-wins++;
-saveProgress();
+stars+=gained;wins++;saveProgress();
 document.getElementById("gameStatus").textContent=gained?`Победа! +${gained} ⭐`:"Победа! Но уже достигнут максимум 100 ⭐";
-
 document.getElementById("gameContent").innerHTML=`
 <div class="win-screen">
-<span class="win-icon">🎉</span>
-<h2>Победа!</h2>
+<span class="win-icon">🎉</span><h2>Победа!</h2>
 <div class="small">Отлично справилась 💜</div>
 <div class="win-reward">+${gained} ⭐</div>
 <div class="small">Звёзды добавлены на баланс</div>
-<p class="small" style="color:#f4c8ff">💌 Можешь сыграть ещё раз!</p>
-<button style="width:100%;margin-top:15px" onclick="replayGame()">Играть ещё раз</button>
-<button style="width:100%;margin-top:8px;background:#ffffff18" onclick="closeGame()">Закрыть</button>
+<p class="small">Можешь сыграть ещё раз и попробовать улучшить результат!</p>
+<button onclick="replayGame()">Играть ещё раз</button>
+<button onclick="closeGame()" style="background:#ffffff18;box-shadow:none">Закрыть</button>
 </div>`;
-
 const screen=document.querySelector(".win-screen");
 ["✨","💜","⭐","🌸","✨","💗"].forEach((symbol,i)=>{
-const el=document.createElement("span");
-el.className="sparkle";
-el.textContent=symbol;
-el.style.left=(8+i*16)+"%";
-el.style.top=(15+(i%2)*35)+"%";
-el.style.animationDelay=(i*.09)+"s";
-screen.appendChild(el);
+const el=document.createElement("span");el.className="sparkle";el.textContent=symbol;
+el.style.left=(8+i*16)+"%";el.style.top=(15+(i%2)*35)+"%";el.style.animationDelay=(i*.09)+"s";screen.appendChild(el);
 });
 }
-
-let currentGame="";
 function openGame(type){
-currentGame=type;
-document.getElementById("gameOverlay").classList.add("open");
-if(type==="memory")startMemory();
-if(type==="guess")startGuess();
+currentGame=type;document.getElementById("gameOverlay").classList.add("open");
+if(type==="memory")startMemory();if(type==="guess")startGuess();
 }
-
-function replayGame(){
-if(currentGame==="memory")startMemory();
-if(currentGame==="guess")startGuess();
-}
-
+function replayGame(){if(currentGame==="memory")startMemory();if(currentGame==="guess")startGuess()}
 function closeGame(){document.getElementById("gameOverlay").classList.remove("open")}
 function gameOverlayClick(e){if(e.target.id==="gameOverlay")closeGame()}
 
@@ -255,127 +270,60 @@ function startMemory(){
 document.getElementById("gameTitle").textContent="🧠 Найди пару · +1 ⭐";
 const icons=["💜","🎁","🌹","⭐","💜","🎁","🌹","⭐"].sort(()=>Math.random()-.5);
 memoryState={icons,open:[],matched:[],busy:false};
-
-document.getElementById("gameContent").innerHTML=`
-<p class="small" style="text-align:center">Найди все 4 пары одинаковых карточек.</p>
-<div class="memory-grid" id="memoryGrid"></div>
-<div class="game-message" id="memoryMessage"></div>`;
-
-document.getElementById("memoryGrid").innerHTML=icons.map((_,i)=>
-`<button class="memory-card" id="mc${i}" onclick="flipMemory(${i})">❔</button>`
-).join("");
+document.getElementById("gameContent").innerHTML='<p class="small center">Найди все 4 пары одинаковых карточек.</p><div class="memory-grid" id="memoryGrid"></div><div class="game-message" id="memoryMessage"></div>';
+document.getElementById("memoryGrid").innerHTML=icons.map((_,i)=>`<button class="memory-card" id="mc${i}" onclick="flipMemory(${i})">❔</button>`).join("");
 }
-
 function flipMemory(i){
-const s=memoryState;
-if(!s||s.busy||s.open.includes(i)||s.matched.includes(i))return;
-
-s.open.push(i);
-document.getElementById("mc"+i).textContent=s.icons[i];
-
+const s=memoryState;if(!s||s.busy||s.open.includes(i)||s.matched.includes(i))return;
+s.open.push(i);document.getElementById("mc"+i).textContent=s.icons[i];
 if(s.open.length===2){
 const [a,b]=s.open;
 if(s.icons[a]===s.icons[b]){
-s.matched.push(a,b);
-s.open=[];
+s.matched.push(a,b);s.open=[];
 if(s.matched.length===8)awardStars(1);
 }else{
-s.busy=true;
-setTimeout(()=>{
-document.getElementById("mc"+a).textContent="❔";
-document.getElementById("mc"+b).textContent="❔";
-s.open=[];
-s.busy=false;
-},700);
+s.busy=true;setTimeout(()=>{document.getElementById("mc"+a).textContent="❔";document.getElementById("mc"+b).textContent="❔";s.open=[];s.busy=false},700);
 }
 }
 }
-
 function startGuess(){
 document.getElementById("gameTitle").textContent="🎁 Угадай подарок · +1 ⭐";
-
-const choices=[
-{e:"🧸",n:"Мишка-ангел"},
-{e:"💍",n:"Колечко"},
-{e:"🚀",n:"Ракета"},
-{e:"❤️",n:"Сердце"},
-{e:"🎂",n:"Торт"},
-{e:"💐",n:"Букет"},
-{e:"🌹",n:"Роза"},
-{e:"🥂",n:"Шампанское"},
-{e:"🎁",n:"Подарок"}
-];
-
-const answer=choices[Math.floor(Math.random()*choices.length)];
-guessAnswer=answer.n;
-
+const choices=[{e:"🧸",n:"Мишка-ангел"},{e:"💍",n:"Колечко"},{e:"🚀",n:"Ракета"},{e:"❤️",n:"Сердце"},{e:"🎂",n:"Торт"},{e:"💐",n:"Букет"},{e:"🌹",n:"Роза"},{e:"🥂",n:"Шампанское"},{e:"🎁",n:"Подарок"}];
+const answer=choices[Math.floor(Math.random()*choices.length)];guessAnswer=answer.n;
 const opts=[answer,...choices.filter(x=>x.n!==answer.n).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-
-document.getElementById("gameContent").innerHTML=`
-<p class="small" style="text-align:center">Что скрывается за силуэтом?</p>
-<div class="guess-silhouette">${answer.e}</div>
-<div class="game-options">
-${opts.map(x=>`<button onclick="checkGuess('${x.n}')">${x.n}</button>`).join("")}
-</div>
-<div class="game-message" id="guessMessage"></div>`;
+document.getElementById("gameContent").innerHTML=`<p class="small center">Что скрывается за силуэтом?</p><div class="guess-silhouette">${answer.e}</div><div class="game-options">${opts.map(x=>`<button onclick="checkGuess('${x.n}')">${x.n}</button>`).join("")}</div><div class="game-message" id="guessMessage"></div>`;
 }
-
 function checkGuess(name){
-if(name===guessAnswer){
-awardStars(1);
-}else{
-document.getElementById("guessMessage").textContent="Не угадала 🙈 Попробуй ещё раз!";
-}
+if(name===guessAnswer)awardStars(1);
+else document.getElementById("guessMessage").textContent="Не угадала 🙈 Попробуй ещё раз!";
 }
 
 function renderGifts(){
 document.getElementById("giftGrid").innerHTML=gifts.map((g,i)=>`
 <article class="gift">
-<img src="${g.img}" alt="${g.name}" loading="lazy">
-<h3>${g.name}</h3>
-<div class="price">${g.price} ⭐</div>
+<img src="${g.img}" alt="${g.name}" loading="lazy" onerror="this.style.opacity='.25'">
+<h3>${g.name}</h3><div class="price">${g.price} ⭐</div>
 <button onclick="buyGift(${i})" ${stars<g.price?"disabled":""}>Обменять ⭐</button>
-</article>
-`).join("");
+</article>`).join("");
 }
-
 async function buyGift(index){
 const gift=gifts[index];
 if(stars<gift.price){alert("Недостаточно звёзд 💜");return}
 if(!confirm(`Обменять ${gift.price} ⭐ на «${gift.name}»?`))return;
-
 try{
 const response=await fetch(`${SUPABASE_URL}/rest/v1/gift_choices`,{
 method:"POST",
-headers:{
-"apikey":SUPABASE_KEY,
-"Authorization":`Bearer ${SUPABASE_KEY}`,
-"Content-Type":"application/json",
-"Prefer":"return=minimal"
-},
+headers:{"apikey":SUPABASE_KEY,"Authorization":`Bearer ${SUPABASE_KEY}`,"Content-Type":"application/json","Prefer":"return=minimal"},
 body:JSON.stringify({gift_name:gift.name,price:gift.price})
 });
-
 if(!response.ok)throw new Error(await response.text());
-
-stars-=gift.price;
-boughtCount++;
-saveProgress();
-showNewYearMessage(gift.name);
-
-}catch(error){
-console.error(error);
-alert("Не удалось сохранить выбор. Звёзды не списаны. Попробуй ещё раз.");
+stars-=gift.price;boughtCount++;saveProgress();
+showNewYearMessage(gift);
+}catch(error){console.error(error);alert("Не удалось сохранить выбор. Звёзды не списаны. Попробуй ещё раз.")}
 }
-}
-
-function openProfile(){
-updateBalance();
-document.getElementById("profileOverlay").classList.add("open");
-}
+function openProfile(){updateBalance();document.getElementById("profileOverlay").classList.add("open")}
 function closeProfile(){document.getElementById("profileOverlay").classList.remove("open")}
 function overlayClick(e){if(e.target.id==="profileOverlay")closeProfile()}
-
 updateBalance();
 </script>
 </body>
