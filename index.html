@@ -158,6 +158,7 @@ async function confirmChoice(){
   if(!response.ok)throw new Error(await response.text());
   savedGift={...selectedGift};
   document.getElementById("confirmOverlay").classList.add("hidden");
+  document.getElementById("openingOverlay").classList.remove("hidden");
   document.getElementById("successImg").src=savedGift.img;
   document.getElementById("successImg").alt=savedGift.name;
   document.getElementById("successName").textContent=savedGift.name;
@@ -171,9 +172,7 @@ async function confirmChoice(){
  }
 }
 function choiceText(){
- return "🎁 Выбор Элины
-Подарок: "+savedGift.name+"
-Стоимость: "+savedGift.price+" ⭐";
+ return `🎁 Выбор Элины\nПодарок: ${savedGift.name}\nСтоимость: ${savedGift.price} ⭐`;
 }
 function copyChoice(){
  if(!savedGift)return;
