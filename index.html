@@ -19,7 +19,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .balance-number{font-size:38px;color:#edb3ff;font-weight:bold;margin:10px}
 .progress-bg{height:11px;background:#ffffff20;border-radius:20px;overflow:hidden}
 .progress{height:100%;width:0;background:linear-gradient(90deg,#a64de0,#ff9eea)}
-.tap-button{width:100%;max-width:320px;min-height:62px;font-size:19px;margin-top:12px}
 .small{font-size:13px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
 .gift{background:#ffffff0b;border:1px solid #ffffff20;border-radius:19px;padding:14px;text-align:center;transition:.2s}
@@ -38,16 +37,26 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
 .profile-name{text-align:center;font-size:24px;font-weight:bold}
 .profile-stat{background:#ffffff0d;padding:13px;border-radius:13px;margin:9px 0}
 .profile-stat strong{color:#f0b5ff}
-.music{position:fixed;z-index:20;bottom:10px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 20px));background:linear-gradient(135deg,#251238f5,#512365f5);border:1px solid #bd75df88;border-radius:18px;padding:12px;box-shadow:0 0 28px #9b42d955;backdrop-filter:blur(15px)}
-.music-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.music-info{min-width:0;flex:1}
-.music-title{font-weight:bold;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-subtitle{font-size:11px;color:#cbb5d6;margin-top:5px}
-.music-controls{display:flex;gap:7px;align-items:center}
-.music-controls button{padding:10px 12px;min-width:42px}
-.music-progress{height:4px;background:#ffffff25;border-radius:8px;margin-top:10px;overflow:hidden}
-.music-progress>div{height:100%;width:0;background:#e6a3ff}
-@media(max-width:390px){.music-title{max-width:155px}.music-controls button{padding:9px 10px;min-width:37px}}
+
+.profile-level{background:linear-gradient(135deg,#ffffff12,#e7a5ff12);border:1px solid #ffffff20;border-radius:16px;padding:14px;margin:16px 0}
+.level-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.level-top strong{font-size:23px;color:#f0b5ff}
+.level-track{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden}
+.level-track>div{height:100%;width:0;background:linear-gradient(90deg,#a64de0,#ff9eea);border-radius:20px;transition:width .3s}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.profile-stats-grid .profile-stat{margin:0;display:flex;flex-direction:column;gap:5px;min-height:88px}
+.profile-stat span{font-size:19px}.profile-stat strong{font-size:18px;color:#f0b5ff;overflow-wrap:anywhere}.profile-stat small{font-size:11px;color:#d8bce5}
+.achievement-title{font-weight:bold;margin:18px 0 9px}
+.achievement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.achievement{padding:11px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff18;font-size:12px;line-height:1.45;color:#d8bce5}
+.achievement.unlocked{background:#a84bc326;border-color:#d98aff88;color:#fff}
+.achievement b{display:block;font-size:13px;margin-bottom:3px;color:#f2c5ff}
+.profile-note{margin-top:14px;padding:12px;border-radius:13px;text-align:center;background:#ffffff0d;color:#e8c9f3;font-size:12px}
+.newyear-card{position:relative;overflow:hidden;text-align:center;padding:12px 4px 4px}
+.newyear-card .ny-icon{font-size:54px;display:block;margin:4px 0 10px;animation:winBounce .8s ease-in-out infinite alternate}
+.newyear-card h2{color:#ffd8ff;margin:8px 0}
+.newyear-card p{color:#ead5f2;line-height:1.6}
+.newyear-gift{display:inline-block;margin:8px auto;padding:10px 16px;border-radius:14px;background:#ffffff14;border:1px solid #f0b5ff55;color:#fff;font-weight:bold}
 </style>
 </head>
 <body>
@@ -60,11 +69,19 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
 <section class="panel balance">
  <h2>Твои звёзды ⭐</h2>
  <div class="balance-number" id="stars">0 ⭐</div>
+ <p class="small">Играй в мини-игры и получай звёзды. Максимум — 100 ⭐.</p>
  <div class="progress-bg"><div class="progress" id="progress"></div></div>
- <p id="tapInfo">0 / 1000 тапов до следующей звезды</p>
- <button class="tap-button" onclick="tap()">✨ Нажми сюда ✨</button>
- <p class="small">Каждые 1000 нажатий дают 1 ⭐. Максимум — 100 ⭐.</p>
- <div id="tapStatus" class="small"></div>
+ <p id="balanceHint" class="small">Собирай звёзды в играх, чтобы обменивать их на подарки 💗</p>
+</section>
+<section class="panel games-panel">
+ <h2 style="text-align:center">🧩 Мини-игры</h2>
+ <p class="small" style="text-align:center">За победу дают немного звёзд. Каждую игру можно пройти один раз в день 💜</p>
+ <div class="grid">
+  <article class="gift"><div style="font-size:48px">🧠</div><h3>Найди пару</h3><p class="small">Открой одинаковые карточки · +1 ⭐</p><button onclick="openGame('memory')">Играть</button></article>
+  <article class="gift"><div style="font-size:48px">🧩</div><h3>Собери пазл</h3><p class="small">Поставь кусочки на свои места · +2 ⭐</p><button onclick="openGame('puzzle')">Играть</button></article>
+  <article class="gift"><div style="font-size:48px">🎁</div><h3>Угадай подарок</h3><p class="small">Узнай подарок по силуэту · +1 ⭐</p><button onclick="openGame('guess')">Играть</button></article>
+ </div>
+ <p id="gameStatus" class="small" style="text-align:center;margin-top:12px"></p>
 </section>
 <section class="panel">
  <h2 style="text-align:center">🎁 Подарки для тебя</h2>
@@ -80,29 +97,55 @@ footer{text-align:center;color:#c9afd5;margin:30px 0}
   <div class="avatar">💜</div>
   <div class="profile-name">Элина</div>
   <p class="small" style="text-align:center">Твой маленький уголок ✨</p>
-  <div class="profile-stat">⭐ Баланс: <strong id="profileStars">0</strong></div>
-  <div class="profile-stat">👆 Тапов до следующей звезды: <strong id="profileTaps">0 / 1000</strong></div>
-  <div class="profile-stat">🎁 Максимум звёзд: <strong>100</strong></div>
-  <button style="width:100%;margin-top:12px" onclick="closeProfile()">Готово 💗</button>
+  <div class="profile-level">
+   <div class="level-top"><span>✨ Уровень профиля</span><strong id="profileLevel">1</strong></div>
+   <div class="level-track"><div id="levelProgress"></div></div>
+   <div class="small" id="levelHint">Начни собирать звёзды!</div>
+  </div>
+  <div class="profile-stats-grid">
+   <div class="profile-stat"><span>⭐</span><strong id="profileStars">0</strong><small>Звёзды</small></div>
+   <div class="profile-stat"><span>🎁</span><strong id="profileBought">0</strong><small>Обменов</small></div>
+   <div class="profile-stat"><span>🧩</span><strong id="profileWins">0</strong><small>Побед в играх</small></div>
+  </div>
+  <div class="achievement-title">🏆 Достижения</div>
+  <div class="achievement-list" id="achievementList"></div>
+  <div class="profile-note">💌 Каждая победа приближает тебя к маленькому сюрпризу!</div>
+  <button style="width:100%;margin-top:14px" onclick="closeProfile()">Готово 💗</button>
  </div>
 </div>
 
-<div class="music">
- <div class="music-head">
-  <div class="music-info">
-   <div class="music-title" id="musicTitle">🎵 Загружаем плейлист…</div>
-   <div class="music-subtitle" id="musicStatus">10 треков • музыка для Элины</div>
-  </div>
-  <div class="music-controls">
-   <button aria-label="Предыдущий трек" onclick="previousTrack()">⏮</button>
-   <button id="musicButton" aria-label="Воспроизвести или поставить на паузу" onclick="toggleMusic()">▶</button>
-   <button aria-label="Следующий трек" onclick="nextTrack()">⏭</button>
-  </div>
+<div class="overlay" id="gameOverlay" onclick="gameOverlayClick(event)">
+ <div class="modal" style="max-width:520px">
+  <div class="close-row"><strong id="gameTitle">Мини-игра</strong><button class="close" onclick="closeGame()">✕</button></div>
+  <div id="gameContent" style="margin-top:15px"></div>
  </div>
- <div class="music-progress"><div id="musicProgress"></div></div>
- <audio id="audioPlayer" preload="auto" playsinline></audio>
 </div>
 
+<div class="overlay" id="newYearOverlay" onclick="newYearOverlayClick(event)">
+ <div class="modal" style="max-width:440px">
+  <div class="close-row"><strong>💌 Новогоднее послание</strong><button class="close" onclick="closeNewYearMessage()">✕</button></div>
+  <div id="newYearMessageContent" class="newyear-card"></div>
+  <button style="width:100%;margin-top:14px" onclick="closeNewYearMessage()">Спасибо 💜</button>
+ </div>
+</div>
+<style>
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.memory-card{height:68px;font-size:25px;padding:0;background:linear-gradient(135deg,#5b2a77,#a64dcc)}
+.puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:300px;margin:15px auto}.puzzle-tile{aspect-ratio:1;border:1px solid #ffffff55;border-radius:7px;background-size:300% 300%;padding:0;min-width:0}.puzzle-tile.selected{outline:3px solid #ffd3ff;transform:scale(.96)}
+.guess-silhouette{font-size:86px;text-align:center;filter:brightness(0);margin:15px}.game-options{display:grid;gap:8px}.game-options button{width:100%}.game-message{text-align:center;min-height:25px;color:#f4c8ff;margin:10px 0}
+/* Небольшие игровые эффекты */
+.gift,.profile-stat,.achievement{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.gift:hover{box-shadow:0 10px 28px #d18aff22}
+.memory-card{transition:transform .16s ease,filter .16s ease}
+.memory-card:active,.puzzle-tile:active{transform:scale(.94)}
+.win-screen{position:relative;overflow:hidden;text-align:center;padding:18px 10px;animation:winPop .42s cubic-bezier(.2,.8,.2,1)}
+.win-icon{font-size:58px;display:block;animation:winBounce .8s ease-in-out infinite alternate}
+.win-reward{display:inline-block;margin:10px auto;padding:9px 16px;border-radius:30px;background:#ffffff17;border:1px solid #f0b5ff66;color:#ffd8ff;font-size:19px;font-weight:bold;animation:glow 1.5s ease-in-out infinite alternate}
+.sparkle{position:absolute;pointer-events:none;animation:floatSpark 1.6s ease-out forwards;font-size:19px}
+@keyframes winPop{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes winBounce{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-8px) rotate(7deg)}}
+@keyframes glow{from{box-shadow:0 0 5px #d98aff22}to{box-shadow:0 0 22px #d98aff77}}
+@keyframes floatSpark{from{opacity:0;transform:translateY(15px) scale(.5)}25%{opacity:1}to{opacity:0;transform:translateY(-65px) scale(1.25)}}
+</style>
 <script>
 const SUPABASE_URL="https://azxuofunhrncagnfmarc.supabase.co";
 const SUPABASE_KEY="sb_publishable_NPC90YaytN5riiuPWey0mw_9bZbyjdI";
@@ -120,28 +163,93 @@ const gifts=[
 ];
 
 let stars=Math.min(100,Math.max(0,Number(localStorage.getItem("elina_stars")||0)));
-let taps=Math.max(0,Number(localStorage.getItem("elina_taps")||0));
+let boughtCount=Math.max(0,Number(localStorage.getItem("elina_bought_count")||0));
+let wins=Math.max(0,Number(localStorage.getItem("elina_game_wins")||0));
+let gameState={};
+let memoryState=null,puzzleState=null;
 
 function saveProgress(){
  localStorage.setItem("elina_stars",stars);
- localStorage.setItem("elina_taps",taps);
+ localStorage.setItem("elina_bought_count",boughtCount);
+ localStorage.setItem("elina_game_wins",wins);
  updateBalance();
 }
 function updateBalance(){
  document.getElementById("stars").textContent=stars+" ⭐";
- document.getElementById("progress").style.width=(taps/10)+"%";
- document.getElementById("tapInfo").textContent=taps+" / 1000 тапов до следующей звезды";
+ document.getElementById("progress").style.width=stars+"%";
+ document.getElementById("balanceHint").textContent=stars>=100?"Максимум звёзд собран! 💜":`До максимума осталось ${100-stars} ⭐`;
  document.getElementById("profileStars").textContent=stars+" ⭐";
- document.getElementById("profileTaps").textContent=taps+" / 1000";
- renderGifts();
+ document.getElementById("profileBought").textContent=boughtCount;
+ document.getElementById("profileWins").textContent=wins;
+ const level=Math.min(10,Math.floor(wins/3)+1);
+ const levelProgress=level>=10?100:(wins%3)/3*100;
+ document.getElementById("profileLevel").textContent=level;
+ document.getElementById("levelProgress").style.width=levelProgress+"%";
+ document.getElementById("levelHint").textContent=level>=10?"Максимальный уровень достигнут! 💜":`До уровня ${level+1}: ${3-(wins%3)} победы`;
+ renderAchievements();renderGifts();
 }
-function tap(){
- if(stars>=100){document.getElementById("tapStatus").textContent="У тебя уже максимум звёзд! 💜";return}
- taps++;
- if(taps>=1000){taps-=1000;stars=Math.min(100,stars+1);document.getElementById("tapStatus").textContent="Ура! +1 звезда ⭐"}
- else{document.getElementById("tapStatus").textContent="✨"}
- saveProgress();
+function showNewYearMessage(kind,giftName=""){
+ const content=document.getElementById("newYearMessageContent");
+ if(kind==="gift"){
+  content.innerHTML=`<span class="ny-icon">🎁</span><h2>Твой подарок выбран!</h2><div class="newyear-gift">${giftName}</div><p>С Новым годом, Элина! ✨ Пусть этот год принесёт тебе много радости, тёплых моментов и исполнения самых заветных желаний. Пусть рядом всегда будут люди, которые ценят и любят тебя. 💜</p><p>Этот маленький сюрприз — с большой теплотой для тебя!</p>`;
+ }else{
+  content.innerHTML='<span class="ny-icon">⭐</span><h2>Ты заработала звёзды!</h2><p>Каждая звёздочка приближает тебя к новогоднему подарку. Продолжай играть и пусть в новом году сбываются твои самые красивые желания! 💜</p>';
+ }
+ document.getElementById("newYearOverlay").classList.add("open");
 }
+function closeNewYearMessage(){document.getElementById("newYearOverlay").classList.remove("open")}
+function newYearOverlayClick(e){if(e.target.id==="newYearOverlay")closeNewYearMessage()}
+
+function awardStars(amount,game){
+ const today=new Date().toLocaleDateString("en-CA");
+ const key="elina_game_"+game+"_"+today;
+ if(localStorage.getItem(key)==="done"){document.getElementById("gameStatus").textContent="Сегодня эта игра уже пройдена. Возвращайся завтра! 💜";return false}
+ localStorage.setItem(key,"done");
+ const gained=Math.min(amount,100-stars);stars+=gained;wins++;saveProgress();
+ document.getElementById("gameStatus").textContent=gained?`Победа! +${gained} ⭐`:"Победа! Но уже достигнут максимум 100 ⭐";
+ document.getElementById("gameContent").innerHTML=`<div class="win-screen"><span class="win-icon">🎉</span><h2 style="margin:8px 0">Победа!</h2><div class="small">Отлично справилась 💜</div><div class="win-reward">+${gained} ⭐</div><div class="small">Звёзды добавлены на баланс</div><p class="small" style="margin:12px 0 0;color:#f4c8ff">💌 Каждая звёздочка — шаг к твоему новогоднему сюрпризу!</p><button style="width:100%;margin-top:15px" onclick="closeGame()">Продолжить</button></div>`;
+ const screen=document.querySelector(".win-screen");
+ if(screen){["✨","💜","⭐","🌸","✨","💗"].forEach((symbol,i)=>{const el=document.createElement("span");el.className="sparkle";el.textContent=symbol;el.style.left=(8+i*16)+"%";el.style.top=(15+(i%2)*35)+"%";el.style.animationDelay=(i*.09)+"s";screen.appendChild(el);});}
+ return true;
+}
+function openGame(type){
+ const today=new Date().toLocaleDateString("en-CA");
+ if(localStorage.getItem("elina_game_"+type+"_"+today)==="done"){document.getElementById("gameStatus").textContent="Эта игра уже пройдена сегодня 💜";return}
+ document.getElementById("gameOverlay").classList.add("open");
+ if(type==="memory")startMemory();if(type==="puzzle")startPuzzle();if(type==="guess")startGuess();
+}
+function closeGame(){document.getElementById("gameOverlay").classList.remove("open")}
+function gameOverlayClick(e){if(e.target.id==="gameOverlay")closeGame()}
+function startMemory(){
+ document.getElementById("gameTitle").textContent="🧠 Найди пару · +1 ⭐";
+ const icons=["💜","🎁","🌹","⭐","💜","🎁","🌹","⭐"].sort(()=>Math.random()-.5);
+ memoryState={icons,open:[],matched:[],busy:false};
+ document.getElementById("gameContent").innerHTML='<p class="small" style="text-align:center">Найди все 4 пары одинаковых карточек.</p><div class="memory-grid" id="memoryGrid"></div><div class="game-message" id="memoryMessage"></div>';
+ document.getElementById("memoryGrid").innerHTML=icons.map((_,i)=>`<button class="memory-card" id="mc${i}" onclick="flipMemory(${i})">❔</button>`).join("");
+}
+function flipMemory(i){
+ const s=memoryState;if(!s||s.busy||s.open.includes(i)||s.matched.includes(i))return;
+ s.open.push(i);document.getElementById("mc"+i).textContent=s.icons[i];
+ if(s.open.length===2){const [a,b]=s.open;if(s.icons[a]===s.icons[b]){s.matched.push(a,b);s.open=[];if(s.matched.length===8)awardStars(1,"memory");}else{s.busy=true;setTimeout(()=>{document.getElementById("mc"+a).textContent="❔";document.getElementById("mc"+b).textContent="❔";s.open=[];s.busy=false},700)}}
+}
+function startPuzzle(){
+ document.getElementById("gameTitle").textContent="🧩 Собери пазл · +2 ⭐";
+ let order=[0,1,2,3,4,5,6,7,8];do{order.sort(()=>Math.random()-.5)}while(order.every((v,i)=>v===i));
+ puzzleState={order,selected:null};
+ document.getElementById("gameContent").innerHTML='<p class="small" style="text-align:center">Нажми на две плитки, чтобы поменять их местами.</p><div class="puzzle-grid" id="puzzleGrid"></div><div class="game-message" id="puzzleMessage"></div>';
+ renderPuzzle();
+}
+function renderPuzzle(){const s=puzzleState;document.getElementById("puzzleGrid").innerHTML=s.order.map((v,i)=>`<button class="puzzle-tile ${s.selected===i?'selected':''}" style="background-image:url('${gifts[0].img}');background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%" onclick="selectPuzzle(${i})" aria-label="Плитка ${i+1}"></button>`).join("")}
+function selectPuzzle(i){const s=puzzleState;if(s.selected===null){s.selected=i;renderPuzzle();return}if(s.selected===i){s.selected=null;renderPuzzle();return}const a=s.selected;s.order[a]=s.order.splice(i,1,s.order[a])[0];s.selected=null;renderPuzzle();if(s.order.every((v,j)=>v===j))awardStars(2,"puzzle")}
+function startGuess(){
+ document.getElementById("gameTitle").textContent="🎁 Угадай подарок · +1 ⭐";
+ const choices=[{e:"🧸",n:"Мишка-ангел"},{e:"💍",n:"Колечко"},{e:"🚀",n:"Ракета"},{e:"❤️",n:"Сердце"},{e:"🎂",n:"Торт"},{e:"💐",n:"Букет"},{e:"🌹",n:"Роза"},{e:"🥂",n:"Шампанское"},{e:"🎁",n:"Подарок"}];
+ const answer=choices[Math.floor(Math.random()*choices.length)];guessAnswer=answer.n;
+ const opts=[answer,...choices.filter(x=>x.n!==answer.n).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+ document.getElementById("gameContent").innerHTML=`<p class="small" style="text-align:center">Что скрывается за силуэтом?</p><div class="guess-silhouette">${answer.e}</div><div class="game-options">${opts.map(x=>`<button onclick="checkGuess('${x.n.replace(/'/g,"\'")}')">${x.n}</button>`).join("")}</div><div class="game-message" id="guessMessage"></div>`;
+}
+let guessAnswer="";
+function checkGuess(name){if(name===guessAnswer){awardStars(1,"guess")}else{document.getElementById("guessMessage").textContent="Не угадала 🙈 Попробуй ещё раз!"}}
 function renderGifts(){
  document.getElementById("giftGrid").innerHTML=gifts.map((g,i)=>`
   <article class="gift"><img src="${g.img}" alt="${g.name}" loading="lazy">
@@ -160,96 +268,25 @@ async function buyGift(index){
    body:JSON.stringify({gift_name:gift.name,price:gift.price})
   });
   if(!response.ok)throw new Error(await response.text());
-  stars-=gift.price;saveProgress();alert(`Подарок «${gift.name}» выбран! 💗`);
+  stars-=gift.price;boughtCount++;saveProgress();showNewYearMessage("gift",gift.name);
  }catch(error){console.error(error);alert("Не удалось сохранить выбор. Звёзды не списаны. Попробуй ещё раз.")}
+}
+function renderAchievements(){
+ const achievements=[
+  {icon:"🧩",name:"Первая победа",desc:"Выиграть мини-игру",ok:wins>=1},
+  {icon:"🎮",name:"Игрок",desc:"Выиграть 3 игры",ok:wins>=3},
+  {icon:"🏆",name:"Чемпион",desc:"Выиграть 10 игр",ok:wins>=10},
+  {icon:"⭐",name:"Первая звезда",desc:"Получить звёзды",ok:stars>=1||boughtCount>=1},
+  {icon:"🎁",name:"Первый подарок",desc:"Обменять звёзды на подарок",ok:boughtCount>=1},
+  {icon:"💎",name:"Коллекционер",desc:"Сделать 3 обмена",ok:boughtCount>=3},
+  {icon:"👑",name:"Мастер игр",desc:"Выиграть 20 игр",ok:wins>=20},
+  {icon:"🌟",name:"Звёздное небо",desc:"Собрать 50 звёзд",ok:stars>=50}
+ ];
+ document.getElementById("achievementList").innerHTML=achievements.map(a=>`<div class="achievement ${a.ok?"unlocked":""}">${a.icon} <b>${a.name} ${a.ok?"✓":"🔒"}</b>${a.desc}</div>`).join("");
 }
 function openProfile(){updateBalance();document.getElementById("profileOverlay").classList.add("open")}
 function closeProfile(){document.getElementById("profileOverlay").classList.remove("open")}
 function overlayClick(event){if(event.target.id==="profileOverlay")closeProfile()}
-
-/* Плейлист из 10 загруженных пользователем аудиофайлов.
-   Файлы должны лежать в папке music рядом с index.html. */
-const playlist=[
- {title:"WokkHelly — Играю",src:"music/track01.mp3"},
- {title:"waypoint on noclip — All I Need (TikTok Version)",src:"music/track02.mp3"},
- {title:"voideclipse, Hoodspire G, Rodrigo Manchester, deforia — TAM TAM",src:"music/track03.mp3"},
- {title:"TYRNU — Ютуб 2017",src:"music/track04.mp3"},
- {title:"shizoFDdubaicky — bbbernArD",src:"music/track05.m4a"},
- {title:"N_Vitral, Greazy Puzzy Fuckerz, Bombsquad — Greazy Counter",src:"music/track06.mp3"},
- {title:"Casap — LUNATIC (Slowed)",src:"music/track07.mp3"},
- {title:"DJ PoT0kZy, davxdminxnko — TIME FUNK 2",src:"music/track08.mp3"},
- {title:"dj shizoid, bbbernArD — +-+-+-+",src:"music/track09.mp3"},
- {title:"Dj_0df1r, altd221, DJ_UNTICROW, w00ami, Dj_DW, DJ_YARIK_TIKTOK",src:"music/track10.mp3"}
-];
-const audio=document.getElementById("audioPlayer");
-let trackIndex=0;
-let userStartedMusic=false;
-
-function showTrack(){
- document.getElementById("musicTitle").textContent="🎵 "+playlist[trackIndex].title;
-}
-function loadTrack(index,autoplay=false){
- trackIndex=(index+playlist.length)%playlist.length;
- audio.src=playlist[trackIndex].src;
- audio.load();
- showTrack();
- if(autoplay)playMusic();
-}
-async function playMusic(){
- try{
-  await audio.play();
-  userStartedMusic=true;
-  document.getElementById("musicButton").textContent="⏸";
-  document.getElementById("musicStatus").textContent="Играет • "+(trackIndex+1)+" / "+playlist.length;
- }catch(error){
-  document.getElementById("musicButton").textContent="▶";
-  document.getElementById("musicStatus").textContent="Нажми Play для запуска музыки";
- }
-}
-function pauseMusic(){
- audio.pause();
- document.getElementById("musicButton").textContent="▶";
- document.getElementById("musicStatus").textContent="Пауза";
-}
-function toggleMusic(){
- if(audio.paused)playMusic();
- else pauseMusic();
-}
-function nextTrack(){loadTrack(trackIndex+1,true)}
-function previousTrack(){
- if(audio.currentTime>3){audio.currentTime=0;return}
- loadTrack(trackIndex-1,true);
-}
-audio.addEventListener("ended",()=>loadTrack(trackIndex+1,true));
-audio.addEventListener("timeupdate",()=>{
- if(audio.duration){
-  document.getElementById("musicProgress").style.width=(audio.currentTime/audio.duration*100)+"%";
- }
-});
-audio.addEventListener("play",()=>{
- document.getElementById("musicButton").textContent="⏸";
- document.getElementById("musicStatus").textContent="Играет • "+(trackIndex+1)+" / "+playlist.length;
-});
-audio.addEventListener("pause",()=>{
- document.getElementById("musicButton").textContent="▶";
-});
-audio.addEventListener("error",()=>{
- document.getElementById("musicStatus").textContent="Не найден аудиофайл. Проверь папку music";
-});
-
-/* Пробуем автозапуск. Если браузер блокирует звук,
-   первый клик пользователя по странице запустит плейлист. */
-loadTrack(0,false);
-audio.autoplay=true;
-playMusic();
-function startAfterFirstGesture(){
- if(userStartedMusic)return;
- playMusic();
- window.removeEventListener("pointerdown",startAfterFirstGesture);
- window.removeEventListener("keydown",startAfterFirstGesture);
-}
-window.addEventListener("pointerdown",startAfterFirstGesture);
-window.addEventListener("keydown",startAfterFirstGesture);
 
 updateBalance();
 </script>
