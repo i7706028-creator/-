@@ -69,6 +69,23 @@ footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
 .admin-login p{margin:0;color:#c5d4df;font-size:13px;line-height:1.5}
 #secretAdmin{position:fixed;left:8px;bottom:8px;width:18px;height:18px;padding:0;opacity:.035;background:#fff;z-index:6;border-radius:50%;font-size:0}
 
+
+.admin-dashboard{position:fixed;inset:0;z-index:20;background:#101d28;overflow:auto;padding:20px;color:#f5f7fa}
+.admin-wrap{max-width:1100px;margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.admin-tabs button,.admin-small{padding:9px 12px;font-size:13px;background:#344d60}
+.admin-tabs button.active{background:#279bd3}
+.admin-section{background:#1b2e3c;border:1px solid #ffffff20;border-radius:16px;padding:16px;margin:12px 0}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.admin-stat{background:#263f51;border-radius:13px;padding:15px}.admin-stat b{display:block;font-size:25px;margin-top:5px}
+.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid #ffffff18}
+.admin-row:last-child{border:0}.admin-muted{color:#a9c5d8;font-size:12px}
+.admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.admin-form input,.admin-form textarea{min-width:0;width:100%;border:1px solid #ffffff30;border-radius:9px;background:#10212e;color:white;padding:10px}
+.admin-form textarea{grid-column:1/-1;min-height:70px}
+.admin-danger{background:#9e4053}.admin-good{color:#8ce0b1}.admin-error{color:#ff9eae}
+.admin-dashboard button{white-space:normal}.admin-dashboard h2{margin-top:0}
+
 </style>
 </head>
 <body>
@@ -100,6 +117,17 @@ footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
  <form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="1000" placeholder="Напиши сообщение..." autocomplete="off" required><button type="submit">➤</button></form>
 </section>
 <button id="secretAdmin" title="Личный вход" aria-label="Личный вход"></button>
+
+<section id="adminDashboard" class="admin-dashboard hidden">
+ <div class="admin-wrap">
+  <div class="admin-top"><div><h2>Панель управления 💜</h2><div class="admin-muted">Закрытая панель владельца сайта</div></div><div><button class="admin-small" id="adminRefresh">↻ Обновить</button> <button class="admin-small admin-danger" id="adminLogout">Выйти</button></div></div>
+  <nav class="admin-tabs">
+   <button data-tab="overview" class="active">Обзор</button><button data-tab="choices">Выборы</button><button data-tab="messages">Сообщения</button><button data-tab="errors">Ошибки</button><button data-tab="gifts">Подарки</button><button data-tab="settings">Настройки</button>
+  </nav>
+  <div id="adminContent"></div>
+ </div>
+</section>
+
 
 
 <div class="overlay hidden" id="confirmOverlay">
@@ -219,6 +247,7 @@ async function confirmChoice(){
   setTimeout(()=>{document.getElementById("openingOverlay").classList.add("hidden");document.getElementById("successOverlay").classList.remove("hidden");},2200);
  }catch(error){
   console.error("Ошибка сохранения подарка:",error);
+  if(typeof sendSiteError==="function")sendSiteError("gift_save",error.message||String(error),error.stack||"");
   const message=error.name==="AbortError"?"Сервер не ответил за 15 секунд. Проверь интернет и попробуй ещё раз.":error instanceof TypeError?"Не удалось связаться с базой данных. Проверь интернет или настройки доступа Supabase.":(error.message||"Неизвестная ошибка.");
   errorBox.textContent="❌ Не удалось сохранить подарок. "+message+" Твой выбор НЕ сохранён. Нажми кнопку ещё раз, чтобы повторить.";
   errorBox.classList.remove("hidden");
@@ -261,74 +290,85 @@ renderGifts();
 </script>
 <script>
 
-const CHAT_TABLE="site_messages";
-let chatAdminToken=null,chatAdminMode=false,chatPoll=null;
-const chatPanel=document.getElementById("chatPanel");
-const chatLog=document.getElementById("chatLog");
-const chatStatus=document.getElementById("chatStatus");
-const adminLogin=document.getElementById("adminLogin");
-const chatForm=document.getElementById("chatForm");
+const CHAT_TABLE="site_messages",EVENT_TABLE="site_events",GIFT_TABLE="gift_catalog";
+let chatAdminToken=null,chatAdminMode=false,chatPoll=null,adminData={choices:[],messages:[],errors:[],gifts:[]},activeAdminTab="overview";
+const chatPanel=document.getElementById("chatPanel"),chatLog=document.getElementById("chatLog"),chatStatus=document.getElementById("chatStatus"),adminLogin=document.getElementById("adminLogin"),chatForm=document.getElementById("chatForm");
 function chatHeaders(extra={}){return {"apikey":SUPABASE_KEY,...(chatAdminToken?{"Authorization":"Bearer "+chatAdminToken}:{}),...extra};}
+function api(path,opts={}){return fetch(SUPABASE_URL+"/rest/v1/"+path,{...opts,headers:chatHeaders(opts.headers||{})});}
 function openChat(admin=false){
- chatAdminMode=admin;
- document.getElementById("chatTitle").textContent=admin?"Личная панель 💜":"Сообщения 💜";
- chatPanel.classList.remove("hidden");
- adminLogin.classList.toggle("hidden",!admin||!!chatAdminToken);
- chatLog.classList.toggle("hidden",admin&&!chatAdminToken);
- chatForm.classList.toggle("hidden",admin&&!chatAdminToken);
- chatStatus.classList.toggle("hidden",admin&&!chatAdminToken);
+ chatAdminMode=admin;document.getElementById("chatTitle").textContent=admin?"Вход в админ-панель":"Сообщения 💜";
+ chatPanel.classList.remove("hidden");adminLogin.classList.toggle("hidden",!admin||!!chatAdminToken);
+ chatLog.classList.toggle("hidden",admin&&!chatAdminToken);chatForm.classList.toggle("hidden",admin&&!chatAdminToken);chatStatus.classList.toggle("hidden",admin&&!chatAdminToken);
  if(!admin||chatAdminToken)loadChat();
 }
 function closeChat(){chatPanel.classList.add("hidden");if(chatPoll){clearInterval(chatPoll);chatPoll=null;}}
 async function loadChat(){
- try{
-  const url=SUPABASE_URL+"/rest/v1/"+CHAT_TABLE+"?select=id,sender,body,created_at&order=created_at.asc&limit=100";
-  const res=await fetch(url,{headers:chatHeaders()});
-  if(!res.ok)throw new Error("Не удалось загрузить сообщения ("+res.status+").");
-  const rows=await res.json();chatLog.innerHTML="";
-  rows.forEach(m=>{
-   const el=document.createElement("div");el.className="chat-msg "+(m.sender==="admin"?"admin":"elina");
-   el.textContent=m.body;
-   const time=document.createElement("span");time.className="chat-time";
-   time.textContent=(m.sender==="admin"?"Ты":"Элина")+" · "+new Date(m.created_at).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"});
-   el.appendChild(time);chatLog.appendChild(el);
-  });
-  chatLog.scrollTop=chatLog.scrollHeight;
-  chatStatus.textContent=rows.length?"Сообщения обновляются автоматически":"Пока сообщений нет — напиши первым 💜";
- }catch(e){chatStatus.textContent=e.message+" Если таблица ещё не создана, выполни SQL из инструкции.";}
+ try{const res=await api(CHAT_TABLE+"?select=id,sender,body,created_at&order=created_at.asc&limit=100");
+ if(!res.ok)throw new Error("Не удалось загрузить сообщения ("+res.status+").");const rows=await res.json();chatLog.innerHTML="";
+ rows.forEach(m=>{const el=document.createElement("div");el.className="chat-msg "+(m.sender==="admin"?"admin":"elina");el.textContent=m.body;const time=document.createElement("span");time.className="chat-time";time.textContent=(m.sender==="admin"?"Ты":"Элина")+" · "+new Date(m.created_at).toLocaleString("ru-RU",{dateStyle:"short",timeStyle:"short"});el.appendChild(time);chatLog.appendChild(el);});
+ chatLog.scrollTop=chatLog.scrollHeight;chatStatus.textContent=rows.length?"Сообщения обновляются автоматически":"Пока сообщений нет — напиши первым 💜";
+ }catch(e){chatStatus.textContent=e.message+" Проверь SQL-настройку таблицы сообщений.";}
  if(!chatPoll)chatPoll=setInterval(loadChat,5000);
 }
 document.getElementById("chatFab").addEventListener("click",()=>openChat(false));
 document.getElementById("chatClose").addEventListener("click",closeChat);
 let secretClicks=0,secretTimer;
-document.getElementById("secretAdmin").addEventListener("click",()=>{
- secretClicks++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretClicks=0,1800);
- if(secretClicks>=5){secretClicks=0;openChat(true);}
-});
+document.getElementById("secretAdmin").addEventListener("click",()=>{secretClicks++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>secretClicks=0,1800);if(secretClicks>=5){secretClicks=0;openChat(true);}});
 document.getElementById("adminLoginButton").addEventListener("click",async()=>{
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const error=document.getElementById("adminError");error.textContent="Входим...";
- try{
-  const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({email,password})});
-  const data=await res.json();if(!res.ok)throw new Error(data.msg||data.message||"Неверный email или пароль.");
-  chatAdminToken=data.access_token;adminLogin.classList.add("hidden");
-  chatLog.classList.remove("hidden");chatForm.classList.remove("hidden");chatStatus.classList.remove("hidden");
-  loadChat();
- }catch(e){error.textContent=e.message;}
+ const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value,error=document.getElementById("adminError");error.textContent="Входим...";
+ try{const res=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify({email,password})});const data=await res.json();if(!res.ok)throw new Error(data.msg||data.message||"Неверный email или пароль.");
+ chatAdminToken=data.access_token;closeChat();document.getElementById("adminDashboard").classList.remove("hidden");await refreshAdmin();}catch(e){error.textContent=e.message;}
 });
-chatForm.addEventListener("submit",async e=>{
- e.preventDefault();const input=document.getElementById("chatInput"),body=input.value.trim();if(!body)return;
- const sender=chatAdminMode?"admin":"elina";
- const submit=chatForm.querySelector("button");submit.disabled=true;
- try{
-  const res=await fetch(SUPABASE_URL+"/rest/v1/"+CHAT_TABLE,{method:"POST",headers:chatHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({sender,body})});
-  if(!res.ok){let detail="";try{const d=await res.json();detail=d.message||d.details||"";}catch(_){}throw new Error("Сообщение не отправлено ("+res.status+"). "+detail);}
-  input.value="";await loadChat();
- }catch(err){chatStatus.textContent=err.message;}
- finally{submit.disabled=false;}
-});
+chatForm.addEventListener("submit",async e=>{e.preventDefault();const input=document.getElementById("chatInput"),body=input.value.trim();if(!body)return;const sender=chatAdminMode?"admin":"elina",submit=chatForm.querySelector("button");submit.disabled=true;
+ try{const res=await api(CHAT_TABLE,{method:"POST",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({sender,body})});if(!res.ok)throw new Error("Сообщение не отправлено ("+res.status+").");input.value="";await loadChat();}catch(err){chatStatus.textContent=err.message;}finally{submit.disabled=false;}});
+function adminHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function getRows(table,query){const r=await api(table+"?"+query);if(!r.ok)throw new Error(table+": HTTP "+r.status);return r.json();}
+async function refreshAdmin(){
+ const content=document.getElementById("adminContent");content.innerHTML='<div class="admin-section">Загружаю данные...</div>';
+ const tasks=await Promise.allSettled([
+  getRows("gift_choices","select=*&order=id.desc&limit=100"),
+  getRows(CHAT_TABLE,"select=*&order=created_at.desc&limit=100"),
+  getRows(EVENT_TABLE,"select=*&order=created_at.desc&limit=100"),
+  getRows(GIFT_TABLE,"select=*&order=id.asc")
+ ]);
+ adminData.choices=tasks[0].status==="fulfilled"?tasks[0].value:[];
+ adminData.messages=tasks[1].status==="fulfilled"?tasks[1].value:[];
+ adminData.errors=tasks[2].status==="fulfilled"?tasks[2].value:[];
+ adminData.gifts=tasks[3].status==="fulfilled"?tasks[3].value:[];
+ renderAdmin();
+}
+function renderAdmin(){
+ document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeAdminTab));
+ const c=document.getElementById("adminContent"),d=adminData;
+ if(activeAdminTab==="overview"){c.innerHTML='<div class="admin-grid"><div class="admin-stat">Выборов подарков<b>'+d.choices.length+'</b></div><div class="admin-stat">Сообщений<b>'+d.messages.length+'</b></div><div class="admin-stat">Ошибок сайта<b>'+d.errors.length+'</b></div><div class="admin-stat">Подарков в каталоге<b>'+(d.gifts.length||gifts.length)+'</b></div></div><div class="admin-section"><h3>Последние события</h3>'+((d.errors.slice(0,5).map(x=>'<div class="admin-row"><div><b class="admin-error">'+adminHtml(x.event_type)+'</b><div>'+adminHtml(x.message)+'</div><div class="admin-muted">'+adminHtml(x.created_at)+'</div></div></div>').join(""))||"Ошибок пока нет.")+'</div>';}
+ if(activeAdminTab==="choices"){c.innerHTML='<div class="admin-section"><h2>Выборы подарков</h2>'+((d.choices.map(x=>'<div class="admin-row"><div><b>'+adminHtml(x.gift_name)+'</b><div class="admin-muted">'+adminHtml(x.price)+' ⭐ · '+adminHtml(x.created_at||"")+'</div></div></div>').join(""))||"Пока выборов нет.")+'</div>';}
+ if(activeAdminTab==="messages"){c.innerHTML='<div class="admin-section"><h2>Переписка</h2><div class="admin-muted">Полная история чата</div>'+((d.messages.slice().reverse().map(x=>'<div class="admin-row"><div><b>'+adminHtml(x.sender==="admin"?"Ты":"Элина")+'</b><div>'+adminHtml(x.body)+'</div><div class="admin-muted">'+adminHtml(x.created_at)+'</div></div></div>').join(""))||"Сообщений пока нет.")+'</div><button id="openAdminChat">Открыть чат</button>';}
+ if(activeAdminTab==="errors"){c.innerHTML='<div class="admin-section"><h2>Ошибки на сайте</h2><p class="admin-muted">Сюда отправляются ошибки JavaScript, проблемы загрузки картинок и ошибки сохранения подарка. Сохраняются текст ошибки, страница, время и тип браузера — не содержимое экрана.</p>'+((d.errors.map(x=>'<div class="admin-row"><div><b class="admin-error">'+adminHtml(x.event_type)+'</b><div>'+adminHtml(x.message)+'</div><div class="admin-muted">'+adminHtml(x.page_url)+' · '+adminHtml(x.user_agent)+' · '+adminHtml(x.created_at)+'</div><pre style="white-space:pre-wrap;overflow-wrap:anywhere;color:#b9cad5">'+adminHtml(x.details||"")+'</pre></div><button class="admin-small admin-danger" data-delete-error="'+adminHtml(x.id)+'">Удалить</button></div>').join(""))||"Ошибок пока нет 🎉")+'</div>';}
+ if(activeAdminTab==="gifts"){const rows=d.gifts.length?d.gifts:gifts.map((g,i)=>({...g,id:"local"+i,active:true}));c.innerHTML='<div class="admin-section"><h2>Управление подарками</h2><p class="admin-muted">Добавляй и меняй название, цену и ссылку на изображение. Для синхронизации с каталогом таблица gift_catalog должна быть создана по SQL ниже.</p><form id="giftEditor" class="admin-form"><input name="name" placeholder="Название" required><input name="price" type="number" min="0" placeholder="Цена ⭐" required><input name="img" placeholder="URL изображения" required><button>Добавить подарок</button></form>'+rows.map(g=>'<div class="admin-row"><div style="display:flex;gap:12px;align-items:center"><img src="'+adminHtml(g.img)+'" style="width:54px;height:54px;object-fit:contain"><div><b>'+adminHtml(g.name)+'</b><div class="admin-muted">'+adminHtml(g.price)+' ⭐</div></div></div><div><button class="admin-small" data-edit-gift="'+adminHtml(g.id)+'">Изменить</button> <button class="admin-small admin-danger" data-remove-gift="'+adminHtml(g.id)+'">Удалить</button></div></div>').join("")+'</div>';}
+ if(activeAdminTab==="settings"){c.innerHTML='<div class="admin-section"><h2>Настройки</h2><p>Панель защищена входом Supabase Auth. Секретная кнопка — пять нажатий по точке в левом нижнем углу сайта.</p><p class="admin-muted">Для защиты отключи публичную регистрацию в Supabase Authentication → Settings. Не передавай пароль никому.</p><button id="adminLogout2" class="admin-danger">Выйти из аккаунта</button></div>';}
+ c.querySelector("#openAdminChat")?.addEventListener("click",()=>{document.getElementById("adminDashboard").classList.add("hidden");chatAdminMode=true;chatPanel.classList.remove("hidden");document.getElementById("chatTitle").textContent="Переписка";adminLogin.classList.add("hidden");chatLog.classList.remove("hidden");chatForm.classList.remove("hidden");chatStatus.classList.remove("hidden");loadChat();});
+ c.querySelector("#giftEditor")?.addEventListener("submit",saveNewGift);
+ c.querySelectorAll("[data-edit-gift]").forEach(b=>b.addEventListener("click",()=>editGift(b.dataset.editGift)));
+ c.querySelectorAll("[data-remove-gift]").forEach(b=>b.addEventListener("click",()=>removeGift(b.dataset.removeGift)));
+ c.querySelectorAll("[data-delete-error]").forEach(b=>b.addEventListener("click",()=>deleteError(b.dataset.deleteError)));
+ c.querySelector("#adminLogout2")?.addEventListener("click",logoutAdmin);
+}
+document.querySelectorAll(".admin-tabs button").forEach(b=>b.addEventListener("click",()=>{activeAdminTab=b.dataset.tab;renderAdmin();}));
+document.getElementById("adminRefresh").addEventListener("click",refreshAdmin);
+document.getElementById("adminLogout").addEventListener("click",logoutAdmin);
+function logoutAdmin(){chatAdminToken=null;document.getElementById("adminDashboard").classList.add("hidden");}
+async function saveNewGift(e){e.preventDefault();const f=new FormData(e.target),row={name:f.get("name").trim(),price:Number(f.get("price")),img:f.get("img").trim(),active:true};try{const r=await api(GIFT_TABLE,{method:"POST",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error("HTTP "+r.status);await refreshAdmin();activeAdminTab="gifts";renderAdmin();}catch(err){alert("Не удалось добавить подарок. Проверь SQL: "+err.message);}}
+async function editGift(id){const g=adminData.gifts.find(x=>String(x.id)===String(id));if(!g)return;const name=prompt("Название подарка",g.name);if(name===null)return;const price=prompt("Цена ⭐",g.price);if(price===null)return;const img=prompt("Ссылка на изображение",g.img);if(img===null)return;try{const r=await api(GIFT_TABLE+"?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({name:name.trim(),price:Number(price),img:img.trim()})});if(!r.ok)throw new Error("HTTP "+r.status);await refreshAdmin();activeAdminTab="gifts";renderAdmin();}catch(e){alert("Не удалось изменить подарок: "+e.message);}}
+async function removeGift(id){if(!confirm("Удалить этот подарок из каталога?"))return;try{const r=await api(GIFT_TABLE+"?id=eq."+encodeURIComponent(id),{method:"DELETE"});if(!r.ok)throw new Error("HTTP "+r.status);await refreshAdmin();activeAdminTab="gifts";renderAdmin();}catch(e){alert("Не удалось удалить подарок: "+e.message);}}
+async function deleteError(id){try{const r=await api(EVENT_TABLE+"?id=eq."+encodeURIComponent(id),{method:"DELETE"});if(!r.ok)throw new Error("HTTP "+r.status);await refreshAdmin();activeAdminTab="errors";renderAdmin();}catch(e){alert("Не удалось удалить ошибку: "+e.message);}}
+function sendSiteError(type,message,details=""){try{const payload={event_type:String(type).slice(0,80),message:String(message).slice(0,1500),details:String(details).slice(0,5000),page_url:location.pathname,user_agent:navigator.userAgent.slice(0,500)};fetch(SUPABASE_URL+"/rest/v1/"+EVENT_TABLE,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Prefer":"return=minimal"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}catch(_){}}
+window.addEventListener("error",e=>sendSiteError("javascript",e.message,(e.filename||"")+" : "+(e.lineno||"")+":"+ (e.colno||"")));
+window.addEventListener("unhandledrejection",e=>sendSiteError("promise",e.reason?.message||String(e.reason)));
+document.addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")sendSiteError("image_load","Не загрузилась картинка: "+(e.target.alt||"без названия"),e.target.src);},true);
 
+</script>
+<script>
+(async()=>{try{const r=await fetch(SUPABASE_URL+"/rest/v1/gift_catalog?select=id,name,price,img,active&active=eq.true&order=id.asc",{headers:{"apikey":SUPABASE_KEY}});if(r.ok){const rows=await r.json();if(rows.length){gifts.splice(0,gifts.length,...rows.map(x=>({name:x.name,price:x.price,img:x.img})));const grid=document.getElementById("giftGrid");grid.innerHTML="";renderGifts();}}}catch(e){sendSiteError("catalog_load",e.message||String(e));}})();
 </script>
 </body>
 </html>
