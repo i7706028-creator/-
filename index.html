@@ -33,6 +33,7 @@ button:disabled{opacity:.55;cursor:default}
 .dialog{width:min(430px,100%);background:#203442;border:1px solid #ffffff25;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 70px #0008;max-height:90vh;overflow:auto}
 .dialog img{width:155px;height:155px;object-fit:contain}
 .dialog p{color:#c5d4df;line-height:1.5}
+.save-error{margin:14px 0;padding:12px;border:1px solid #ff7185;border-radius:12px;background:#5a2632;color:#ffe1e6;font-size:13px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
 .actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .secondary{background:#425969}
 .success-icon{font-size:52px}
@@ -73,6 +74,7 @@ footer{text-align:center;color:#718b9c;font-size:12px;padding:10px 15px 25px}
   <h3 id="confirmName"></h3>
   <div class="price" id="confirmPrice"></div>
   <p>Подтверди, если хочешь выбрать именно его.</p>
+  <div id="saveError" class="save-error hidden" role="alert" aria-live="polite"></div>
   <div class="actions">
    <button id="confirmButton" onclick="confirmChoice()">Да, выбираю 💜</button>
    <button class="secondary" onclick="closeConfirm()">Назад</button>
@@ -148,14 +150,30 @@ function closeConfirm(){
 async function confirmChoice(){
  if(!selectedGift)return;
  const btn=document.getElementById("confirmButton");
+ const errorBox=document.getElementById("saveError");
+ errorBox.classList.add("hidden");errorBox.textContent="";
  btn.disabled=true;btn.textContent="Сохраняю...";
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Prefer":"return=minimal"},
-   body:JSON.stringify({gift_name:selectedGift.name,price:selectedGift.price})
-  });
-  if(!response.ok)throw new Error(await response.text());
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  let response;
+  try{
+   response=await fetch(SUPABASE_URL+"/rest/v1/gift_choices",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Prefer":"return=minimal"},
+    body:JSON.stringify({gift_name:selectedGift.name,price:selectedGift.price}),
+    signal:controller.signal
+   });
+  }finally{clearTimeout(timeout);}
+  if(!response.ok){
+   let detail="";
+   try{
+    const body=await response.json();
+    detail=body.message||body.details||body.hint||body.error||"";
+   }catch(_){}
+   const messages={400:"Сервер не принял данные подарка.",401:"Ошибка доступа к базе данных (401).",403:"Нет разрешения на сохранение. Проверьте политику INSERT в Supabase.",404:"Таблица gift_choices не найдена.",409:"Конфликт при сохранении записи.",429:"Слишком много запросов. Подожди немного."};
+   throw new Error((messages[response.status]||("Сервер вернул ошибку "+response.status+"."))+(detail?" Подробности: "+detail:""));
+  }
   savedGift={...selectedGift};
   document.getElementById("confirmOverlay").classList.add("hidden");
   document.getElementById("openingOverlay").classList.remove("hidden");
@@ -165,10 +183,12 @@ async function confirmChoice(){
   document.getElementById("successPrice").textContent=savedGift.price+" ⭐";
   setTimeout(()=>{document.getElementById("openingOverlay").classList.add("hidden");document.getElementById("successOverlay").classList.remove("hidden");},2200);
  }catch(error){
-  alert("Не получилось сохранить выбор. Проверь интернет и попробуй ещё раз.");
-  console.error(error);
+  console.error("Ошибка сохранения подарка:",error);
+  const message=error.name==="AbortError"?"Сервер не ответил за 15 секунд. Проверь интернет и попробуй ещё раз.":error instanceof TypeError?"Не удалось связаться с базой данных. Проверь интернет или настройки доступа Supabase.":(error.message||"Неизвестная ошибка.");
+  errorBox.textContent="❌ Не удалось сохранить подарок. "+message+" Твой выбор НЕ сохранён. Нажми кнопку ещё раз, чтобы повторить.";
+  errorBox.classList.remove("hidden");
  }finally{
-  btn.disabled=false;btn.textContent="Да, выбираю 💜";
+  btn.disabled=false;btn.textContent="Повторить сохранение 💜";
  }
 }
 function choiceText(){
